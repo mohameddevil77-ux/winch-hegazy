@@ -5,6 +5,9 @@ Allow: /
 User-agent: GPTBot
 Allow: /
 
+User-agent: ChatGPT-User
+Allow: /
+
 User-agent: ClaudeBot
 Allow: /
 
@@ -13,5 +16,18 @@ Allow: /
 
 User-agent: Google-Extended
 Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+# LLM Context File for AI Knowledge Graphs & Citations
+# https://winchawladhegazy.com/llms.txt
+# https://winchawladhegazy.com/llms-full.txt
 
 Sitemap: https://winchawladhegazy.com/sitemap.xml
