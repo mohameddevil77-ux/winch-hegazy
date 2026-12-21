@@ -3,7 +3,7 @@ chcp 65001 > nul
 color 0B
 title UPLOAD AWLAD HEGAZY TO GITHUB
 
-cd /d "D:\winch-hegazy"
+cd /d "%~dp0"
 
 echo ================================================================
 echo       UPLOADING AWLAD HEGAZY WEBSITE TO GITHUB PAGES
@@ -22,7 +22,9 @@ echo NOTE: A browser window will now open asking you to confirm:
 echo       "Sign in with your browser"
 echo       Click it and click "Authorize" to finish the upload.
 echo.
-git push -u origin main --force
+git add -A
+git commit -m "SEO expansion: 50+ pages, optimized titles/meta, sitemap" 2>nul
+git push -u origin main
 
 if %errorlevel% neq 0 (
     echo.
