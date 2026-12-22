@@ -10,21 +10,42 @@
     box-shadow: 0 0 25px rgba(239, 68, 68, 0.35);
   }
   .glass {
-    background: rgba(15, 23, 42, 0.85);
+    background: rgba(15, 23, 42, 0.88);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.08);
   }
+  .card-light {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 28px -8px rgba(15, 23, 42, 0.08);
+  }
+  .card-light-soft {
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.06);
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  background-color: #0b0f17;
-  color: #f1f5f9;
+  background-color: #f8fafc;
+  color: #0f172a;
   overflow-x: hidden;
   text-rendering: optimizeSpeed;
 }
 
-h1, h2, h3, h4, p, span, a, button {
+h1, h2, h3, h4, p, span, a, button, input, select, textarea, label {
   font-family: 'Cairo', system-ui, -apple-system, sans-serif;
 }

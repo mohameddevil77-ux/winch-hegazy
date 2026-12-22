@@ -26,7 +26,7 @@ Allow: /
 User-agent: Amazonbot
 Allow: /
 
-# LLM Context File for AI Knowledge Graphs & Citations
+# LLM Context Files
 # https://winchawladhegazy.com/llms.txt
 # https://winchawladhegazy.com/llms-full.txt
 

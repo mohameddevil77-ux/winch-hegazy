@@ -1,455 +1,525 @@
-import os
 import json
+from typing import List, Dict, Optional
 
-base_dir = r"D:\winch-hegazy"
-blog_dir = os.path.join(base_dir, "blog")
-os.makedirs(blog_dir, exist_ok=True)
-
+DOMAIN = "https://winchawladhegazy.com"
+BRAND_NAME = "أوناش إنقاذ أولاد حجازي"
 PHONE = "01032194206"
 PHONE_DISPLAY = "01032194206"
 PHONE_TEL = "+201032194206"
 PHONE_ALT = "01283038303"
-PHONE_ALT_DISPLAY = "01283038303"
 PHONE_ALT_TEL = "+201283038303"
-PHONE_ALT2 = "01283038303"
-WHATSAPP_LINK = "https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20"
-WHATSAPP_LINK_ALT = "https://wa.me/201283038303?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20"
-
-# Real Google Maps Location Data
+WHATSAPP_MSG = (
+    "%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20"
+    "%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20"
+    "%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20"
+)
+WHATSAPP_LINK = f"https://wa.me/201032194206?text={WHATSAPP_MSG}"
 MAPS_URL = "https://maps.app.goo.gl/4JvQjcJFPNFqesXS7?g_st=awb"
 MAPS_EMBED_URL = "https://maps.google.com/maps?q=30.1741147,31.4761952&hl=ar&z=16&output=embed"
 GEO_LAT = 30.1741147
 GEO_LNG = 31.4761952
-LOCATION_NAME = "مركز ارتكاز أوناش أولاد حجازي - كارفور العبور وجولف سيتي مول"
-LOCATION_ADDRESS = "كارفور العبور، جولف سيتي مول، مطلع الطريق الدائري وطريق الإسماعيلية الصحراوي، مصر"
+FOUNDING_YEAR = "2012"
+ETA_RANGE = "8 - 12 دقيقة"
+DEFAULT_OG_IMAGE = f"{DOMAIN}/assets/images/og_banner.webp"
+LASTMOD_ISO = "2026-12-22"
 
 
-def get_head(title, description, canonical_url, is_blog=False, preload_lcp=None):
-    prefix = "../" if is_blog else ""
-    if preload_lcp:
-        preload_lcp_tag = f'''  <!-- Ultra-Fast Responsive LCP Image Preload -->
-  <link rel="preload" as="image" href="{prefix}assets/images/hero_rescue_mobile.webp" media="(max-width: 640px)" fetchpriority="high" type="image/webp">
-  <link rel="preload" as="image" href="{prefix}assets/images/hero_rescue_bg.webp" media="(min-width: 641px)" fetchpriority="high" type="image/webp">\n'''
-    else:
-        preload_lcp_tag = ""
+def rel_prefix(depth: int = 0) -> str:
+    return "" if depth == 0 else "../" * depth
+
+
+def esc_attr(val: str) -> str:
+    return (
+        val.replace("&", "&amp;")
+        .replace('"', "&quot;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+    )
+
+
+def get_head(
+    title: str,
+    description: str,
+    canonical_url: str,
+    depth: int = 0,
+    preload_lcp: Optional[str] = None,
+    og_image: Optional[str] = None,
+    geo_region: str = "EG-KB",
+    geo_placename: str = "مدينة العبور، شرق القاهرة، مصر",
+    geo_position: str = "30.1741147;31.4761952",
+) -> str:
+    rp = rel_prefix(depth)
+    img_abs = og_image if og_image and og_image.startswith("http") else DEFAULT_OG_IMAGE
+    lcp_tag = (
+        f'<link rel="preload" as="image" href="{rp}{preload_lcp}" fetchpriority="high">\n'
+        if preload_lcp
+        else ""
+    )
+    icbm = geo_position.replace(";", ", ")
+    t_safe = esc_attr(title)
+    d_safe = esc_attr(description)
+    geo_safe = esc_attr(geo_placename)
+
     return f"""<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar-EG" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title>{title}</title>
-  <meta name="description" content="{description}">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{t_safe}</title>
+  <meta name="description" content="{d_safe}">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="{canonical_url}">
-  
-  <!-- Open Graph / Facebook -->
+  <link rel="alternate" hreflang="ar-EG" href="{canonical_url}">
+  <link rel="alternate" hreflang="x-default" href="{canonical_url}">
+
+  <!-- Hyper-Local Geo Meta Tags -->
+  <meta name="geo.region" content="{geo_region}">
+  <meta name="geo.placename" content="{geo_safe}">
+  <meta name="geo.position" content="{geo_position}">
+  <meta name="ICBM" content="{icbm}">
+
+  <!-- Open Graph & Social Meta -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="{canonical_url}">
-  <meta property="og:title" content="{title}">
-  <meta property="og:description" content="{description}">
-  <meta property="og:image" content="{prefix}assets/images/og_banner.webp">
+  <meta property="og:site_name" content="{BRAND_NAME}">
   <meta property="og:locale" content="ar_EG">
-  <meta property="og:site_name" content="أوناش إنقاذ أولاد حجازي">
-
-  <!-- Twitter -->
+  <meta property="og:title" content="{t_safe}">
+  <meta property="og:description" content="{d_safe}">
+  <meta property="og:url" content="{canonical_url}">
+  <meta property="og:image" content="{img_abs}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{title}">
-  <meta name="twitter:description" content="{description}">
-  <meta name="twitter:image" content="{prefix}assets/images/og_banner.webp">
+  <meta name="twitter:title" content="{t_safe}">
+  <meta name="twitter:description" content="{d_safe}">
+  <meta name="twitter:image" content="{img_abs}">
 
-  <!-- Favicon & Touch Icons -->
-  <link rel="icon" type="image/png" href="{prefix}assets/images/favicon.png">
-  <link rel="apple-touch-icon" href="{prefix}assets/images/logo_sm.png">
-  <meta name="theme-color" content="#0B0F17">
+  <!-- Icons & Theme -->
+  <link rel="icon" type="image/webp" href="{rp}assets/images/favicon.webp">
+  <link rel="apple-touch-icon" href="{rp}assets/images/logo_sm.png">
+  <meta name="theme-color" content="#0b0f17">
 
-  <!-- LCP Preload if specified -->
-{preload_lcp_tag}
-  <!-- Fonts Preconnect & Asynchronous Non-Blocking CSS -->
+  <!-- Fonts & Compiled CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@500;700;800;900&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@500;700;800;900&display=swap" media="print" onload="this.media='all'">
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@500;700;800;900&display=swap">
-  </noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="{rp}assets/css/styles.min.css?v=20261222">
+  <link rel="stylesheet" href="{rp}assets/css/styles.min.css?v=20261222">
+  {lcp_tag}
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
+  new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  }})(window,document,'script','dataLayer','GTM-K723JPQV');</script>
+</head>"""
 
-  <!-- Precompiled Minified Pure Tailwind CSS (Zero Runtime Script Overhead) -->
-  <link rel="stylesheet" href="{prefix}assets/css/styles.min.css">
-"""
-def get_header(active_page="home", is_blog=False):
-    p = "../" if is_blog else ""
-    nav_links = [
-        ("home", "الرئيسية", f"{p}index.html"),
-        ("services", "خدماتنا", f"{p}services.html"),
-        ("coverage", "مناطق التغطية", f"{p}coverage.html"),
-        ("pricing", "حاسبة الأسعار", f"{p}pricing.html"),
-        ("blog", "مقالات ودليل الإنقاذ", f"{p}blog/index.html"),
-        ("contact", "اتصل بنا", f"{p}contact.html")
+
+def get_header(active_page: str = "home", depth: int = 0) -> str:
+    rp = rel_prefix(depth)
+    nav_items = [
+        ("home", "/", "الرئيسية", "الرئيسية"),
+        ("services", "/services.html", "خدماتنا", "خدماتنا"),
+        ("coverage", "/coverage.html", "مناطق التغطية", "التغطية"),
+        ("pricing", "/pricing.html", "حاسبة الأسعار", "الأسعار"),
+        ("blog", "/blog/", "دليل الإنقاذ", "المقالات"),
+        ("about", "/about.html", "عن الشركة", "عن الشركة"),
+        ("contact", "/contact.html", "اتصل بنا", "اتصل بنا"),
     ]
-    
-    links_html = ""
-    for page_id, label, url in nav_links:
-        is_active = (active_page == page_id)
-        active_cls = "text-amber-400 font-extrabold border-b-2 border-amber-400" if is_active else "text-slate-300 hover:text-white font-bold"
-        links_html += f'<a href="{url}" class="px-3 py-2 text-sm md:text-base transition-colors {active_cls}">{label}</a>\n'
 
-    return f"""
-  <!-- Top Ticker Bar -->
-  <div class="bg-gradient-to-r from-rescue-700 via-amber-600 to-rescue-700 text-white text-xs md:text-sm py-2 px-4 text-center font-bold flex flex-wrap items-center justify-center gap-2 md:gap-4 shadow-md">
-    <span class="inline-flex items-center gap-1.5">
-      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-      <span class="text-amber-200 font-black">🎁 عرض خاص 2026:</span> خصم 50% لأول 100 عميل (كود: <span class="bg-black/40 px-2 py-0.5 rounded font-mono text-amber-300">HEGAZY50</span>)
+    desktop_links = []
+    mobile_pills = []
+    for key, href, d_label, m_label in nav_items:
+        is_active = key == active_page
+        d_cls = (
+            "px-2.5 py-1.5 text-sm font-black text-amber-400 border-b-2 border-amber-400 whitespace-nowrap transition-colors"
+            if is_active
+            else "px-2.5 py-1.5 text-sm font-bold text-slate-300 hover:text-amber-300 whitespace-nowrap transition-colors"
+        )
+        m_cls = (
+            "px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-black whitespace-nowrap shrink-0"
+            if is_active
+            else "px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-200 hover:text-white font-bold whitespace-nowrap shrink-0"
+        )
+        desktop_links.append(f'<a href="{href}" class="{d_cls}">{d_label}</a>')
+        mobile_pills.append(f'<a href="{href}" class="{m_cls}">{m_label}</a>')
+
+    return f"""<body class="bg-slate-50 text-slate-900 antialiased selection:bg-amber-400 selection:text-slate-950">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K723JPQV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <!-- Compact Emergency Announcement Bar -->
+  <div class="bg-gradient-to-l from-rescue-700 via-amber-600 to-rescue-700 text-white text-[11px] sm:text-xs py-1 px-3 text-center font-bold flex items-center justify-center gap-2 sm:gap-4 overflow-hidden">
+    <span class="inline-flex items-center gap-1.5 truncate">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-ping shrink-0"></span>
+      <span class="text-amber-200 font-black">خصم 50% (كود: HEGAZY50)</span>
+      <span class="hidden sm:inline text-white/70">•</span>
+      <span class="hidden sm:inline text-emerald-100">بدون إكرامية نهائياً</span>
     </span>
-    <span class="hidden sm:inline text-slate-300">|</span>
-    <span class="text-emerald-200">✓ بدون أي إكرامية إجبارية للسائق</span>
-    <span class="hidden md:inline text-slate-300">|</span>
-    <span class="text-amber-100">🛣️ نتحمل جزءاً من رسوم الكارتة</span>
-    <span class="hidden md:inline text-slate-300">|</span>
-    <a href="tel:{PHONE}" class="underline hover:text-amber-200 font-black">طوارئ 24 ساعة: {PHONE_DISPLAY}</a>
+    <span class="text-white/50 hidden sm:inline">|</span>
+    <a href="tel:{PHONE}" class="underline hover:text-amber-200 font-black shrink-0" dir="ltr">📞 {PHONE_DISPLAY}</a>
   </div>
 
-  <!-- Main Navigation -->
-  <header class="sticky top-0 z-40 glass border-b border-slate-800/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-      <!-- Logo -->
-      <a href="{p}index.html" class="flex items-center gap-3 group">
-        <img src="{p}assets/images/logo_sm.png" alt="شعار أوناش إنقاذ أولاد حجازي" width="56" height="56" class="w-12 h-12 md:w-14 md:h-14 rounded-full border-2 border-amber-400 shadow-md group-hover:scale-105 transition-transform">
-        <div>
-          <div class="text-lg md:text-2xl font-black text-white tracking-tight flex items-center gap-1.5">
-            <span>أوناش إنقاذ</span>
-            <span class="text-amber-400">أولاد حجازي</span>
+  <!-- Sticky Obsidian Navigation -->
+  <header class="sticky top-0 z-40 bg-[#0b0f17]/95 backdrop-blur-md border-b border-slate-800/90 shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 md:h-18 flex items-center justify-between gap-2">
+      <a href="/" class="flex items-center gap-2.5 group min-w-0">
+        <img src="{rp}assets/images/logo_sm.png" alt="شعار {BRAND_NAME}" width="44" height="44" class="w-9 h-9 md:w-11 md:h-11 rounded-full border-2 border-amber-400 shadow shrink-0 group-hover:scale-105 transition-transform">
+        <div class="min-w-0">
+          <div class="text-sm sm:text-lg md:text-xl font-black text-white leading-tight truncate">
+            <span>أوناش إنقاذ</span> <span class="text-amber-400">أولاد حجازي</span>
           </div>
-          <p class="text-[10px] md:text-xs text-slate-400 font-bold">الأسطول الهيدروليكي المعتمد لإنقاذ وسحب السيارات في مصر</p>
+          <p class="hidden md:block text-[11px] text-slate-400 font-semibold leading-tight">تمركز العبور وشرق القاهرة والدائري • وصول في {ETA_RANGE}</p>
         </div>
       </a>
 
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden lg:flex items-center gap-1">
-        {links_html}
+      <nav class="hidden lg:flex items-center gap-1" aria-label="التنقل الرئيسي">
+        {"".join(desktop_links)}
       </nav>
 
-      <!-- Quick Call Button in Nav -->
-      <div class="flex items-center gap-2">
-        <a href="tel:{PHONE}" class="flex items-center gap-2 bg-gradient-to-r from-rescue-600 to-amber-500 hover:from-rescue-500 hover:to-amber-400 text-white px-4 py-2.5 rounded-xl font-black text-sm md:text-base shadow-lg glow-red transition-all transform hover:-translate-y-0.5">
-          <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-          </svg>
-          <span>{PHONE_DISPLAY}</span>
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-xl font-bold text-xs whitespace-nowrap shadow transition">
+          <span>واتساب GPS</span>
+        </a>
+        <a href="tel:{PHONE}" data-track="header-call" class="inline-flex items-center gap-1.5 bg-gradient-to-r from-rescue-600 to-amber-500 hover:brightness-110 text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-black text-xs sm:text-sm whitespace-nowrap shadow-md transition">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          <span dir="ltr">{PHONE_DISPLAY}</span>
         </a>
       </div>
     </div>
 
-    <!-- Mobile Nav Bar (Horizontal Scrollable) -->
-    <div class="lg:hidden bg-slate-900/95 border-t border-slate-800 px-4 py-2 flex items-center justify-between overflow-x-auto gap-3 text-xs font-bold no-scrollbar">
-      <a href="{p}index.html" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 shrink-0">الرئيسية</a>
-      <a href="{p}services.html" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 shrink-0">خدماتنا</a>
-      <a href="{p}coverage.html" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 shrink-0">التغطية</a>
-      <a href="{p}pricing.html" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 shrink-0">الأسعار</a>
-      <a href="{p}blog/index.html" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 shrink-0">المقالات</a>
-      <a href="{p}contact.html" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200 shrink-0">اتصل بنا</a>
-    </div>
-  </header>
-"""
+    <!-- Compact Mobile Quick-Nav Bar -->
+    <nav class="lg:hidden bg-slate-900/95 border-t border-slate-800 px-3 py-1 flex items-center gap-2 overflow-x-auto text-[11px] no-scrollbar" aria-label="تنقل الموبايل">
+      {"".join(mobile_pills)}
+    </nav>
+  </header>"""
 
-def get_footer(is_blog=False):
-    p = "../" if is_blog else ""
+
+def generate_local_business_schema(
+    page_name: str,
+    page_desc: str,
+    page_url: str,
+    extra_nodes: Optional[List[Dict]] = None,
+) -> str:
+    graph = [
+        {
+            "@type": "WebSite",
+            "@id": f"{DOMAIN}/#website",
+            "url": f"{DOMAIN}/",
+            "name": BRAND_NAME,
+            "alternateName": ["ونش إنقاذ أولاد حجازي", "ونش العبور أولاد حجازي"],
+            "inLanguage": "ar-EG",
+        },
+        {
+            "@type": ["AutoTowingService", "EmergencyService", "AutoRepair", "LocalBusiness"],
+            "@id": f"{DOMAIN}/#business",
+            "name": BRAND_NAME,
+            "alternateName": "ونش إنقاذ سيارات أولاد حجازي - العبور وشرق القاهرة",
+            "description": page_desc,
+            "url": f"{DOMAIN}/",
+            "telephone": PHONE_TEL,
+            "priceRange": "750 - 3000 EGP",
+            "currenciesAccepted": "EGP",
+            "paymentAccepted": "Cash, Vodafone Cash, Orange Cash, InstaPay, Visa, Bank Transfer",
+            "foundingDate": FOUNDING_YEAR,
+            "image": f"{DOMAIN}/assets/images/hegazy_red_truck_branding.webp",
+            "logo": f"{DOMAIN}/assets/images/logo.png",
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "ميدان كارفور العبور - جولف سيتي مول، تقاطع الطريق الدائري وطريق مصر الإسماعيلية الصحراوي",
+                "addressLocality": "مدينة العبور",
+                "addressRegion": "القليوبية - شرق القاهرة",
+                "postalCode": "11828",
+                "addressCountry": "EG",
+            },
+            "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": GEO_LAT,
+                "longitude": GEO_LNG,
+            },
+            "hasMap": MAPS_URL,
+            "areaServed": [
+                {
+                    "@type": "GeoCircle",
+                    "geoMidpoint": {
+                        "@type": "GeoCoordinates",
+                        "latitude": GEO_LAT,
+                        "longitude": GEO_LNG,
+                    },
+                    "geoRadius": "25000",
+                },
+                {"@type": "City", "name": "مدينة العبور"},
+                {"@type": "City", "name": "القاهرة الجديدة والتجمع"},
+                {"@type": "City", "name": "مدينة الشروق وبدر"},
+                {"@type": "AdministrativeArea", "name": "الطريق الدائري ومحاور شرق القاهرة"},
+                {"@type": "Country", "name": "جمهورية مصر العربية"},
+            ],
+            "openingHoursSpecification": [
+                {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": [
+                        "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"
+                    ],
+                    "opens": "00:00",
+                    "closes": "23:59",
+                }
+            ],
+            "contactPoint": [
+                {
+                    "@type": "ContactPoint",
+                    "telephone": PHONE_TEL,
+                    "contactType": "emergency",
+                    "areaServed": "EG",
+                    "availableLanguage": ["Arabic", "English"],
+                },
+                {
+                    "@type": "ContactPoint",
+                    "telephone": PHONE_ALT_TEL,
+                    "contactType": "customer service",
+                    "areaServed": "EG",
+                    "availableLanguage": ["Arabic"],
+                },
+            ],
+            "sameAs": [
+                MAPS_URL,
+                f"{DOMAIN}/videos/lamborghini-night-rescue.html",
+                f"{DOMAIN}/videos/caterpillar-loader-transport.html",
+            ],
+            "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": "خدمات أوناش إنقاذ أولاد حجازي",
+                "itemListElement": [
+                    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "ونش إنقاذ سيارات ملاكي وسوبر كار مسطح هيدروليك"}},
+                    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "إنقاذ سيارات الطرق السريعة والحوادث 24 ساعة"}},
+                    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "سحب السيارات العالقة في الجراجات والبدرومات المنخفضة"}},
+                    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "نقل اللوادر والمعدات الثقيلة والكرفانات والفود تراك"}},
+                    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "تبديل الإطارات وشحن البطارية وإنقاذ نفاد الوقود"}},
+                ],
+            },
+        },
+        {
+            "@type": "WebPage",
+            "@id": f"{page_url}#webpage",
+            "url": page_url,
+            "name": page_name,
+            "description": page_desc,
+            "inLanguage": "ar-EG",
+            "isPartOf": {"@id": f"{DOMAIN}/#website"},
+            "about": {"@id": f"{DOMAIN}/#business"},
+        },
+    ]
+    if extra_nodes:
+        graph.extend(extra_nodes)
+    payload = {"@context": "https://schema.org", "@graph": graph}
+    return f'<script type="application/ld+json">\n{json.dumps(payload, ensure_ascii=False, indent=2)}\n</script>'
+
+
+def generate_faq_schema(faq_list: List[tuple]) -> str:
+    main_entity = [
+        {
+            "@type": "Question",
+            "name": q,
+            "acceptedAnswer": {"@type": "Answer", "text": a},
+        }
+        for q, a in faq_list
+    ]
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": main_entity,
+    }
+    return f'<script type="application/ld+json">\n{json.dumps(payload, ensure_ascii=False, indent=2)}\n</script>'
+
+
+def generate_breadcrumb_schema(items: List[tuple]) -> str:
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": idx,
+                "name": name,
+                "item": url,
+            }
+            for idx, (name, url) in enumerate(items, start=1)
+        ],
+    }
+    return f'<script type="application/ld+json">\n{json.dumps(payload, ensure_ascii=False, indent=2)}\n</script>'
+
+
+def get_map_section() -> str:
     return f"""
-  <!-- Footer -->
-  <footer class="bg-slate-950 border-t border-slate-800/80 pt-16 pb-28 text-slate-300">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10">
-      
-      <!-- Col 1: Brand Info -->
-      <div class="space-y-4">
-        <div class="flex items-center gap-3">
-          <img src="{p}assets/images/logo_sm.png" alt="شعار أوناش أولاد حجازي" width="48" height="48" class="w-12 h-12 rounded-full border border-amber-400">
-          <span class="text-xl font-black text-white">أوناش إنقاذ <span class="text-amber-400">أولاد حجازي</span></span>
+  <!-- Verified GPS Base & Ring Road / Obour Hub Section -->
+  <section class="py-16 bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-black">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+            <span>نقطة الارتكاز الرئيسية الموثقة (Live GPS)</span>
+          </div>
+          <h2 class="text-2xl md:text-3xl font-black text-slate-900 leading-tight">
+            مقر ونقطة تمركز أوناش أولاد حجازي بالعبور والدائري
+          </h2>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            يتمركز أسطول <strong class="text-slate-900">أوناش إنقاذ أولاد حجازي</strong> عند تقاطع
+            <strong>الطريق الدائري</strong> و<strong>طريق مصر الإسماعيلية الصحراوي</strong> أمام
+            <strong>كارفور العبور وجولف سيتي مول</strong>، لتغطية دائرة قطرها 25 كم في شرق القاهرة خلال
+            <strong class="text-rescue-700">{ETA_RANGE}</strong> فقط، مع وحدات إسناد مستمرة لكافة القاهرة والجيزة والمحافظات.
+          </p>
+          <div class="space-y-2.5 text-xs text-slate-700 pt-1">
+            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-base text-amber-600">📍</span>
+              <div>
+                <strong class="text-slate-900 block mb-0.5">المقر ونقطة الانطلاق:</strong>
+                كارفور العبور - جولف سيتي مول، تقاطع الدائري وطريق الإسماعيلية الصحراوي
+              </div>
+            </div>
+            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-base text-emerald-600">⚡</span>
+              <div>
+                <strong class="text-slate-900 block mb-0.5">نطاق الوصول السريع ({ETA_RANGE}):</strong>
+                العبور، الشروق، السلام، الحرفيين، مدينتي، النزهة، التجمع، مدينة نصر، ومصر الجديدة
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center gap-3 pt-2">
+            <a href="{MAPS_URL}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-3 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 font-extrabold rounded-xl transition flex items-center justify-center gap-2 text-sm">
+              <span>فتح في خرائط Google</span>
+            </a>
+            <a href="tel:{PHONE}" data-track="map-call" class="w-full sm:w-auto px-5 py-3 bg-gradient-to-r from-rescue-600 to-amber-500 text-white font-black rounded-xl text-sm shadow-md hover:brightness-105 flex items-center justify-center gap-2">
+              <span>اطلب ونش فوراً ({PHONE_DISPLAY})</span>
+            </a>
+          </div>
         </div>
-        <p class="text-sm leading-relaxed text-slate-300">
-          الخيار الأول المعتمد لخدمات إنقاذ وسحب ونقل السيارات في جمهورية مصر العربية على مدار 24 ساعة بأحدث أوناش هيدروليكية مغلقة وأفضل أسعار بدون استغلال.
+        <div class="lg:col-span-7">
+          <div class="relative rounded-3xl overflow-hidden border-2 border-slate-200 shadow-xl bg-slate-100 aspect-[16/10] sm:aspect-[16/9]">
+            <iframe
+              src="{MAPS_EMBED_URL}"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="موقع تمركز أوناش إنقاذ أولاد حجازي أمام كارفور العبور"
+              class="w-full h-full">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>"""
+
+
+def get_footer(depth: int = 0) -> str:
+    rp = rel_prefix(depth)
+    return f"""
+  <!-- Authoritative Dark Footer -->
+  <footer class="bg-[#0b0f17] text-slate-300 border-t-4 border-amber-500 pt-14 pb-28 md:pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Brand NAP -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5">
+          <img src="{rp}assets/images/logo_sm.png" alt="شعار {BRAND_NAME}" width="44" height="44" class="w-11 h-11 rounded-full border border-amber-400">
+          <span class="text-lg font-black text-white">أوناش إنقاذ <span class="text-amber-400">أولاد حجازي</span></span>
+        </div>
+        <p class="text-xs leading-relaxed text-slate-300">
+          منظومة الإنقاذ السريع وسحب السيارات بأوناش هيدروليكية حديثة منذ {FOUNDING_YEAR}. ارتكازنا الرئيسي أمام كارفور العبور على تقاطع الدائري وطريق الإسماعيلية لخدمة شرق القاهرة وكافة محافظات مصر 24 ساعة بدون إكرامية.
         </p>
-        <div class="pt-2 text-xs text-amber-400/90 font-bold">
-          ⭐ حاصل على تقييم 4.9/5 بناءً على أكثر من 1420 عملية إنقاذ ناجحة
+        <div class="text-xs text-slate-400">
+          📍 كارفور العبور - جولف سيتي مول، تقاطع الدائري والإسماعيلية
         </div>
       </div>
 
-      <!-- Col 2: Fast Links -->
+      <!-- Core Pages -->
       <div>
-        <h3 class="text-white font-extrabold text-base mb-4 border-r-4 border-amber-400 pr-2">روابط سريعة</h3>
-        <ul class="space-y-2 text-sm">
-          <li><a href="{p}index.html" class="hover:text-amber-400 transition-colors">الرئيسية</a></li>
-          <li><a href="{p}services.html" class="hover:text-amber-400 transition-colors">خدمات أوناش الإنقاذ</a></li>
-          <li><a href="{p}coverage.html" class="hover:text-amber-400 transition-colors">مناطق ومحاور التغطية 24/7</a></li>
-          <li><a href="{p}pricing.html" class="hover:text-amber-400 transition-colors">حاسبة تسعيرة الكيلومتر والخدمة</a></li>
-          <li><a href="{p}blog/index.html" class="hover:text-amber-400 transition-colors">دليل أعطال الطرق والإنقاذ</a></li>
-          <li><a href="{p}contact.html" class="hover:text-amber-400 transition-colors">أرقام الطوارئ والتواصل</a></li>
+        <h3 class="text-white font-black text-sm mb-3 border-r-4 border-amber-400 pr-2">صفحات الموقع الأساسية</h3>
+        <ul class="space-y-1.5 text-xs">
+          <li><a href="/" class="hover:text-amber-400 transition-colors">الرئيسية وحاسبة التكلفة</a></li>
+          <li><a href="/services.html" class="hover:text-amber-400 transition-colors">خدمات الأوناش والمعدات</a></li>
+          <li><a href="/coverage.html" class="hover:text-amber-400 transition-colors">دليل التغطية ومحافظات مصر</a></li>
+          <li><a href="/pricing.html" class="hover:text-amber-400 transition-colors">جدول الأسعار وسياسة التسعير</a></li>
+          <li><a href="/blog/" class="hover:text-amber-400 transition-colors">مدونة وإرشادات الإنقاذ</a></li>
+          <li><a href="/about.html" class="hover:text-amber-400 transition-colors">عن شركة أولاد حجازي والأسطول</a></li>
+          <li><a href="/contact.html" class="hover:text-amber-400 transition-colors">اتصل بنا وطلب ونش أونلاين</a></li>
+          <li><a href="/privacy-policy.html" class="hover:text-amber-400 transition-colors">سياسة الخصوصية</a> | <a href="/terms.html" class="hover:text-amber-400 transition-colors">الشروط والأحكام</a></li>
         </ul>
       </div>
 
-      <!-- Col 3: Key Coverage -->
+      <!-- Primary Regional Corridors -->
       <div>
-        <h3 class="text-white font-extrabold text-base mb-4 border-r-4 border-rescue-500 pr-2">تغطية المحاور الحيوية</h3>
-        <ul class="space-y-2 text-sm">
-          <li><a href="{p}blog/winch-daeri-cairo.html" class="hover:text-amber-400 transition-colors">ونش إنقاذ الطريق الدائري</a></li>
-          <li><a href="{p}blog/winch-tagamoa-new-cairo.html" class="hover:text-amber-400 transition-colors">ونش إنقاذ التجمع والقاهرة الجديدة</a></li>
-          <li><a href="{p}blog/winch-zayed-october.html" class="hover:text-amber-400 transition-colors">ونش إنقاذ الشيخ زايد و6 أكتوبر</a></li>
-          <li><a href="{p}blog/agrab-winch-qarib-meni.html" class="hover:text-amber-400 transition-colors">أقرب ونش إنقاذ من موقعي</a></li>
-          <li><a href="{p}blog/ar5as-winch-enqaz-misr.html" class="hover:text-amber-400 transition-colors">أرخص ونش إنقاذ سيارات بمصر</a></li>
-          <li><a href="{p}coverage.html" class="hover:text-amber-400 transition-colors">طريق السويس ومصر إسكندرية</a></li>
+        <h3 class="text-white font-black text-sm mb-3 border-r-4 border-rescue-500 pr-2">نطاقات التمركز الأولى</h3>
+        <ul class="space-y-1.5 text-xs">
+          <li><a href="/blog/winch-obour-city.html" class="hover:text-amber-400 transition-colors">ونش إنقاذ مدينة العبور (المقر)</a></li>
+          <li><a href="/blog/winch-ismailia-desert-road.html" class="hover:text-amber-400 transition-colors">ونش طريق مصر الإسماعيلية الصحراوي</a></li>
+          <li><a href="/blog/winch-daeri-cairo.html" class="hover:text-amber-400 transition-colors">ونش إنقاذ الطريق الدائري</a></li>
+          <li><a href="/blog/winch-shorouk-badr.html" class="hover:text-amber-400 transition-colors">ونش إنقاذ الشروق وبدر والمستقبل</a></li>
+          <li><a href="/blog/winch-rehab-madinaty.html" class="hover:text-amber-400 transition-colors">ونش إنقاذ الرحاب ومدينتي</a></li>
+          <li><a href="/blog/winch-salam-herfeyein-nahda.html" class="hover:text-amber-400 transition-colors">ونش السلام والحرفيين والنهضة</a></li>
+          <li><a href="/blog/winch-tagamoa-new-cairo.html" class="hover:text-amber-400 transition-colors">ونش إنقاذ التجمع والقاهرة الجديدة</a></li>
+          <li><a href="/blog/winch-nasr-city.html" class="hover:text-amber-400 transition-colors">ونش إنقاذ مدينة نصر ومصر الجديدة</a></li>
         </ul>
       </div>
 
-      <!-- Col 4: Contact & Hotlines -->
+      <!-- 24/7 Hotlines -->
       <div>
-        <h3 class="text-white font-extrabold text-base mb-4 border-r-4 border-amber-400 pr-2">خطوط الطوارئ 24/7</h3>
-        <div class="space-y-2 text-sm">
-          <p class="text-slate-300 text-xs">لطلب أسرع ونش إنقاذ على مدار الساعة:</p>
-          <a href="tel:{PHONE}" class="block bg-slate-900 border border-amber-500/40 p-2.5 rounded-xl text-center font-black text-amber-300 text-base hover:border-amber-400 transition-colors">
-            📞 {PHONE_DISPLAY} (الخط الرئيسي)
+        <h3 class="text-white font-black text-sm mb-3 border-r-4 border-emerald-400 pr-2">خطوط الطوارئ 24 ساعة</h3>
+        <div class="space-y-2 text-xs">
+          <a href="tel:{PHONE}" data-track="footer-call-1" class="block bg-slate-900 border border-amber-500/40 p-2.5 rounded-xl text-center font-black text-amber-300 text-sm hover:border-amber-400 transition" dir="ltr">
+            📞 {PHONE_DISPLAY} (الخط الساخن 1)
           </a>
-          <a href="tel:{PHONE_ALT}" class="block bg-slate-900 border border-slate-700 p-2.5 rounded-xl text-center font-bold text-white text-base hover:border-amber-400 transition-colors">
-            📞 {PHONE_ALT} (طوارئ 2)
+          <a href="tel:{PHONE_ALT}" data-track="footer-call-2" class="block bg-slate-900 border border-slate-700 p-2.5 rounded-xl text-center font-bold text-white text-sm hover:border-amber-400 transition" dir="ltr">
+            📞 {PHONE_ALT} (خط الطوارئ 2)
           </a>
-          <a href="{WHATSAPP_LINK}" target="_blank" class="block bg-emerald-600/20 border border-emerald-500/40 p-2.5 rounded-xl text-center font-black text-emerald-400 hover:bg-emerald-600/30 transition-colors text-xs">
-            💬 إرسال اللوكيشن عبر واتساب
+          <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" data-track="footer-whatsapp" class="block bg-emerald-600/20 border border-emerald-500/40 p-2.5 rounded-xl text-center font-black text-emerald-300 hover:bg-emerald-600/30 transition">
+            💬 إرسال موقعك GPS عبر واتساب
           </a>
         </div>
       </div>
     </div>
 
-    <!-- Copyright & Disclaimer -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-6 border-t border-slate-800 text-center text-xs text-slate-300 flex flex-col md:flex-row items-center justify-between gap-4">
-      <div>
-        جميع الحقوق محفوظة © 2026 - <strong class="text-white">أوناش إنقاذ أولاد حجازي</strong> (Hegazy Car Towing Services Egypt).
-      </div>
-      <div class="flex items-center gap-4 text-slate-300">
-        <span>SEO & AI-Engineered by <strong class="text-amber-400">AM Marketing Agency</strong></span>
-      </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
+      <div>© 2026 أوناش إنقاذ أولاد حجازي — جميع الحقوق محفوظة.</div>
+      <div>تغطية فورية من العبور إلى كافة أنحاء مصر خلال 24 ساعة.</div>
     </div>
   </footer>
 
-  <!-- Floating Mobile Smart Action Bar (Ultra-Compact, Thumb-Zone Ergonomics & High-Conversion) -->
-  <aside aria-label="أزرار الاتصال السريع الميداني" class="fixed bottom-2.5 left-2.5 right-2.5 z-40 max-w-md mx-auto lg:hidden pointer-events-auto">
-    <div class="glass bg-slate-950/95 backdrop-blur-xl border border-amber-500/50 rounded-2xl p-1.5 shadow-[0_10px_35px_rgba(0,0,0,0.9)] flex items-center justify-between gap-1.5">
-      
-      <!-- Button 1: Primary Hotline (01032194206) -->
-      <a href="tel:{PHONE}" data-track="call-primary" aria-label="اتصال بالخط الرئيسي 01032194206" class="flex-1 min-w-0 py-2.5 px-2 bg-gradient-to-r from-rescue-600 via-rescue-500 to-amber-600 active:scale-95 hover:brightness-110 text-white font-black rounded-xl shadow-lg glow-red flex items-center justify-center gap-1.5 text-xs transition-transform">
-        <svg class="w-4 h-4 shrink-0 animate-pulse text-amber-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-        </svg>
-        <span class="truncate font-black">{PHONE_DISPLAY}</span>
+  <!-- Unified Mobile Bottom Bar -->
+  <div class="md:hidden fixed bottom-2 inset-x-2.5 z-50">
+    <div class="bg-[#0b0f17]/95 backdrop-blur-xl border border-amber-500/60 rounded-2xl p-1.5 shadow-2xl grid grid-cols-3 gap-1.5 text-center">
+      <a href="tel:{PHONE}" data-track="sticky-call-1" class="bg-gradient-to-r from-rescue-600 to-amber-500 text-white py-2.5 px-1.5 rounded-xl font-black text-[11px] whitespace-nowrap flex items-center justify-center gap-1 min-h-[44px] shadow">
+        <span>📞</span><span>اتصال فوري</span>
       </a>
-
-      <!-- Button 2: Secondary Hotline (01283038303) -->
-      <a href="tel:{PHONE_ALT}" data-track="call-secondary" aria-label="اتصال بطوارئ 2 01283038303" class="py-2.5 px-2.5 bg-slate-900 border border-amber-500/30 active:scale-95 hover:border-amber-400 text-amber-300 font-bold rounded-xl shadow flex items-center justify-center gap-1 text-[11px] shrink-0 transition-transform">
-        <span class="text-xs">📞</span>
-        <span class="font-mono font-bold">{PHONE_ALT}</span>
+      <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" data-track="sticky-whatsapp" class="bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 px-1.5 rounded-xl font-black text-[11px] whitespace-nowrap flex items-center justify-center gap-1 min-h-[44px] shadow">
+        <span>💬</span><span>واتساب GPS</span>
       </a>
-
-      <!-- Button 3: WhatsApp Location Link -->
-      <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener" data-track="whatsapp-location" aria-label="إرسال اللوكيشن على واتساب" class="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black rounded-xl shadow-md flex items-center justify-center gap-1 text-xs shrink-0 transition-transform">
-        <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.072.043.419-.101.824z"/>
-        </svg>
-        <span class="font-bold">واتساب</span>
+      <a href="tel:{PHONE_ALT}" data-track="sticky-call-2" class="bg-slate-800 border border-slate-700 text-slate-100 py-2.5 px-1.5 rounded-xl font-bold text-[11px] whitespace-nowrap flex items-center justify-center gap-1 min-h-[44px]">
+        <span>📱</span><span dir="ltr">01283038303</span>
       </a>
-
     </div>
-  </aside>
-"""
+  </div>
 
-def generate_local_business_schema(page_title, page_desc, page_url):
-    schema = {
-        "@context": "https://schema.org",
-        "@type": ["EmergencyService", "AutoRepair", "LocalBusiness"],
-        "name": "أوناش إنقاذ أولاد حجازي - لإنقاذ السيارات 24 ساعة",
-        "alternateName": ["أوناش إنقاذ أولاد حجازي", "ونش إنقاذ أولاد حجازي", "أولاد حجازي", "Awlad Hegazy", "Winch Awlad Hegazy", "ونش أولاد حجازي", "أوناش أولاد حجازي"],
-        "description": page_desc,
-        "url": page_url,
-        "telephone": PHONE_TEL,
-        "priceRange": "EGP 750 - EGP 3500",
-        "currenciesAccepted": "EGP",
-        "paymentAccepted": "Cash, Vodafone Cash, InstaPay, Visa, Mastercard",
-        "openingHoursSpecification": [
-            {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-                "opens": "00:00",
-                "closes": "23:59"
-            }
-        ],
-        "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": 30.1741147,
-            "longitude": 31.4761952
-        },
-        "hasMap": "https://maps.app.goo.gl/4JvQjcJFPNFqesXS7?g_st=awb",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "ميدان كارفور العبور - جولف سيتي مول، مطلع الدائري وطريق الإسماعيلية الصحراوي",
-            "addressLocality": "مدينة العبور",
-            "addressRegion": "محافظة القليوبية / القاهرة الكبرى",
-            "postalCode": "6361002",
-            "addressCountry": "EG"
-        },
-        "areaServed": [
-            {"@type": "AdministrativeArea", "name": "محافظة القاهرة"},
-            {"@type": "AdministrativeArea", "name": "محافظة الجيزة"},
-            {"@type": "AdministrativeArea", "name": "القاهرة الجديدة والتجمع الخامس"},
-            {"@type": "AdministrativeArea", "name": "مدينة الشيخ زايد و6 أكتوبر"},
-            {"@type": "AdministrativeArea", "name": "الطريق الدائري ومحور 26 يوليو"},
-            {"@type": "AdministrativeArea", "name": "طريق مصر الإسكندرية الصحراوي"},
-            {"@type": "AdministrativeArea", "name": "طريق السويس وطريق العين السخنة"}
-        ],
-        "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.9",
-            "reviewCount": "1420",
-            "bestRating": "5",
-            "worstRating": "1"
-        },
-        "hasOfferCatalog": {
-            "@type": "OfferCatalog",
-            "name": "خدمات أوناش إنقاذ ونقل السيارات والمعدات",
-            "itemListElement": [
-                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "سحب وإنقاذ السيارات الملاكي والحديثة"}},
-                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "سحب سيارات النقل الثقيل ورؤوس التريلات"}},
-                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "نقل الكرفانات والمكاتب الإدارية ومعدات المواقع الإنشائية"}},
-                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "نقل عربات الطعام المتنقلة (Food Trucks) وعربات الجولف كارت"}},
-                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "إنقاذ سيارات الحوادث والطرق السريعة"}},
-                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "شحن بطاريات وتغيير إطارات على الطريق"}}
-            ]
-        }
-    }
-    return f'<script type="application/ld+json">\n{json.dumps(schema, ensure_ascii=False, indent=2)}\n</script>'
+  <!-- Desktop Floating WhatsApp -->
+  <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" aria-label="إرسال موقعك عبر واتساب" class="hidden md:flex fixed bottom-5 left-5 z-40 items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-3 rounded-full font-black text-xs shadow-2xl border border-emerald-300/30 transition transform hover:-translate-y-0.5">
+    <span>💬</span>
+    <span>واتساب طوارئ GPS</span>
+  </a>
 
-def generate_faq_schema(faq_list):
-    schema = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": q,
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": a
-                }
-            } for q, a in faq_list
-        ]
-    }
-    return f'<script type="application/ld+json">\n{json.dumps(schema, ensure_ascii=False, indent=2)}\n</script>'
-
-print("Helper definitions complete.")
-
-
-def get_map_section():
-    return f'''
-  <!-- Google Maps Interactive Location Section -->
-  <section class="py-16 bg-slate-900/60 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        
-        <!-- Info Column -->
-        <div class="lg:col-span-5 space-y-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-black">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-            <span>نقطة الارتكاز الميداني المعتمدة (Live GPS)</span>
-          </div>
-
-          <h2 class="text-2xl md:text-4xl font-black text-white leading-tight">موقع تمركز أوناش إنقاذ أولاد حجازي على الخريطة</h2>
-          
-          <p class="text-slate-300 text-sm leading-relaxed">
-            يتمركز أسطول <strong class="text-amber-400">أوناش إنقاذ أولاد حجازي</strong> عند التقاطع الاستراتيجي الحيوي بين <strong>الطريق الدائري</strong> و<strong>طريق مصر الإسماعيلية الصحراوي</strong> أمام <strong>كارفور العبور وجولف سيتي مول</strong>، مما يتيح لأوناشنا الانطلاق الفوري والوصول خلال <strong>8 إلى 12 دقيقة فقط</strong> لكافة مناطق العبور، الشروق، مدينتي، التجمع، مدينة نصر، مصر الجديدة، والسلام.
-          </p>
-
-          <div class="space-y-2.5 text-xs text-slate-300 pt-2">
-            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-              <span class="text-base text-amber-400">📍</span>
-              <div>
-                <strong class="text-white block mb-0.5">نقطة التمركز الدقيقة:</strong>
-                كارفور العبور - جولف سيتي مول، تقاطع الطريق الدائري ومحور الإسماعيلية
-              </div>
-            </div>
-            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800">
-              <span class="text-base text-emerald-400">⚡</span>
-              <div>
-                <strong class="text-white block mb-0.5">سرعة الاستجابة الميدانية:</strong>
-                تحرك فوري خلال دقيقة واحدة، وصول لموقعك خلال 8 - 12 دقيقة
-              </div>
-            </div>
-          </div>
-
-          <div class="flex flex-col sm:flex-row items-center gap-3 pt-3">
-            <a href="{MAPS_URL}" target="_blank" class="w-full sm:w-auto px-6 py-3.5 bg-slate-900 border-2 border-emerald-500/50 hover:border-emerald-400 text-emerald-400 font-extrabold rounded-xl transition flex items-center justify-center gap-2 text-sm shadow-lg">
-              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-              <span>فتح في تطبيق خرائط Google</span>
-            </a>
-            <a href="tel:{PHONE}" class="w-full sm:w-auto px-6 py-3.5 bg-gradient-to-r from-rescue-600 to-amber-500 text-white font-black rounded-xl text-sm shadow-lg glow-red flex items-center justify-center gap-2">
-              <span>طلب الونش فوراً ({PHONE_DISPLAY})</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Map Iframe Column -->
-        <div class="lg:col-span-7">
-          <div class="relative rounded-3xl overflow-hidden border-2 border-amber-500/30 shadow-2xl bg-slate-950 aspect-[16/10] sm:aspect-[16/9]">
-            <iframe 
-              src="{MAPS_EMBED_URL}" 
-              width="100%" 
-              height="100%" 
-              style="border:0;" 
-              allowfullscreen="" 
-              loading="lazy" 
-              referrerpolicy="no-referrer-when-downgrade"
-              title="موقع أوناش إنقاذ أولاد حجازي كارفور العبور خرائط جوجل"
-              class="w-full h-full grayscale-[20%] contrast-[110%] hover:grayscale-0 transition-all duration-300">
-            </iframe>
-            
-            <div class="absolute bottom-3 right-3 bg-slate-950/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-amber-500/30 text-[11px] text-amber-300 font-bold flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span>نقطة تمركز أوناش أولاد حجازي الرسمية (كارفور العبور)</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-'''
-
-
-
-def generate_video_schema():
-    videos = [
-        {
-            "@context": "https://schema.org",
-            "@type": "VideoObject",
-            "name": "توثيق بالفيديو: نقل سيارة سوبر كار لامبورجيني هوراكان ليلاً - أوناش إنقاذ أولاد حجازي",
-            "description": "فيديو ميداني يوثق عملية سحب وتثبيت سيارة سوبر كار لامبورجيني ليلاً على أوناش إنقاذ أولاد حجازي بأربطة إطارات مطاطية مخصصة وإضاءات ليد توجيهية.",
-            "thumbnailUrl": "https://winchawladhegazy.com/assets/images/poster_lamborghini_night.jpg",
-            "uploadDate": "2026-11-06T20:00:00+02:00",
-            "contentUrl": "https://winchawladhegazy.com/assets/videos/hegazy_lamborghini_vip_night.mp4",
-            "embedUrl": "https://winchawladhegazy.com/index.html#videos"
-        },
-        {
-            "@context": "https://schema.org",
-            "@type": "VideoObject",
-            "name": "توثيق بالفيديو: تحميل ونقل لودر كاتربيلر CAT 930 نهاراً - أوناش إنقاذ أولاد حجازي",
-            "description": "استعراض لقدرات أوناش أولاد حجازي الهيدروليكية الثقيلة في سحب ونقل لوادر ومعدات البناء والمشروعات القومية بأمان تام.",
-            "thumbnailUrl": "https://winchawladhegazy.com/assets/images/poster_caterpillar_loader.jpg",
-            "uploadDate": "2026-11-06T20:00:00+02:00",
-            "contentUrl": "https://winchawladhegazy.com/assets/videos/hegazy_caterpillar_loader_day.mp4",
-            "embedUrl": "https://winchawladhegazy.com/index.html#videos"
-        },
-        {
-            "@context": "https://schema.org",
-            "@type": "VideoObject",
-            "name": "توثيق بالفيديو: إنقاذ ونقل سيارة ربع نقل محملة بالبضائع ليلاً - أوناش إنقاذ أولاد حجازي",
-            "description": "توثيق سحب وتأمين شاحنة بضائع تجارية بحمولتها الكاملة على الطريق السريع ليلاً بأضواء ليد محيطية لحماية الشحنة.",
-            "thumbnailUrl": "https://winchawladhegazy.com/assets/images/poster_commercial_pickup.jpg",
-            "uploadDate": "2026-11-06T20:00:00+02:00",
-            "contentUrl": "https://winchawladhegazy.com/assets/videos/hegazy_commercial_pickup_night.mp4",
-            "embedUrl": "https://winchawladhegazy.com/index.html#videos"
-        }
-    ]
-    return f'<script type="application/ld+json">\n{json.dumps(videos, ensure_ascii=False, indent=2)}\n</script>'
+  <!-- Light Analytics / GTM DataLayer Helper -->
+  <script>
+    (function(){{
+      window.dataLayer = window.dataLayer || [];
+      document.addEventListener('click', function(e){{
+        var a = e.target.closest('a[href^="tel:"], a[href*="wa.me"]');
+        if(!a) return;
+        window.dataLayer.push({{
+          event: a.href.indexOf('tel:') === 0 ? 'phone_call_click' : 'whatsapp_click',
+          cta_location: a.getAttribute('data-track') || 'inline',
+          link_url: a.href
+        }});
+      }});
+    }})();
+  </script>
+</body>
+</html>"""
