@@ -137,6 +137,46 @@ def calculator_and_form_js():
           window.open(url, '_blank', 'noopener,noreferrer');
         }});
       }}
+
+      var gpsBtn = document.getElementById('btn-detect-gps');
+      if (gpsBtn) {{
+        gpsBtn.addEventListener('click', function() {{
+          var locInput = document.getElementById('req-location');
+          var gpsNote = document.getElementById('gps-note');
+          if (!navigator.geolocation) {{
+            if (gpsNote) {{
+              gpsNote.textContent = 'المتصفح لا يدعم التحديد التلقائي؛ اكتب اسم منطقتك أو الشارع يدوياً.';
+              gpsNote.className = 'text-[11px] font-bold text-amber-700 mt-1 block';
+            }}
+            return;
+          }}
+          gpsBtn.disabled = true;
+          var oldTxt = gpsBtn.textContent;
+          gpsBtn.textContent = 'جاري التقاط موقعك...';
+          navigator.geolocation.getCurrentPosition(
+            function(pos) {{
+              var lat = pos.coords.latitude.toFixed(6);
+              var lng = pos.coords.longitude.toFixed(6);
+              if (locInput) locInput.value = 'https://maps.google.com/?q=' + lat + ',' + lng;
+              if (gpsNote) {{
+                gpsNote.textContent = '✓ تم التقاط إحداثيات الـ GPS بدقة وإدراج رابط الخريطة!';
+                gpsNote.className = 'text-[11px] font-bold text-emerald-700 mt-1 block';
+              }}
+              gpsBtn.textContent = '✓ تم التحديد';
+              gpsBtn.disabled = false;
+            }},
+            function() {{
+              if (gpsNote) {{
+                gpsNote.textContent = 'تعذر الوصول للـ GPS (أو لم يُمنح الإذن) — اكتب اسم المنطقة وسنصلك فوراً.';
+                gpsNote.className = 'text-[11px] font-bold text-amber-700 mt-1 block';
+              }}
+              gpsBtn.textContent = oldTxt;
+              gpsBtn.disabled = false;
+            }},
+            {{ enableHighAccuracy: true, timeout: 7000 }}
+          );
+        }});
+      }}
     }})();
   </script>"""
 
@@ -166,8 +206,12 @@ def calculator_section_html(show_form: bool = True):
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label for="req-location" class="block text-xs font-bold text-slate-700 mb-1">مكان العطل أو المنطقة</label>
+                <div class="flex items-center justify-between gap-1 mb-1">
+                  <label for="req-location" class="block text-xs font-bold text-slate-700">مكان العطل أو المنطقة</label>
+                  <button type="button" id="btn-detect-gps" class="text-[11px] font-black text-emerald-700 hover:text-emerald-800 underline">📍 حدد موقعي GPS</button>
+                </div>
                 <input id="req-location" type="text" placeholder="مثال: كارفور العبور / الدائري" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-amber-500 focus:outline-none">
+                <span id="gps-note" class="hidden" aria-live="polite"></span>
               </div>
               <div>
                 <label for="req-car" class="block text-xs font-bold text-slate-700 mb-1">نوع السيارة / الحمولة</label>
@@ -464,7 +508,7 @@ def build_homepage():
         <!-- Hero Primary Copy & Instant Actions -->
         <div class="lg:col-span-7 space-y-4 sm:space-y-5 text-center lg:text-right">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-black">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span class="radar-dot"></span>
             <span>نقطة ارتكاز العبور والدائري • وصول فعلي خلال {ETA_RANGE}</span>
           </div>
 
@@ -480,7 +524,7 @@ def build_homepage():
 
           <!-- Above-the-Fold Dual Conversion Buttons -->
           <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
-            <a href="tel:{PHONE}" data-track="hero-call" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-rescue-600 to-amber-500 hover:brightness-110 text-white font-black text-base shadow-xl glow-red transition flex items-center justify-center gap-2.5">
+            <a href="tel:{PHONE}" data-track="hero-call" class="btn-shimmer w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-rescue-600 to-amber-500 hover:brightness-110 text-white font-black text-base shadow-xl glow-red transition flex items-center justify-center gap-2.5">
               <span>📞</span>
               <span>اطلب الونش فوراً: <span dir="ltr">{PHONE_DISPLAY}</span></span>
             </a>
@@ -509,13 +553,13 @@ def build_homepage():
 
         <!-- Hero Right/Left Fleet Visual Card -->
         <div class="lg:col-span-5 hidden sm:block">
-          <div class="rounded-3xl bg-slate-900/90 border border-amber-500/40 p-4 shadow-2xl space-y-3">
+          <div class="hero-float rounded-3xl bg-slate-900/90 border border-amber-500/40 p-4 shadow-2xl space-y-3">
             <div class="flex items-center justify-between text-xs font-bold border-b border-slate-800 pb-2.5">
               <span class="text-emerald-400 flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="radar-dot"></span>
                 وحدات العبور وشرق القاهرة متاحة الآن
               </span>
-              <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-black">HEGAZY50</span>
+              <button type="button" data-copy="HEGAZY50" class="px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-black transition cursor-pointer">HEGAZY50 📋</button>
             </div>
             <div class="rounded-2xl overflow-hidden aspect-[16/9] bg-black">
               <img src="assets/images/hegazy_luxury_car_flatbed.webp" alt="نقل سيارة كوبرا على ونش أولاد حجازي المسطح في العبور" width="1024" height="461" loading="eager" class="w-full h-full object-cover">
@@ -987,8 +1031,12 @@ def build_contact():
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="req-location" class="block text-xs font-bold text-slate-700 mb-1">نقطة الالتقاط / المنطقة</label>
+                  <div class="flex items-center justify-between gap-1 mb-1">
+                    <label for="req-location" class="block text-xs font-bold text-slate-700">نقطة الالتقاط / المنطقة</label>
+                    <button type="button" id="btn-detect-gps" class="text-[11px] font-black text-emerald-700 hover:text-emerald-800 underline">📍 حدد موقعي GPS</button>
+                  </div>
                   <input id="req-location" type="text" placeholder="مثال: مدينة العبور الحي الخامس" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900">
+                  <span id="gps-note" class="hidden" aria-live="polite"></span>
                 </div>
                 <div>
                   <label for="req-car" class="block text-xs font-bold text-slate-700 mb-1">فئة المركبة</label>
