@@ -7,13 +7,16 @@ from build_winch_helpers import DOMAIN, BRAND_NAME, PHONE, PHONE_ALT, WHATSAPP_L
 from data_geo_obour_east import DISTRICTS_DATA
 from data_geo_highways_govs import HIGHWAYS_GOVS_DATA
 from data_guides import GUIDES_DATA
+from data_expansion_part1 import EXPANSION_DISTRICTS_28
+from data_expansion_part2 import EXPANSION_GOVS_HIGHWAYS_14, EXPANSION_GUIDES_14
 
 BASE_DIR = r"D:\winch-hegazy"
 INDEXNOW_KEY = "3f8a92b104dc4a8e99b2e7fa811c7694"
 
 
 def main():
-    geo_items = DISTRICTS_DATA + HIGHWAYS_GOVS_DATA
+    geo_items = DISTRICTS_DATA + HIGHWAYS_GOVS_DATA + EXPANSION_DISTRICTS_28 + EXPANSION_GOVS_HIGHWAYS_14
+    guide_items = GUIDES_DATA + EXPANSION_GUIDES_14
     all_urls = [
         (f"{DOMAIN}/", "daily", "1.0"),
         (f"{DOMAIN}/services.html", "weekly", "0.9"),
@@ -29,7 +32,7 @@ def main():
     for it in geo_items:
         prio = "0.85" if it["cluster"] in ("obour", "highways") else "0.8"
         all_urls.append((f"{DOMAIN}/blog/{it['slug']}", "weekly", prio))
-    for g in GUIDES_DATA:
+    for g in guide_items:
         all_urls.append((f"{DOMAIN}/blog/{g['slug']}", "weekly", "0.8"))
     all_urls.extend([
         (f"{DOMAIN}/privacy-policy.html", "yearly", "0.3"),
@@ -99,7 +102,7 @@ Sitemap: {DOMAIN}/sitemap.xml
     )
     guide_lines = "\n".join(
         f"- [{g['title'].split('|')[0].strip()}]({DOMAIN}/blog/{g['slug']}): {g['h1']}."
-        for g in GUIDES_DATA
+        for g in guide_items
     )
     llms_txt = f"""# {BRAND_NAME} (Awlad Hegazy Car Towing Egypt)
 > أسطول الإنقاذ الهيدروليكي السريع المتمركز أمام كارفور العبور وجولف سيتي عند تقاطع الدائري وطريق الإسماعيلية لخدمة مدينة العبور وشرق القاهرة خلال 8-12 دقيقة، وكافة أنحاء جمهورية مصر العربية 24 ساعة بأوناش مسطحة كاملة النزول وأسعار عادلة تبدأ من 750 ج.م بدون أي إكرامية.
@@ -128,10 +131,10 @@ Sitemap: {DOMAIN}/sitemap.xml
 - [فيديو نقل لودر كاتربيلر CAT 930]({DOMAIN}/videos/caterpillar-loader-transport.html)
 - [فيديو إنقاذ سيارة نقل تجاري بحمولتها ليلاً]({DOMAIN}/videos/commercial-truck-rescue.html)
 
-## التغطية الجغرافية للمدن والطرق السريعة والمحافظات (70 صفحة)
+## التغطية الجغرافية للمدن والطرق السريعة والمحافظات ({len(geo_items)} صفحة)
 {geo_lines}
 
-## أدلة الأعطال والأسعار ونقل السيارات المتخصصة (20 دليلاً)
+## أدلة الأعطال والأسعار ونقل السيارات المتخصصة ({len(guide_items)} دليلاً)
 {guide_lines}
 """
     with open(os.path.join(BASE_DIR, "llms.txt"), "w", encoding="utf-8") as f:

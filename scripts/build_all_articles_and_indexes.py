@@ -24,6 +24,8 @@ from build_winch_helpers import (
 from data_geo_obour_east import DISTRICTS_DATA
 from data_geo_highways_govs import HIGHWAYS_GOVS_DATA
 from data_guides import GUIDES_DATA
+from data_expansion_part1 import EXPANSION_DISTRICTS_28
+from data_expansion_part2 import EXPANSION_GOVS_HIGHWAYS_14, EXPANSION_GUIDES_14
 
 BASE_DIR = r"D:\winch-hegazy"
 BLOG_DIR = os.path.join(BASE_DIR, "blog")
@@ -110,7 +112,7 @@ def render_geo_article(item: dict, idx: int) -> str:
     brand_a = pick_brand_alias(idx)
     brand_b = pick_brand_alias(idx + 3)
 
-    # Rotate distinct section headings and analytical transitions per index to minimize 5-gram boilerplate
+    # Rotate distinct section headings and analytical transitions per index with independent strides
     h2_cov = [
         f"خريطة التغطية والمناطق المخدومة داخل {area}",
         f"تفاصيل الانتشار الميداني والشوارع الحيوية في {area}",
@@ -118,7 +120,10 @@ def render_geo_article(item: dict, idx: int) -> str:
         f"نطاق حركة وحدات الإنقاذ في {area} ومحيطها",
         f"أين تتمركز سياراتنا داخل {area} وكيف تغطي كل قطاع؟",
         f"محطات ومعالم التغطية السريعة داخل {area}",
-    ][idx % 6]
+        f"نقاط الاستجابة الأولى في {area} والشوارع المتاخمة",
+        f"كيف تصل أوناشنا سريعاً إلى مختلف ميادين {area}؟",
+        f"التوزيع الجغرافي لوحدات السحب حول {area}",
+    ][idx % 9]
 
     h2_srv = [
         f"باقة خدمات إنقاذ وسحب المركبات المتاحة في {area}",
@@ -127,7 +132,8 @@ def render_geo_article(item: dict, idx: int) -> str:
         f"حلول الطوارئ والسطحات المجهزة لسائقي {area}",
         f"ما الذي يقدمه فريقنا عند تعطل مركبتك داخل {area}؟",
         f"خدمات الملاكي، الدفع الرباعي، والنقل في {area}",
-    ][idx % 6]
+        f"قدرات الأوناش الهيدروليكية والمساعدة الفورية في {area}",
+    ][idx % 7]
 
     h2_fleet = [
         f"ملاءمة نوع الونش لطبيعة طرق وتقاطعات {area}",
@@ -136,7 +142,8 @@ def render_geo_article(item: dict, idx: int) -> str:
         f"كيف نحمي العفشة والفتيس أثناء النقل من {area}؟",
         f"تجهيزات الرفع ومنع الاحتكاك داخل طرق {area}",
         f"مواصفات الأسطول العامل في قطاع {area}",
-    ][idx % 6]
+        f"الضوابط الفنية للتحميل ومراكز الصيانة قرب {area}",
+    ][(idx * 2 + 1) % 7]
 
     h2_price = [
         f"سياسة التسعير وتقديرات التكلفة في {area}",
@@ -145,7 +152,8 @@ def render_geo_article(item: dict, idx: int) -> str:
         f"تفاصيل حساب الرحلات والنقل من {area} إلى الورش والتوكيلات",
         f"ضمان التكلفة الصافية ومنع الإكراميات في {area}",
         f"أمثلة التسعيرة المعلنة لرحلات السحب داخل {area}",
-    ][idx % 6]
+        f"معايير حساب السعر النهائي لخدمة {area}",
+    ][(idx + 3) % 7]
 
     h2_safe = [
         f"إرشادات الأمان الفوري للسائقين المتعطلين في {area}",
@@ -154,7 +162,7 @@ def render_geo_article(item: dict, idx: int) -> str:
         f"قواعد الوقوف الصحيح وطلب المساعدة السريعة داخل {area}",
         f"بروتوكول السلامة المرورية عند أعطال {area}",
         f"توجيهات ميدانية تضمن سلامتك على طرق {area}",
-    ][idx % 6]
+    ][(idx + 2) % 6]
 
     h2_faq = [
         f"إجابات الأسئلة المتكررة حول ونش إنقاذ {area}",
@@ -163,7 +171,7 @@ def render_geo_article(item: dict, idx: int) -> str:
         f"كل ما تسأل عنه قبل طلب الونش داخل {area}",
         f"توضيحات هامة لرواد طرق {area} حول الخدمة 24 ساعة",
         f"الأسئلة الأكثر طرحاً من عملائنا في {area}",
-    ][idx % 6]
+    ][(idx + 4) % 6]
 
     # Rich local landmark cards (4-6 items per page)
     lm_html = []
@@ -271,12 +279,26 @@ def render_geo_article(item: dict, idx: int) -> str:
             f"<strong>شحن بطاريات 12/24 فولت في {area}:</strong> وحدات إغاثة سريعة تعالج توقف التشغيل الكهربائي في الدقائق الأولى دون نقل كامل إذا أمكن.",
             f"<strong>سحب البضائع والكلاركات قرب {area}:</strong> دعم صناعي وتجاري مستمر للسيارات الربع نقل والجامبو المحملة واللوادر الخفيفة.",
         ],
+        [
+            f"<strong>تغطية السيارات الحديثة والهايبرد داخل {area}:</strong> رفع مسطح أفقي يمنع توليد التيار العكسي أو تضرر علب التروس والبطارية الهجينة في {area}.",
+            f"<strong>استجابة طوارئ الحوادث في {area}:</strong> واير سحب هيدروليكي وزلاجات إطارات لرفع المركبات المتعطلة بأمان نحو الورشة.",
+            f"<strong>تبديل إطارات سريع على طرق {area}:</strong> مفاتيح عزم حديثة وكوريك هيدروليكي لاستبدال الكاوتش التالف دون خدش الجنط.",
+            f"<strong>توصيل وقود وإنعاش بطارية بمحيط {area}:</strong> مساعدة طرقية فورية تغنيك عن السحب إذا كان العطل بسيطاً.",
+            f"<strong>نقل الجولف كارت والكرفانات في {area}:</strong> أربطة مبطنة تحفظ الفيبر جلاس وزجاج عربات الطعام والمعدات الخفيفة.",
+        ],
+        [
+            f"<strong>منصة هيدروليكية شاملة بمحيط {area}:</strong> تنحني الطبلية بمستوى الطريق لترفع سيارة الملاكي والـ SUV بانسياب كامل في {area}.",
+            f"<strong>عناية خاصة بفرامل اليد الإلكترونية في {area}:</strong> تحرير هادئ أو تركيب زلاجات للعجلات المقفولة لحماية الأقراص والمحاور.",
+            f"<strong>سحب آمن من منحدرات ومواقف {area}:</strong> تحكم دقيق بمكابح الرفع لمنع انزلاق السيارة أثناء التموضع.",
+            f"<strong>إنقاذ ليلي مضاء داخل {area}:</strong> فلاشرات تحذيرية وكشافات عمل واضحة لتأمين الموقع طوال 24 ساعة.",
+            f"<strong>دعم الأساطيل التجارية والمصانع قرب {area}:</strong> شحن الفان والدبابة بحمولتها الكاملة والكلاركات دون تأخير.",
+        ],
     ]
-    srv_bullets = s_sets[idx % 3]
+    srv_bullets = s_sets[(idx * 3 + 1) % 5]
     srv_html = "\n          ".join(f'<li class="card-light-soft p-4 rounded-2xl text-xs sm:text-sm text-slate-700 leading-relaxed">{sb}</li>' for sb in srv_bullets)
 
-    # Expanded contextual analysis paragraphs rotated across 3 editorial patterns to maximize uniqueness
-    pat = idx % 3
+    # Expanded contextual analysis paragraphs rotated across 5 editorial patterns using a coprime index
+    pat = (idx + 1) % 5
     if pat == 0:
         extra_context_p1 = (
             f"يواجه سائقو المركبات أثناء تعطل سياراتهم داخل <strong>{area}</strong> تحدياً حقيقياً يجمع بين الأمان على الطريق وسرعة إيجاد معدة سحب نظيفة بسعر واضح. "
@@ -313,7 +335,7 @@ def render_geo_article(item: dict, idx: int) -> str:
             f"ولا يخضع طلب ونش الإنقاذ في <strong>{area}</strong> لأي مفاجآت مالية عند انتهاء المهمة؛ حيث نحدد عبر غرفة تشغيل <strong>{brand_a}</strong> بالـ <strong>{base}</strong> قيمة الرحلة بدقة من الدقيقة الأولى، "
             f"بالاعتماد على مبادئ <a href=\"/pricing.html\" class=\"text-amber-700 underline font-bold\">التسعير الشفاف بالكيلومتر</a> ومنع الإكراميات، مع سداد مرن بكاش أو إنستاباي ومزايا <a href=\"/blog/winch-offers-discounts-cairo.html\" class=\"text-rescue-700 underline font-bold\">عرض HEGAZY50</a> على المسافات."
         )
-    else:
+    elif pat == 2:
         extra_context_p1 = (
             f"يستلزم التوقف الاضطراري لأي مركبة في شوارع وميادين <strong>{area}</strong> تدخلاً احترافياً يحمي سلامة الأسرة ويمنع تعطل السير. "
             f"وانطلاقاً من الارتكاز الدائم لـ <strong>{brand_b}</strong> بمحيط <strong>{base}</strong> تتحرك أقرب وحدة هيدروليكية فور اتصالك على <a href=\"tel:{PHONE}\" class=\"font-black text-rescue-700 underline\" dir=\"ltr\">{PHONE_DISPLAY}</a> لتصل خلال <strong>{eta}</strong>."
@@ -330,6 +352,42 @@ def render_geo_article(item: dict, idx: int) -> str:
         extra_context_p4 = (
             f"أما عن البند المالي في <strong>{area}</strong>، فإن التعاقد الهاتفي مع <strong>{brand_a}</strong> المتمركز في <strong>{base}</strong> يضمن لك رقماً ثابتاً ومعلناً قبل تحرك السائق؛ "
             f"استناداً إلى سياسة <a href=\"/pricing.html\" class=\"text-amber-700 underline font-bold\">الأسعار الموثقة دون استغلال</a> ومشاركة رسوم الكارتة، وإتاحة الدفع بإنستاباي والمحافظ الإلكترونية وخصومات <a href=\"/blog/winch-offers-discounts-cairo.html\" class=\"text-rescue-700 underline font-bold\">HEGAZY50</a>."
+        )
+    elif pat == 3:
+        extra_context_p1 = (
+            f"يفضّل ملاك السيارات في <strong>{area}</strong> التعامل مع منظومة سحب معتمدة تدرك مداخل الحي ومخارجه وتصل فوراً دون وسطاء. "
+            f"لذا يضع <strong>{brand_b}</strong> شاحنات إنقاذ مستعدة باستمرار حول <strong>{base}</strong> وتلبي بلاغات <a href=\"tel:{PHONE}\" class=\"font-black text-rescue-700 underline\" dir=\"ltr\">{PHONE_DISPLAY}</a> خلال <strong>{eta}</strong>."
+        )
+        extra_context_p2 = (
+            f"بسبب ظروف الحركة وتخطيط الطرق في <strong>{area}</strong>، يتضح أن {item['road_nature']} "
+            f"مما يجعل السطحات الكاملة منقذاً أساسياً لمنع أي خدوش أو أضرار ميكانيكية لمركبات {area}. "
+            f"يمكنك التعرف على مواصفات السطحات عبر <a href=\"/services.html\" class=\"text-amber-700 underline font-bold\">صفحة خدماتنا</a> أو <a href=\"/blog/automatic-cvt-gearbox-towing.html\" class=\"text-amber-700 underline font-bold\">دليل حماية الفتيس الأوتوماتيك</a>."
+        )
+        extra_context_p3 = (
+            f"وعند الوصول لوجهتك المختارة انطلاقاً من <strong>{area}</strong> يتعاون معك الطاقم بالكامل؛ حيث {item['workshops']} "
+            f"ويمثل الرقم الثانوي <a href=\"tel:{PHONE_ALT}\" class=\"font-bold text-slate-900 underline\" dir=\"ltr\">{PHONE_ALT}</a> قناة إضافية دائمة لمتابعة توقيت الإنزال بدقة."
+        )
+        extra_context_p4 = (
+            f"وفي ما يخص تسعيرة السحب داخل <strong>{area}</strong>، يلتزم مشرف <strong>{brand_a}</strong> بالشفافية الكاملة بمجرد معرفة موقعك قرب <strong>{base}</strong> "
+            f"وفق لائحة <a href=\"/pricing.html\" class=\"text-amber-700 underline font-bold\">أسعار 2026 المعتمدة</a> التي تمنع البقشيش الإجباري وتقبل كافة طرق التحويل الإلكتروني بخصم <a href=\"/blog/winch-offers-discounts-cairo.html\" class=\"text-rescue-700 underline font-bold\">HEGAZY50</a>."
+        )
+    else:
+        extra_context_p1 = (
+            f"يشكّل التمركز السريع لأوناش الإنقاذ داخل <strong>{area}</strong> طوق نجاة حقيقياً عند تعطل الموتور أو الإطارات أو البطارية في أي ساعة. "
+            f"فوحدات <strong>{brand_b}</strong> المحيطة بـ <strong>{base}</strong> مهيأة لتلبية اتصالك على <a href=\"tel:{PHONE}\" class=\"font-black text-rescue-700 underline\" dir=\"ltr\">{PHONE_DISPLAY}</a> والوصول في زمن قياسي قدره <strong>{eta}</strong>."
+        )
+        extra_context_p2 = (
+            f"وتبرز متطلبات التشغيل الدقيقة لسيارات <strong>{area}</strong> من حقيقة أن {item['road_nature']} "
+            f"الأمر الذي يجعل الرفع بالمنصة الهيدروليكية المائلة وأربطة الكاوتش الناعمة أفضل بكثير من السحب التقليدي. "
+            f"شاهد تفصيلاً أوسع في <a href=\"/blog/vip-zero-car-transport.html\" class=\"text-amber-700 underline font-bold\">دليل السيارات الفارهة</a> وقائمة <a href=\"/services.html\" class=\"text-amber-700 underline font-bold\">تجهيزات الأسطول</a>."
+        )
+        extra_context_p3 = (
+            f"من ناحية المسار بعد التحميل في <strong>{area}</strong>، تغطي رحلاتنا كافة مراكز الإصلاح والتوكيلات؛ إذ {item['workshops']} "
+            f"مع بقاء الخط الساخن <a href=\"tel:{PHONE_ALT}\" class=\"font-bold text-slate-900 underline\" dir=\"ltr\">{PHONE_ALT}</a> متاحاً في كل الأوقات لتعديلات المسار."
+        )
+        extra_context_p4 = (
+            f"وتتميز تكاليف <strong>{brand_a}</strong> في <strong>{area}</strong> بالوضوح التام قبل الانطلاق من نقطة <strong>{base}</strong> "
+            f"استناداً لسياسة <a href=\"/pricing.html\" class=\"text-amber-700 underline font-bold\">أرخص تسعيرة عادلة</a> وبدون عمولات مخفية، مع دعم الدفع بكاش وإنستاباي وعرض <a href=\"/blog/winch-offers-discounts-cairo.html\" class=\"text-rescue-700 underline font-bold\">HEGAZY50</a>."
         )
 
     service_schema = {
@@ -491,7 +549,7 @@ def render_geo_article(item: dict, idx: int) -> str:
         <p class="text-xs text-slate-600">تصفح أيضاً نطاقاتنا المرتبطة بخط سير <strong>{area}</strong> أو عد إلى <a href="/" class="text-rescue-700 underline font-bold">بوابة {BRAND_NAME} الرئيسية</a> و<a href="/services.html" class="text-amber-700 underline font-bold">صفحة الخدمات</a>:</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {"".join(nlinks_html)}
-          <a href="/coverage.html" class="p-3 rounded-xl bg-slate-900 text-amber-300 font-black text-xs text-center hover:bg-slate-800 transition">دليل التغطية الشامل (90+ موقع) ←</a>
+          <a href="/coverage.html" class="p-3 rounded-xl bg-slate-900 text-amber-300 font-black text-xs text-center hover:bg-slate-800 transition">دليل التغطية الشامل (145+ موقع) ←</a>
         </div>
       </section>
     </article>
@@ -655,7 +713,7 @@ def render_guide_article(g: dict, idx: int) -> str:
         <h2 class="text-lg font-black text-slate-900">أدلة وصفحات تغطية قد تهمك أيضاً</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {"".join(related_html)}
-          <a href="/blog/" class="p-3 rounded-xl bg-slate-900 text-amber-300 font-black text-xs text-center">العودة لدليل الإنقاذ (90+ مقال) ←</a>
+          <a href="/blog/" class="p-3 rounded-xl bg-slate-900 text-amber-300 font-black text-xs text-center">العودة لدليل الإنقاذ (146+ مقال) ←</a>
         </div>
       </section>
     </article>
@@ -665,8 +723,9 @@ def render_guide_article(g: dict, idx: int) -> str:
 
 
 def build_coverage_and_blog_indexes(geo_items, guide_items):
-    # 1. coverage.html linking neatly to ALL 70 geo pages + 10 key guides by cluster
-    cov_title = "خريطة تغطية ونش إنقاذ أولاد حجازي في مصر | 90+ منطقة ومحور"
+    # 1. coverage.html linking neatly to ALL geo pages + key guides by cluster
+    total_all = len(geo_items) + len(guide_items)
+    cov_title = f"خريطة تغطية ونش إنقاذ أولاد حجازي في مصر | {len(geo_items)}+ منطقة ومحور"
     cov_desc = f"اكتشف مناطق تغطية أوناش إنقاذ أولاد حجازي بالعبور وشرق القاهرة والدائري وجميع محافظات مصر خلال دقائق. اتصل الآن {PHONE_DISPLAY} بدون إكرامية."
     cov_url = f"{DOMAIN}/coverage.html"
 
@@ -718,7 +777,7 @@ def build_coverage_and_blog_indexes(geo_items, guide_items):
   <main id="main-content" class="bg-slate-50 pb-16">
     <section class="bg-[#0b0f17] text-white py-12 sm:py-16 border-b border-slate-800 text-center">
       <div class="max-w-4xl mx-auto px-4 space-y-3">
-        <span class="px-3 py-1 rounded-full text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 inline-block">70+ منطقة ومحور مغطى ميدانياً على مدار 24 ساعة</span>
+        <span class="px-3 py-1 rounded-full text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 inline-block">{len(geo_items)}+ منطقة ومحور مغطى ميدانياً على مدار 24 ساعة</span>
         <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white">دليل وخريطة مناطق تغطية أوناش إنقاذ أولاد حجازي في مصر</h1>
         <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">اختر مدينتك أو الطريق السريع أو المحافظة لمعرفة نقطة التمركز المباشرة وزمن الوصول والتسعيرة العادلة بدون إكرامية.</p>
         <div class="flex flex-wrap justify-center gap-2 pt-2 text-xs font-bold">
@@ -733,7 +792,7 @@ def build_coverage_and_blog_indexes(geo_items, guide_items):
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-14">
       {"".join(cluster_sections)}
       <section class="card-light rounded-3xl p-6 sm:p-8 space-y-4">
-        <h2 class="text-lg sm:text-xl font-black text-slate-900">أدلة الطوارئ، الأسعار، ونقل السيارات المتخصصة (20 دليلاً)</h2>
+        <h2 class="text-lg sm:text-xl font-black text-slate-900">أدلة الطوارئ، الأسعار، ونقل السيارات المتخصصة ({len(guide_items)} دليلاً)</h2>
         <div class="flex flex-wrap gap-2.5">{guide_pills}</div>
       </section>
 
@@ -756,9 +815,9 @@ def build_coverage_and_blog_indexes(geo_items, guide_items):
         f.write(cov_html)
     print("✓ Built coverage.html")
 
-    # 2. blog/index.html with interactive JS category tabs + search + pagination (keep all 90 <a> crawlable cleanly!)
-    blog_title = "مدونة ودليل إنقاذ السيارات والمناطق (90+ مقال) | أولاد حجازي"
-    blog_desc = f"الموسوعة الشاملة لإنقاذ السيارات في العبور والقاهرة والمحافظات: نصائح الأعطال، الأسعار، وتغطية 70+ منطقة. اتصل {PHONE_DISPLAY} 24 ساعة بدون إكرامية."
+    # 2. blog/index.html with interactive JS category tabs + search + pagination (keep all articles crawlable!)
+    blog_title = f"مدونة ودليل إنقاذ السيارات والمناطق ({total_all} مقال) | أولاد حجازي"
+    blog_desc = f"الموسوعة الشاملة لإنقاذ السيارات في العبور والقاهرة والمحافظات: نصائح الأعطال، الأسعار، وتغطية {len(geo_items)}+ منطقة. اتصل {PHONE_DISPLAY} 24 ساعة بدون إكرامية."
     blog_url = f"{DOMAIN}/blog/"
 
     all_cards = []
@@ -803,7 +862,7 @@ def build_coverage_and_blog_indexes(geo_items, guide_items):
   <main id="main-content" class="bg-slate-50 pb-16">
     <section class="bg-[#0b0f17] text-white py-12 border-b border-slate-800 text-center">
       <div class="max-w-4xl mx-auto px-4 space-y-3">
-        <span class="px-3 py-1 rounded-full text-xs font-black bg-amber-500/20 text-amber-300 border border-amber-500/40 inline-block">90+ دليلاً جغرافياً وإرشادياً لإنقاذ السيارات</span>
+        <span class="px-3 py-1 rounded-full text-xs font-black bg-amber-500/20 text-amber-300 border border-amber-500/40 inline-block">{total_all} دليلاً جغرافياً وإرشادياً لإنقاذ السيارات</span>
         <h1 class="text-2xl sm:text-4xl font-black text-white">مدونة وموسوعة أوناش إنقاذ أولاد حجازي للطرق والسيارات</h1>
         <p class="text-slate-300 text-xs sm:text-sm max-w-2xl mx-auto">ابحث باسم منطقتك أو الطريق السريع أو نوع العطل للوصول الفوري إلى خطوات الإنقاذ السليمة وأقرب نقطة ارتكاز.</p>
       </div>
@@ -813,12 +872,12 @@ def build_coverage_and_blog_indexes(geo_items, guide_items):
       <!-- Filter & Search Toolbar -->
       <div class="card-light rounded-2xl p-4 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
         <div class="flex flex-wrap gap-2" id="blog-filter-tabs">
-          <button type="button" onclick="filterBlog('all', this)" class="cat-btn px-3.5 py-2 rounded-xl bg-slate-900 text-amber-300 font-black text-xs">الكل (90)</button>
+          <button type="button" onclick="filterBlog('all', this)" class="cat-btn px-3.5 py-2 rounded-xl bg-slate-900 text-amber-300 font-black text-xs">الكل ({total_all})</button>
           <button type="button" onclick="filterBlog('obour', this)" class="cat-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs">العبور وشرق القاهرة</button>
           <button type="button" onclick="filterBlog('highways', this)" class="cat-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs">الطرق السريعة والدائري</button>
           <button type="button" onclick="filterBlog('cairo_giza', this)" class="cat-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs">القاهرة والجيزة</button>
           <button type="button" onclick="filterBlog('governorates', this)" class="cat-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs">المحافظات والسفر</button>
-          <button type="button" onclick="filterBlog('guides', this)" class="cat-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs">أدلة فنية وأسعار</button>
+          <button type="button" onclick="filterBlog('guides', this)" class="cat-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs">أدلة فنية وأسعار ({len(guide_items)})</button>
         </div>
         <div class="w-full lg:w-72">
           <input id="blog-search" type="search" oninput="searchBlog(this.value)" placeholder="ابحث: العبور، الدائري، فتيس، كلارك..." class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs text-slate-900 focus:border-amber-500 focus:outline-none">
@@ -896,19 +955,20 @@ def build_coverage_and_blog_indexes(geo_items, guide_items):
 
 
 def main():
-    geo_items = DISTRICTS_DATA + HIGHWAYS_GOVS_DATA
+    geo_items = DISTRICTS_DATA + HIGHWAYS_GOVS_DATA + EXPANSION_DISTRICTS_28 + EXPANSION_GOVS_HIGHWAYS_14
+    guide_items = GUIDES_DATA + EXPANSION_GUIDES_14
     for i, item in enumerate(geo_items):
         html = render_geo_article(item, i)
         with open(os.path.join(BLOG_DIR, item["slug"]), "w", encoding="utf-8") as f:
             f.write(html)
 
-    for j, g in enumerate(GUIDES_DATA):
+    for j, g in enumerate(guide_items):
         html = render_guide_article(g, j)
         with open(os.path.join(BLOG_DIR, g["slug"]), "w", encoding="utf-8") as f:
             f.write(html)
 
-    build_coverage_and_blog_indexes(geo_items, GUIDES_DATA)
-    print(f"✓ Built {len(geo_items)} geo pages + {len(GUIDES_DATA)} guide pages + coverage.html + blog/index.html!")
+    build_coverage_and_blog_indexes(geo_items, guide_items)
+    print(f"✓ Built {len(geo_items)} geo pages + {len(guide_items)} guide pages + coverage.html + blog/index.html!")
 
 
 if __name__ == "__main__":

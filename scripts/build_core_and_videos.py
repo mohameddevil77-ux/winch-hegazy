@@ -396,7 +396,7 @@ def build_homepage():
         ("الإسكندرية والساحل الشمالي", "/blog/winch-alexandria-north.html"),
         ("دليل أرخص أسعار ونش بمصر", "/blog/ar5as-winch-enqaz-misr.html"),
         ("دليل أقرب ونش عبر GPS", "/blog/agrab-winch-qarib-meni.html"),
-        ("كل المناطق والمقالات (90+)", "/coverage.html"),
+        ("كل المناطق والمقالات (145+)", "/coverage.html"),
     ]
     zone_pills_2 = "\n".join(
         f'<a href="{href}" class="px-3 py-2 rounded-xl bg-white border border-slate-300 hover:border-amber-500 hover:text-rescue-700 text-slate-800 font-bold text-xs transition text-center">{label}</a>'
@@ -571,7 +571,7 @@ def build_homepage():
         <div class="card-light rounded-3xl p-6 sm:p-8 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <h3 class="text-lg sm:text-xl font-black text-slate-900">تغطية القاهرة الكبرى والطرق السريعة والمحافظات</h3>
-            <a href="/coverage.html" class="text-xs font-black text-amber-700 hover:underline">تصفح دليل 90+ منطقة ومحور ←</a>
+            <a href="/coverage.html" class="text-xs font-black text-amber-700 hover:underline">تصفح دليل 145+ منطقة ومحور ←</a>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             {zone_pills_2}
