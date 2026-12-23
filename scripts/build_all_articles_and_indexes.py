@@ -26,6 +26,7 @@ from data_geo_highways_govs import HIGHWAYS_GOVS_DATA
 from data_guides import GUIDES_DATA
 from data_expansion_part1 import EXPANSION_DISTRICTS_28
 from data_expansion_part2 import EXPANSION_GOVS_HIGHWAYS_14, EXPANSION_GUIDES_14
+from data_expansion_part3 import EXPANSION_PART3_GEO_48, EXPANSION_PART3_GUIDES_12
 
 BASE_DIR = r"D:\winch-hegazy"
 BLOG_DIR = os.path.join(BASE_DIR, "blog")
@@ -254,7 +255,23 @@ def render_geo_article(item: dict, idx: int) -> str:
             f"تواصل هاتفيّاً مع الخط الرئيسي <a href=\"tel:{PHONE}\" class=\"font-black text-rescue-700 underline\" dir=\"ltr\">{PHONE_DISPLAY}</a> وارفع إحداثياتك بالواتساب.",
             f"راجع التسعيرة المتفق عليها واستلم سيارتك بأمان عبر <strong>{brand_a}</strong> خلال {eta}.",
         ]
-    ol_html = "\n          ".join(f'<li class="leading-relaxed text-xs sm:text-sm text-slate-700">{st}</li>' for st in step_list)
+    ol_steps_titles = [
+        "الخطوة الأولى: تأمين المركبة",
+        "الخطوة الثانية: التحذير الضوئي",
+        "الخطوة الثالثة: حماية الركاب",
+        "الخطوة الرابعة: طلب GPS الفوري",
+        "الخطوة الخامسة: تأكيد السعر والوصول",
+    ]
+    ol_html = "\n          ".join(
+        f'''<div class="article-step-card" tabindex="0">
+              <span class="article-step-num" aria-hidden="true">0{si + 1}</span>
+              <div class="relative z-10 space-y-2">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 font-black text-[11px]">{ol_steps_titles[si]}</span>
+                <p class="leading-relaxed text-xs sm:text-sm text-orange-50">{st}</p>
+              </div>
+            </div>'''
+        for si, st in enumerate(step_list)
+    )
 
     # Rotate 5 unique service framing sets for low shingle overlap
     s_sets = [
@@ -426,7 +443,7 @@ def render_geo_article(item: dict, idx: int) -> str:
           </div>
 
           <h1 class="text-2xl sm:text-4xl font-black text-white leading-[1.28]">
-            ونش إنقاذ {area} 24 ساعة | وصول في {eta} - {brand_a}
+            ونش إنقاذ <span class="mixed-title-word">{area}</span> 24 ساعة | وصول في <span class="hover-word-shift">{eta}</span> - {brand_a}
           </h1>
 
           <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
@@ -523,16 +540,19 @@ def render_geo_article(item: dict, idx: int) -> str:
         </div>
       </section>
 
-      <!-- Section 5: Safety Protocol -->
-      <section class="card-light rounded-3xl p-6 sm:p-8 space-y-4">
-        <h2 class="text-xl sm:text-2xl font-black text-slate-900">{h2_safe}</h2>
+      <!-- Section 5: Interactive Orange-Accent 3D Step Boxes -->
+      <section class="card-light rounded-3xl p-6 sm:p-8 space-y-5">
+        <div class="mixed-heading-group space-y-1.5">
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900">{h2_safe}</h2>
+          <p class="text-xs text-slate-600">مرر الماوس أو المس أي خطوة للتفاعل مع تفاصيل الإنقاذ السريع في <span class="hover-word-shift">{area}</span></p>
+        </div>
         <div class="p-4 rounded-2xl bg-rescue-50 border border-rescue-200 text-xs sm:text-sm text-slate-800 leading-relaxed">
           <strong class="text-rescue-700 block mb-1">تنبيه ميداني خاص بطرق {area}:</strong>
           {item['safety_tip']}
         </div>
-        <ol class="list-decimal list-inside space-y-2.5 pt-1">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
           {ol_html}
-        </ol>
+        </div>
       </section>
 
       <!-- Section 6: Single FAQ Section (Strictly Rendered Once) -->
@@ -549,7 +569,7 @@ def render_geo_article(item: dict, idx: int) -> str:
         <p class="text-xs text-slate-600">تصفح أيضاً نطاقاتنا المرتبطة بخط سير <strong>{area}</strong> أو عد إلى <a href="/" class="text-rescue-700 underline font-bold">بوابة {BRAND_NAME} الرئيسية</a> و<a href="/services.html" class="text-amber-700 underline font-bold">صفحة الخدمات</a>:</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {"".join(nlinks_html)}
-          <a href="/coverage.html" class="p-3 rounded-xl bg-slate-900 text-amber-300 font-black text-xs text-center hover:bg-slate-800 transition">دليل التغطية الشامل (145+ موقع) ←</a>
+          <a href="/coverage.html" class="p-3 rounded-xl bg-slate-900 text-amber-300 font-black text-xs text-center hover:bg-slate-800 transition">دليل التغطية الشامل (206+ منطقة ومقال) ←</a>
         </div>
       </section>
     </article>
@@ -569,12 +589,15 @@ def render_guide_article(g: dict, idx: int) -> str:
     secs_html = []
     for si, (stitle, sbody) in enumerate(g["sections"]):
         secs_html.append(
-            f"""<section class="card-light rounded-3xl p-6 sm:p-7 space-y-3">
-              <h2 class="text-lg sm:text-xl font-black text-slate-900 flex items-center gap-2">
-                <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-800 font-black text-xs flex items-center justify-center shrink-0">{si+1}</span>
-                <span>{stitle}</span>
-              </h2>
-              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">{sbody}</p>
+            f"""<section class="article-step-card p-6 sm:p-7 space-y-3" tabindex="0">
+              <span class="article-step-num" aria-hidden="true">0{si+1}</span>
+              <div class="relative z-10 space-y-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-500 to-rescue-600 text-white font-black text-xs shrink-0 shadow">خطوة 0{si+1}</span>
+                  <h2 class="text-lg sm:text-xl font-black text-white">{stitle}</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-orange-50/95 leading-relaxed">{sbody}</p>
+              </div>
             </section>"""
         )
 
@@ -650,7 +673,7 @@ def render_guide_article(g: dict, idx: int) -> str:
             <span class="text-amber-300 truncate">{g['category']}</span>
           </nav>
           <span class="inline-block px-3 py-1 rounded-full text-xs font-black bg-amber-500/20 text-amber-300 border border-amber-500/40">{g['badge']}</span>
-          <h1 class="text-2xl sm:text-4xl font-black text-white leading-[1.3]">{g['h1']}</h1>
+          <h1 class="text-2xl sm:text-4xl font-black text-white leading-[1.3]"><span class="mixed-title-word">{g['h1']}</span></h1>
           <p class="text-slate-300 text-sm sm:text-base leading-relaxed">{g['lead']}</p>
           <div class="flex flex-wrap gap-3 pt-1">
             <a href="tel:{PHONE}" data-track="guide-hero-call" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-rescue-600 to-amber-500 text-white font-black text-sm shadow">📞 طوارئ 24 ساعة: <span dir="ltr">{PHONE_DISPLAY}</span></a>
@@ -713,7 +736,7 @@ def render_guide_article(g: dict, idx: int) -> str:
         <h2 class="text-lg font-black text-slate-900">أدلة وصفحات تغطية قد تهمك أيضاً</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {"".join(related_html)}
-          <a href="/blog/" class="p-3 rounded-xl bg-slate-900 text-amber-300 font-black text-xs text-center">العودة لدليل الإنقاذ (146+ مقال) ←</a>
+          <a href="/blog/" class="p-3 rounded-xl bg-slate-900 text-amber-300 font-black text-xs text-center">العودة لدليل الإنقاذ (206+ مقال) ←</a>
         </div>
       </section>
     </article>
@@ -955,8 +978,8 @@ def build_coverage_and_blog_indexes(geo_items, guide_items):
 
 
 def main():
-    geo_items = DISTRICTS_DATA + HIGHWAYS_GOVS_DATA + EXPANSION_DISTRICTS_28 + EXPANSION_GOVS_HIGHWAYS_14
-    guide_items = GUIDES_DATA + EXPANSION_GUIDES_14
+    geo_items = DISTRICTS_DATA + HIGHWAYS_GOVS_DATA + EXPANSION_DISTRICTS_28 + EXPANSION_GOVS_HIGHWAYS_14 + EXPANSION_PART3_GEO_48
+    guide_items = GUIDES_DATA + EXPANSION_GUIDES_14 + EXPANSION_PART3_GUIDES_12
     for i, item in enumerate(geo_items):
         html = render_geo_article(item, i)
         with open(os.path.join(BLOG_DIR, item["slug"]), "w", encoding="utf-8") as f:

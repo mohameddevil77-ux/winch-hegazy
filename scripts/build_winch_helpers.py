@@ -21,7 +21,7 @@ GEO_LNG = 31.4761952
 FOUNDING_YEAR = "2012"
 ETA_RANGE = "8 - 12 دقيقة"
 DEFAULT_OG_IMAGE = f"{DOMAIN}/assets/images/og_banner.webp"
-LASTMOD_ISO = "2026-12-22"
+LASTMOD_ISO = "2026-12-23"
 
 
 def rel_prefix(depth: int = 0) -> str:
@@ -102,8 +102,8 @@ def get_head(
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="preload" as="style" href="{rp}assets/css/styles.min.css?v=20261222">
-  <link rel="stylesheet" href="{rp}assets/css/styles.min.css?v=20261222">
+  <link rel="preload" as="style" href="{rp}assets/css/styles.min.css?v=20261223">
+  <link rel="stylesheet" href="{rp}assets/css/styles.min.css?v=20261223">
   {lcp_tag}
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
@@ -127,7 +127,7 @@ def get_header(active_page: str = "home", depth: int = 0) -> str:
     ]
 
     desktop_links = []
-    mobile_pills = []
+    drawer_links = []
     for key, href, d_label, m_label in nav_items:
         is_active = key == active_page
         d_cls = (
@@ -135,13 +135,13 @@ def get_header(active_page: str = "home", depth: int = 0) -> str:
             if is_active
             else "px-2.5 py-1.5 text-sm font-bold text-slate-300 hover:text-amber-300 whitespace-nowrap transition-colors"
         )
-        m_cls = (
-            "px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-black whitespace-nowrap shrink-0"
+        dr_cls = (
+            "flex items-center justify-between px-4 py-3 rounded-xl bg-gradient-to-l from-amber-500 to-orange-500 text-slate-950 font-black text-sm shadow transition"
             if is_active
-            else "px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-200 hover:text-white font-bold whitespace-nowrap shrink-0"
+            else "flex items-center justify-between px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-100 hover:border-amber-500/60 hover:text-amber-300 font-bold text-sm transition"
         )
         desktop_links.append(f'<a href="{href}" class="{d_cls}">{d_label}</a>')
-        mobile_pills.append(f'<a href="{href}" class="{m_cls}">{m_label}</a>')
+        drawer_links.append(f'<a href="{href}" class="{dr_cls}"><span>{d_label}</span><span class="text-xs opacity-80">←</span></a>')
 
     return f"""<body class="bg-slate-50 text-slate-900 antialiased selection:bg-amber-400 selection:text-slate-950">
   <div id="scroll-progress" aria-hidden="true"></div>
@@ -160,18 +160,27 @@ def get_header(active_page: str = "home", depth: int = 0) -> str:
     <a href="tel:{PHONE}" class="underline hover:text-amber-200 font-black shrink-0" dir="ltr">📞 {PHONE_DISPLAY}</a>
   </div>
 
-  <!-- Sticky Obsidian Navigation -->
+  <!-- Sticky Obsidian Navigation with Mobile Burger Menu -->
   <header class="sticky top-0 z-40 bg-[#0b0f17]/95 backdrop-blur-md border-b border-slate-800/90 shadow-lg">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 md:h-18 flex items-center justify-between gap-2">
-      <a href="/" class="flex items-center gap-2.5 group min-w-0">
-        <img src="{rp}assets/images/logo_sm.png" alt="شعار {BRAND_NAME}" width="44" height="44" class="w-9 h-9 md:w-11 md:h-11 rounded-full border-2 border-amber-400 shadow shrink-0 group-hover:scale-105 transition-transform">
-        <div class="min-w-0">
-          <div class="text-sm sm:text-lg md:text-xl font-black text-white leading-tight truncate">
-            <span>أوناش إنقاذ</span> <span class="text-amber-400">أولاد حجازي</span>
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Mobile Burger Menu Button -->
+        <button type="button" id="mobile-menu-toggle" aria-label="فتح قائمة التنقل" aria-expanded="false" aria-controls="mobile-drawer" class="lg:hidden w-10 h-10 rounded-xl bg-slate-800/95 border border-amber-500/50 text-amber-400 hover:bg-amber-500 hover:text-slate-950 flex items-center justify-center transition shrink-0 shadow">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <a href="/" class="flex items-center gap-2 group min-w-0">
+          <img src="{rp}assets/images/logo_sm.png" alt="شعار {BRAND_NAME}" width="44" height="44" class="w-9 h-9 md:w-11 md:h-11 rounded-full border-2 border-amber-400 shadow shrink-0 group-hover:scale-105 transition-transform">
+          <div class="min-w-0">
+            <div class="text-sm sm:text-lg md:text-xl font-black text-white leading-tight truncate">
+              <span>أوناش إنقاذ</span> <span class="mixed-title-word">أولاد حجازي</span>
+            </div>
+            <p class="hidden md:block text-[11px] text-slate-400 font-semibold leading-tight">تمركز العبور وشرق القاهرة والدائري • وصول في {ETA_RANGE}</p>
           </div>
-          <p class="hidden md:block text-[11px] text-slate-400 font-semibold leading-tight">تمركز العبور وشرق القاهرة والدائري • وصول في {ETA_RANGE}</p>
-        </div>
-      </a>
+        </a>
+      </div>
 
       <nav class="hidden lg:flex items-center gap-1" aria-label="التنقل الرئيسي">
         {"".join(desktop_links)}
@@ -187,12 +196,43 @@ def get_header(active_page: str = "home", depth: int = 0) -> str:
         </a>
       </div>
     </div>
+  </header>
 
-    <!-- Compact Mobile Quick-Nav Bar -->
-    <nav class="lg:hidden bg-slate-900/95 border-t border-slate-800 px-3 py-1 flex items-center gap-2 overflow-x-auto text-[11px] no-scrollbar" aria-label="تنقل الموبايل">
-      {"".join(mobile_pills)}
-    </nav>
-  </header>"""
+  <!-- Mobile Slide-Out Navigation Drawer -->
+  <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden" aria-hidden="true"></div>
+  <aside id="mobile-drawer" role="dialog" aria-modal="true" aria-label="قائمة التنقل على الموبايل" class="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-[#0b0f17] border-l-2 border-amber-500/60 z-50 translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between overflow-y-auto p-5 lg:hidden">
+    <div class="space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div class="flex items-center gap-2.5">
+          <img src="{rp}assets/images/logo_sm.png" alt="شعار {BRAND_NAME}" width="38" height="38" class="w-9 h-9 rounded-full border border-amber-400">
+          <div>
+            <strong class="text-sm font-black text-white block">أولاد حجازي للإنقاذ</strong>
+            <span class="text-[11px] text-amber-400 font-bold">طوارئ 24 ساعة بالعبور ومصر</span>
+          </div>
+        </div>
+        <button type="button" id="mobile-drawer-close" aria-label="إغلاق القائمة" class="w-9 h-9 rounded-xl bg-slate-800 text-slate-200 hover:bg-rescue-600 hover:text-white flex items-center justify-center font-black text-lg transition">✕</button>
+      </div>
+
+      <nav class="space-y-2" aria-label="روابط الموبايل السريعة">
+        {"".join(drawer_links)}
+      </nav>
+    </div>
+
+    <div class="pt-5 mt-5 border-t border-slate-800 space-y-2.5">
+      <button type="button" data-copy="HEGAZY50" class="w-full py-2.5 px-3 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 font-black text-xs text-center cursor-pointer">
+        🎁 انقر لنسخ كود الخصم: HEGAZY50
+      </button>
+      <a href="tel:{PHONE}" data-track="drawer-call-1" class="btn-shimmer block w-full py-3 px-4 rounded-xl bg-gradient-to-r from-rescue-600 to-amber-500 text-white font-black text-sm text-center shadow-lg">
+        📞 اتصال فوري: <span dir="ltr">{PHONE_DISPLAY}</span>
+      </a>
+      <a href="tel:{PHONE_ALT}" data-track="drawer-call-2" class="block w-full py-2.5 px-4 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs text-center">
+        📱 الخط البديل: <span dir="ltr">{PHONE_ALT}</span>
+      </a>
+      <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" data-track="drawer-wa" class="block w-full py-2.5 px-4 rounded-xl bg-emerald-600 text-white font-black text-xs text-center">
+        💬 إرسال اللوكيشن GPS واتساب
+      </a>
+    </div>
+  </aside>"""
 
 
 def generate_local_business_schema(
@@ -542,6 +582,41 @@ def get_footer(depth: int = 0) -> str:
             clearTimeout(window.__toastTimer);
             window.__toastTimer = setTimeout(function(){{ toast.style.opacity = '0'; }}, 2400);
           }}
+        }}
+      }});
+
+      var drawer = document.getElementById('mobile-drawer');
+      var drawerBtn = document.getElementById('mobile-menu-toggle');
+      var drawerClose = document.getElementById('mobile-drawer-close');
+      var drawerBack = document.getElementById('mobile-drawer-backdrop');
+      function setDrawer(open) {{
+        if (!drawer || !drawerBack) return;
+        if (open) {{
+          drawer.classList.remove('translate-x-full');
+          drawerBack.classList.remove('opacity-0', 'pointer-events-none');
+          if (drawerBtn) drawerBtn.setAttribute('aria-expanded', 'true');
+          document.body.style.overflow = 'hidden';
+        }} else {{
+          drawer.classList.add('translate-x-full');
+          drawerBack.classList.add('opacity-0', 'pointer-events-none');
+          if (drawerBtn) drawerBtn.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        }}
+      }}
+      if (drawerBtn) drawerBtn.addEventListener('click', function(){{ setDrawer(true); }});
+      if (drawerClose) drawerClose.addEventListener('click', function(){{ setDrawer(false); }});
+      if (drawerBack) drawerBack.addEventListener('click', function(){{ setDrawer(false); }});
+      if (drawer) drawer.addEventListener('click', function(e){{ if (e.target.closest('a')) setDrawer(false); }});
+      document.addEventListener('keydown', function(e){{ if (e.key === 'Escape') setDrawer(false); }});
+
+      document.addEventListener('click', function(e){{
+        var flip = e.target.closest('.flip-card');
+        if (flip && !e.target.closest('a, button')) {{
+          flip.classList.toggle('is-flipped');
+        }}
+        var stepBox = e.target.closest('.article-step-card');
+        if (stepBox && !e.target.closest('a, button')) {{
+          stepBox.classList.toggle('is-tilted');
         }}
       }});
 

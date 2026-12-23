@@ -40,8 +40,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="preload" as="style" href="assets/css/styles.min.css?v=20261222">
-  <link rel="stylesheet" href="assets/css/styles.min.css?v=20261222">
+  <link rel="preload" as="style" href="assets/css/styles.min.css?v=20261223">
+  <link rel="stylesheet" href="assets/css/styles.min.css?v=20261223">
   
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -300,18 +300,27 @@
     <a href="tel:01032194206" class="underline hover:text-amber-200 font-black shrink-0" dir="ltr">📞 01032194206</a>
   </div>
 
-  <!-- Sticky Obsidian Navigation -->
+  <!-- Sticky Obsidian Navigation with Mobile Burger Menu -->
   <header class="sticky top-0 z-40 bg-[#0b0f17]/95 backdrop-blur-md border-b border-slate-800/90 shadow-lg">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 md:h-18 flex items-center justify-between gap-2">
-      <a href="/" class="flex items-center gap-2.5 group min-w-0">
-        <img src="assets/images/logo_sm.png" alt="شعار أوناش إنقاذ أولاد حجازي" width="44" height="44" class="w-9 h-9 md:w-11 md:h-11 rounded-full border-2 border-amber-400 shadow shrink-0 group-hover:scale-105 transition-transform">
-        <div class="min-w-0">
-          <div class="text-sm sm:text-lg md:text-xl font-black text-white leading-tight truncate">
-            <span>أوناش إنقاذ</span> <span class="text-amber-400">أولاد حجازي</span>
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Mobile Burger Menu Button -->
+        <button type="button" id="mobile-menu-toggle" aria-label="فتح قائمة التنقل" aria-expanded="false" aria-controls="mobile-drawer" class="lg:hidden w-10 h-10 rounded-xl bg-slate-800/95 border border-amber-500/50 text-amber-400 hover:bg-amber-500 hover:text-slate-950 flex items-center justify-center transition shrink-0 shadow">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <a href="/" class="flex items-center gap-2 group min-w-0">
+          <img src="assets/images/logo_sm.png" alt="شعار أوناش إنقاذ أولاد حجازي" width="44" height="44" class="w-9 h-9 md:w-11 md:h-11 rounded-full border-2 border-amber-400 shadow shrink-0 group-hover:scale-105 transition-transform">
+          <div class="min-w-0">
+            <div class="text-sm sm:text-lg md:text-xl font-black text-white leading-tight truncate">
+              <span>أوناش إنقاذ</span> <span class="mixed-title-word">أولاد حجازي</span>
+            </div>
+            <p class="hidden md:block text-[11px] text-slate-400 font-semibold leading-tight">تمركز العبور وشرق القاهرة والدائري • وصول في 8 - 12 دقيقة</p>
           </div>
-          <p class="hidden md:block text-[11px] text-slate-400 font-semibold leading-tight">تمركز العبور وشرق القاهرة والدائري • وصول في 8 - 12 دقيقة</p>
-        </div>
-      </a>
+        </a>
+      </div>
 
       <nav class="hidden lg:flex items-center gap-1" aria-label="التنقل الرئيسي">
         <a href="/" class="px-2.5 py-1.5 text-sm font-bold text-slate-300 hover:text-amber-300 whitespace-nowrap transition-colors">الرئيسية</a><a href="/services.html" class="px-2.5 py-1.5 text-sm font-bold text-slate-300 hover:text-amber-300 whitespace-nowrap transition-colors">خدماتنا</a><a href="/coverage.html" class="px-2.5 py-1.5 text-sm font-bold text-slate-300 hover:text-amber-300 whitespace-nowrap transition-colors">مناطق التغطية</a><a href="/pricing.html" class="px-2.5 py-1.5 text-sm font-bold text-slate-300 hover:text-amber-300 whitespace-nowrap transition-colors">حاسبة الأسعار</a><a href="/blog/" class="px-2.5 py-1.5 text-sm font-bold text-slate-300 hover:text-amber-300 whitespace-nowrap transition-colors">دليل الإنقاذ</a><a href="/about.html" class="px-2.5 py-1.5 text-sm font-black text-amber-400 border-b-2 border-amber-400 whitespace-nowrap transition-colors">عن الشركة</a><a href="/contact.html" class="px-2.5 py-1.5 text-sm font-bold text-slate-300 hover:text-amber-300 whitespace-nowrap transition-colors">اتصل بنا</a>
@@ -327,12 +336,43 @@
         </a>
       </div>
     </div>
-
-    <!-- Compact Mobile Quick-Nav Bar -->
-    <nav class="lg:hidden bg-slate-900/95 border-t border-slate-800 px-3 py-1 flex items-center gap-2 overflow-x-auto text-[11px] no-scrollbar" aria-label="تنقل الموبايل">
-      <a href="/" class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-200 hover:text-white font-bold whitespace-nowrap shrink-0">الرئيسية</a><a href="/services.html" class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-200 hover:text-white font-bold whitespace-nowrap shrink-0">خدماتنا</a><a href="/coverage.html" class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-200 hover:text-white font-bold whitespace-nowrap shrink-0">التغطية</a><a href="/pricing.html" class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-200 hover:text-white font-bold whitespace-nowrap shrink-0">الأسعار</a><a href="/blog/" class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-200 hover:text-white font-bold whitespace-nowrap shrink-0">المقالات</a><a href="/about.html" class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-black whitespace-nowrap shrink-0">عن الشركة</a><a href="/contact.html" class="px-2.5 py-1 rounded-lg bg-slate-800/90 text-slate-200 hover:text-white font-bold whitespace-nowrap shrink-0">اتصل بنا</a>
-    </nav>
   </header>
+
+  <!-- Mobile Slide-Out Navigation Drawer -->
+  <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden" aria-hidden="true"></div>
+  <aside id="mobile-drawer" role="dialog" aria-modal="true" aria-label="قائمة التنقل على الموبايل" class="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-[#0b0f17] border-l-2 border-amber-500/60 z-50 translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between overflow-y-auto p-5 lg:hidden">
+    <div class="space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div class="flex items-center gap-2.5">
+          <img src="assets/images/logo_sm.png" alt="شعار أوناش إنقاذ أولاد حجازي" width="38" height="38" class="w-9 h-9 rounded-full border border-amber-400">
+          <div>
+            <strong class="text-sm font-black text-white block">أولاد حجازي للإنقاذ</strong>
+            <span class="text-[11px] text-amber-400 font-bold">طوارئ 24 ساعة بالعبور ومصر</span>
+          </div>
+        </div>
+        <button type="button" id="mobile-drawer-close" aria-label="إغلاق القائمة" class="w-9 h-9 rounded-xl bg-slate-800 text-slate-200 hover:bg-rescue-600 hover:text-white flex items-center justify-center font-black text-lg transition">✕</button>
+      </div>
+
+      <nav class="space-y-2" aria-label="روابط الموبايل السريعة">
+        <a href="/" class="flex items-center justify-between px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-100 hover:border-amber-500/60 hover:text-amber-300 font-bold text-sm transition"><span>الرئيسية</span><span class="text-xs opacity-80">←</span></a><a href="/services.html" class="flex items-center justify-between px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-100 hover:border-amber-500/60 hover:text-amber-300 font-bold text-sm transition"><span>خدماتنا</span><span class="text-xs opacity-80">←</span></a><a href="/coverage.html" class="flex items-center justify-between px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-100 hover:border-amber-500/60 hover:text-amber-300 font-bold text-sm transition"><span>مناطق التغطية</span><span class="text-xs opacity-80">←</span></a><a href="/pricing.html" class="flex items-center justify-between px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-100 hover:border-amber-500/60 hover:text-amber-300 font-bold text-sm transition"><span>حاسبة الأسعار</span><span class="text-xs opacity-80">←</span></a><a href="/blog/" class="flex items-center justify-between px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-100 hover:border-amber-500/60 hover:text-amber-300 font-bold text-sm transition"><span>دليل الإنقاذ</span><span class="text-xs opacity-80">←</span></a><a href="/about.html" class="flex items-center justify-between px-4 py-3 rounded-xl bg-gradient-to-l from-amber-500 to-orange-500 text-slate-950 font-black text-sm shadow transition"><span>عن الشركة</span><span class="text-xs opacity-80">←</span></a><a href="/contact.html" class="flex items-center justify-between px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-slate-100 hover:border-amber-500/60 hover:text-amber-300 font-bold text-sm transition"><span>اتصل بنا</span><span class="text-xs opacity-80">←</span></a>
+      </nav>
+    </div>
+
+    <div class="pt-5 mt-5 border-t border-slate-800 space-y-2.5">
+      <button type="button" data-copy="HEGAZY50" class="w-full py-2.5 px-3 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 font-black text-xs text-center cursor-pointer">
+        🎁 انقر لنسخ كود الخصم: HEGAZY50
+      </button>
+      <a href="tel:01032194206" data-track="drawer-call-1" class="btn-shimmer block w-full py-3 px-4 rounded-xl bg-gradient-to-r from-rescue-600 to-amber-500 text-white font-black text-sm text-center shadow-lg">
+        📞 اتصال فوري: <span dir="ltr">01032194206</span>
+      </a>
+      <a href="tel:01283038303" data-track="drawer-call-2" class="block w-full py-2.5 px-4 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs text-center">
+        📱 الخط البديل: <span dir="ltr">01283038303</span>
+      </a>
+      <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" data-track="drawer-wa" class="block w-full py-2.5 px-4 rounded-xl bg-emerald-600 text-white font-black text-xs text-center">
+        💬 إرسال اللوكيشن GPS واتساب
+      </a>
+    </div>
+  </aside>
   <main id="main-content">
     <section class="bg-[#0b0f17] text-white py-12 sm:py-16 border-b border-slate-800 text-center">
       <div class="max-w-4xl mx-auto px-4 space-y-3">
@@ -598,6 +638,41 @@
             clearTimeout(window.__toastTimer);
             window.__toastTimer = setTimeout(function(){ toast.style.opacity = '0'; }, 2400);
           }
+        }
+      });
+
+      var drawer = document.getElementById('mobile-drawer');
+      var drawerBtn = document.getElementById('mobile-menu-toggle');
+      var drawerClose = document.getElementById('mobile-drawer-close');
+      var drawerBack = document.getElementById('mobile-drawer-backdrop');
+      function setDrawer(open) {
+        if (!drawer || !drawerBack) return;
+        if (open) {
+          drawer.classList.remove('translate-x-full');
+          drawerBack.classList.remove('opacity-0', 'pointer-events-none');
+          if (drawerBtn) drawerBtn.setAttribute('aria-expanded', 'true');
+          document.body.style.overflow = 'hidden';
+        } else {
+          drawer.classList.add('translate-x-full');
+          drawerBack.classList.add('opacity-0', 'pointer-events-none');
+          if (drawerBtn) drawerBtn.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+        }
+      }
+      if (drawerBtn) drawerBtn.addEventListener('click', function(){ setDrawer(true); });
+      if (drawerClose) drawerClose.addEventListener('click', function(){ setDrawer(false); });
+      if (drawerBack) drawerBack.addEventListener('click', function(){ setDrawer(false); });
+      if (drawer) drawer.addEventListener('click', function(e){ if (e.target.closest('a')) setDrawer(false); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape') setDrawer(false); });
+
+      document.addEventListener('click', function(e){
+        var flip = e.target.closest('.flip-card');
+        if (flip && !e.target.closest('a, button')) {
+          flip.classList.toggle('is-flipped');
+        }
+        var stepBox = e.target.closest('.article-step-card');
+        if (stepBox && !e.target.closest('a, button')) {
+          stepBox.classList.toggle('is-tilted');
         }
       });
 
