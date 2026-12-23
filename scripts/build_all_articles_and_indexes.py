@@ -27,6 +27,7 @@ from data_guides import GUIDES_DATA
 from data_expansion_part1 import EXPANSION_DISTRICTS_28
 from data_expansion_part2 import EXPANSION_GOVS_HIGHWAYS_14, EXPANSION_GUIDES_14
 from data_expansion_part3 import EXPANSION_PART3_GEO_48, EXPANSION_PART3_GUIDES_12
+from data_expansion_part4 import EXPANSION_PART4_GEO_5, EXPANSION_PART4_GUIDES_2
 
 BASE_DIR = r"D:\winch-hegazy"
 BLOG_DIR = os.path.join(BASE_DIR, "blog")
@@ -428,25 +429,25 @@ def render_geo_article(item: dict, idx: int) -> str:
 
   <main id="main-content" class="bg-slate-50 pb-16">
     <!-- Hero Banner -->
-    <section class="bg-[#0b0f17] text-white py-10 sm:py-14 border-b border-slate-800">
+    <section class="bg-[#182234] text-white py-10 sm:py-14 border-b border-slate-700/70">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 space-y-4">
-          <nav class="text-xs text-slate-400 flex flex-wrap items-center gap-1.5 font-bold" aria-label="مسار التنقل">
-            <a href="/" class="hover:text-amber-400">الرئيسية</a><span>/</span>
-            <a href="/coverage.html" class="hover:text-amber-400">مناطق التغطية</a><span>/</span>
+        <div class="lg:col-span-7 space-y-5">
+          <nav class="text-xs text-slate-300 flex flex-wrap items-center gap-2 font-bold" aria-label="مسار التنقل">
+            <a href="/" class="hover:text-amber-300">الرئيسية</a><span>/</span>
+            <a href="/coverage.html" class="hover:text-amber-300">مناطق التغطية</a><span>/</span>
             <span class="text-amber-300">ونش إنقاذ {area}</span>
           </nav>
 
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-black">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-black">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
             <span>{item['cluster_label']} • وصول خلال {eta}</span>
           </div>
 
-          <h1 class="text-2xl sm:text-4xl font-black text-white leading-[1.28]">
+          <h1 class="text-2xl sm:text-4xl font-black text-white leading-[1.52] sm:leading-[1.48]">
             ونش إنقاذ <span class="hero-mixed-word">{area}</span> 24 ساعة | وصول في <span class="text-amber-300">{eta}</span> - {brand_a}
           </h1>
 
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          <p class="text-slate-200 text-sm sm:text-base leading-loose">
             {item['local_lead']}
           </p>
 
@@ -480,9 +481,9 @@ def render_geo_article(item: dict, idx: int) -> str:
 
     <article class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-12">
       <!-- Quick Summary Box -->
-      <section class="card-light rounded-3xl p-6 sm:p-8 border-r-4 border-rescue-600 space-y-3">
-        <h2 class="text-lg sm:text-xl font-black text-slate-900">ملخص التشغيل السريع لطلب ونش إنقاذ {area} الآن</h2>
-        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">{extra_context_p1}</p>
+      <section class="card-light rounded-3xl p-6 sm:p-8 border-r-4 border-rescue-600 space-y-4">
+        <h2 class="text-lg sm:text-xl font-black text-slate-900 leading-relaxed">ملخص التشغيل السريع لطلب ونش إنقاذ {area} الآن</h2>
+        <p class="text-xs sm:text-sm text-slate-700 leading-loose">{extra_context_p1}</p>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-xs font-bold">
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="block text-slate-500">زمن الوصول:</span><strong class="text-slate-900">{eta}</strong></div>
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="block text-slate-500">الخط الساخن:</span><a href="tel:{PHONE}" class="text-rescue-700 font-black underline" dir="ltr">{PHONE_DISPLAY}</a></div>
@@ -528,7 +529,7 @@ def render_geo_article(item: dict, idx: int) -> str:
         <div class="space-y-2.5">
           {"".join(pr_html)}
         </div>
-        <div class="bg-slate-900 text-white rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="bg-[#1e293b] text-white rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 border border-slate-700">
           <div class="text-xs sm:text-sm">
             <strong class="text-amber-400 block font-black">استعلم عن السعر الصافي الآن في {area} قبل تحرك الونش</strong>
             <span class="text-slate-300">اذكر كود HEGAZY50 للمسافات واستمتع بسياسة منع الإكرامية.</span>
@@ -569,7 +570,7 @@ def render_geo_article(item: dict, idx: int) -> str:
         <p class="text-xs text-slate-600">تصفح أيضاً نطاقاتنا المرتبطة بخط سير <strong>{area}</strong> أو عد إلى <a href="/" class="text-rescue-700 underline font-bold">بوابة {BRAND_NAME} الرئيسية</a> و<a href="/services.html" class="text-amber-700 underline font-bold">صفحة الخدمات</a>:</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {"".join(nlinks_html)}
-          <a href="/coverage.html" class="p-3 rounded-xl bg-slate-900 text-amber-300 font-black text-xs text-center hover:bg-slate-800 transition">دليل التغطية الشامل (206+ منطقة ومقال) ←</a>
+          <a href="/coverage.html" class="p-3 rounded-xl bg-slate-900 text-amber-300 font-black text-xs text-center hover:bg-slate-800 transition">دليل التغطية الشامل (213+ منطقة ومقال) ←</a>
         </div>
       </section>
     </article>
@@ -664,17 +665,17 @@ def render_guide_article(g: dict, idx: int) -> str:
 {get_header("blog", depth=1)}
 
   <main id="main-content" class="bg-slate-50 pb-16">
-    <section class="bg-[#0b0f17] text-white py-10 sm:py-14 border-b border-slate-800">
+    <section class="bg-[#182234] text-white py-10 sm:py-14 border-b border-slate-700/70">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 space-y-4">
-          <nav class="text-xs text-slate-400 flex flex-wrap items-center gap-1.5 font-bold" aria-label="مسار التنقل">
-            <a href="/" class="hover:text-amber-400">الرئيسية</a><span>/</span>
-            <a href="/blog/" class="hover:text-amber-400">دليل الإنقاذ</a><span>/</span>
+        <div class="lg:col-span-7 space-y-5">
+          <nav class="text-xs text-slate-300 flex flex-wrap items-center gap-2 font-bold" aria-label="مسار التنقل">
+            <a href="/" class="hover:text-amber-300">الرئيسية</a><span>/</span>
+            <a href="/blog/" class="hover:text-amber-300">دليل الإنقاذ</a><span>/</span>
             <span class="text-amber-300 truncate">{g['category']}</span>
           </nav>
-          <span class="inline-block px-3 py-1 rounded-full text-xs font-black bg-amber-500/20 text-amber-300 border border-amber-500/40">{g['badge']}</span>
-          <h1 class="text-2xl sm:text-4xl font-black text-white leading-[1.3]"><span class="hero-mixed-word">{g['h1']}</span></h1>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">{g['lead']}</p>
+          <span class="inline-block px-3.5 py-1.5 rounded-full text-xs font-black bg-amber-500/20 text-amber-300 border border-amber-500/40">{g['badge']}</span>
+          <h1 class="text-2xl sm:text-4xl font-black text-white leading-[1.52] sm:leading-[1.48]"><span class="hero-mixed-word">{g['h1']}</span></h1>
+          <p class="text-slate-200 text-sm sm:text-base leading-loose">{g['lead']}</p>
           <div class="flex flex-wrap gap-3 pt-1">
             <a href="tel:{PHONE}" data-track="guide-hero-call" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-rescue-600 to-amber-500 text-white font-black text-sm shadow">📞 طوارئ 24 ساعة: <span dir="ltr">{PHONE_DISPLAY}</span></a>
             <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" data-track="guide-hero-wa" class="px-6 py-3 rounded-2xl bg-emerald-600 text-white font-black text-sm shadow">💬 واتساب GPS الآن</a>
@@ -736,7 +737,7 @@ def render_guide_article(g: dict, idx: int) -> str:
         <h2 class="text-lg font-black text-slate-900">أدلة وصفحات تغطية قد تهمك أيضاً</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {"".join(related_html)}
-          <a href="/blog/" class="p-3 rounded-xl bg-slate-900 text-amber-300 font-black text-xs text-center">العودة لدليل الإنقاذ (206+ مقال) ←</a>
+          <a href="/blog/" class="p-3 rounded-xl bg-slate-900 text-amber-300 font-black text-xs text-center">العودة لدليل الإنقاذ (213+ مقال) ←</a>
         </div>
       </section>
     </article>
@@ -798,11 +799,11 @@ def build_coverage_and_blog_indexes(geo_items, guide_items):
 </head>
 {get_header("coverage", depth=0)}
   <main id="main-content" class="bg-slate-50 pb-16">
-    <section class="bg-[#0b0f17] text-white py-12 sm:py-16 border-b border-slate-800 text-center">
-      <div class="max-w-4xl mx-auto px-4 space-y-3">
-        <span class="px-3 py-1 rounded-full text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 inline-block">{len(geo_items)}+ منطقة ومحور مغطى ميدانياً على مدار 24 ساعة</span>
-        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white">دليل وخريطة مناطق تغطية أوناش إنقاذ أولاد حجازي في مصر</h1>
-        <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">اختر مدينتك أو الطريق السريع أو المحافظة لمعرفة نقطة التمركز المباشرة وزمن الوصول والتسعيرة العادلة بدون إكرامية.</p>
+    <section class="bg-[#182234] text-white py-12 sm:py-16 border-b border-slate-700/70 text-center">
+      <div class="max-w-4xl mx-auto px-4 space-y-4">
+        <span class="px-3.5 py-1.5 rounded-full text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 inline-block">{len(geo_items)}+ منطقة ومحور مغطى ميدانياً على مدار 24 ساعة</span>
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.5]">دليل وخريطة مناطق تغطية <span class="hero-mixed-word">أوناش أولاد حجازي</span> في مصر</h1>
+        <p class="text-slate-200 text-sm sm:text-base max-w-2xl mx-auto leading-loose">اختر مدينتك أو الطريق السريع أو المحافظة لمعرفة نقطة التمركز المباشرة وزمن الوصول والتسعيرة العادلة بدون إكرامية.</p>
         <div class="flex flex-wrap justify-center gap-2 pt-2 text-xs font-bold">
           <a href="#cluster-obour" class="px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 font-black">العبور وشرق القاهرة</a>
           <a href="#cluster-highways" class="px-3.5 py-2 rounded-xl bg-slate-800 text-white hover:bg-slate-700">الطرق السريعة والدائري</a>
@@ -883,11 +884,11 @@ def build_coverage_and_blog_indexes(geo_items, guide_items):
 </head>
 {get_header("blog", depth=1)}
   <main id="main-content" class="bg-slate-50 pb-16">
-    <section class="bg-[#0b0f17] text-white py-12 border-b border-slate-800 text-center">
-      <div class="max-w-4xl mx-auto px-4 space-y-3">
-        <span class="px-3 py-1 rounded-full text-xs font-black bg-amber-500/20 text-amber-300 border border-amber-500/40 inline-block">{total_all} دليلاً جغرافياً وإرشادياً لإنقاذ السيارات</span>
-        <h1 class="text-2xl sm:text-4xl font-black text-white">مدونة وموسوعة أوناش إنقاذ أولاد حجازي للطرق والسيارات</h1>
-        <p class="text-slate-300 text-xs sm:text-sm max-w-2xl mx-auto">ابحث باسم منطقتك أو الطريق السريع أو نوع العطل للوصول الفوري إلى خطوات الإنقاذ السليمة وأقرب نقطة ارتكاز.</p>
+    <section class="bg-[#182234] text-white py-12 border-b border-slate-700/70 text-center">
+      <div class="max-w-4xl mx-auto px-4 space-y-4">
+        <span class="px-3.5 py-1.5 rounded-full text-xs font-black bg-amber-500/20 text-amber-300 border border-amber-500/40 inline-block">{total_all} دليلاً جغرافياً وإرشادياً لإنقاذ السيارات</span>
+        <h1 class="text-2xl sm:text-4xl font-black text-white leading-[1.5]">مدونة وموسوعة <span class="hero-mixed-word">أوناش أولاد حجازي</span> للطرق والسيارات</h1>
+        <p class="text-slate-200 text-xs sm:text-sm max-w-2xl mx-auto leading-loose">ابحث باسم منطقتك أو الطريق السريع أو نوع العطل للوصول الفوري إلى خطوات الإنقاذ السليمة وأقرب نقطة ارتكاز.</p>
       </div>
     </section>
 
@@ -978,8 +979,8 @@ def build_coverage_and_blog_indexes(geo_items, guide_items):
 
 
 def main():
-    geo_items = DISTRICTS_DATA + HIGHWAYS_GOVS_DATA + EXPANSION_DISTRICTS_28 + EXPANSION_GOVS_HIGHWAYS_14 + EXPANSION_PART3_GEO_48
-    guide_items = GUIDES_DATA + EXPANSION_GUIDES_14 + EXPANSION_PART3_GUIDES_12
+    geo_items = DISTRICTS_DATA + HIGHWAYS_GOVS_DATA + EXPANSION_DISTRICTS_28 + EXPANSION_GOVS_HIGHWAYS_14 + EXPANSION_PART3_GEO_48 + EXPANSION_PART4_GEO_5
+    guide_items = GUIDES_DATA + EXPANSION_GUIDES_14 + EXPANSION_PART3_GUIDES_12 + EXPANSION_PART4_GUIDES_2
     for i, item in enumerate(geo_items):
         html = render_geo_article(item, i)
         with open(os.path.join(BLOG_DIR, item["slug"]), "w", encoding="utf-8") as f:

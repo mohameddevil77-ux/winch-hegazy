@@ -10,10 +10,10 @@
     box-shadow: 0 12px 28px -6px rgba(220, 38, 38, 0.35);
   }
   .glass {
-    background: rgba(15, 23, 42, 0.9);
+    background: rgba(30, 41, 59, 0.92);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.12);
   }
   .card-light {
     background-color: #ffffff;
@@ -71,7 +71,7 @@
     animation: heroFloat 5.5s ease-in-out infinite;
   }
 
-  /* Mixed Gradient Heading Words + Interactive Hover Color Shift */
+  /* Crisp Arabic-Friendly Gradient Highlights (No Tight Letter Compression) */
   .mixed-title-word {
     background: linear-gradient(120deg, #d97706 0%, #ea580c 42%, #dc2626 76%, #f59e0b 100%);
     background-size: 200% auto;
@@ -79,6 +79,8 @@
     background-clip: text;
     color: transparent;
     display: inline-block;
+    padding-inline: 0.14em;
+    padding-block: 0.08em;
     transition: background-position 0.45s ease, filter 0.3s ease;
   }
   .hero-mixed-word {
@@ -88,18 +90,20 @@
     background-clip: text;
     color: transparent;
     display: inline-block;
+    padding-inline: 0.14em;
+    padding-block: 0.08em;
     transition: background-position 0.45s ease, filter 0.3s ease;
   }
   .mixed-title-word:hover,
   .hero-mixed-word:hover,
   .mixed-heading-group:hover .mixed-title-word {
     background-position: 100% center;
-    filter: drop-shadow(0 2px 10px rgba(234, 88, 12, 0.3));
+    filter: drop-shadow(0 2px 10px rgba(234, 88, 12, 0.28));
   }
   .mixed-accent-bar {
     width: 68px;
     height: 4px;
-    margin: 12px auto 0;
+    margin: 14px auto 0;
     border-radius: 9999px;
     background: linear-gradient(90deg, #f59e0b, #ea580c, #dc2626);
     transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
@@ -114,6 +118,7 @@
     background-clip: text;
     color: transparent;
     font-weight: 900;
+    padding-inline: 0.08em;
     transition: background-position 0.4s ease;
     cursor: default;
   }
@@ -121,7 +126,7 @@
     background-position: 100% center;
   }
 
-  /* Original Dual-Tone Light/Navy 3D Flip Service Cards (Sunlit Canvas) */
+  /* Harmonized Light -> Soft Steel-Slate 3D Flip Service Cards (Zero Harsh Pitch Black) */
   .flip-card {
     perspective: 1400px;
     min-height: 295px;
@@ -160,35 +165,35 @@
   .flip-face-front {
     background: linear-gradient(160deg, #ffffff 0%, #fffbeb 100%);
     border: 1px solid #fed7aa;
-    box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.1);
+    box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.08);
   }
   .flip-face-back {
     transform: rotateY(180deg);
-    background: linear-gradient(145deg, #0f172a 0%, #1e293b 65%, #7c2d12 100%);
-    border: 1px solid rgba(245, 158, 11, 0.55);
-    box-shadow: 0 18px 36px -10px rgba(15, 23, 42, 0.32);
+    background: linear-gradient(145deg, #273549 0%, #334155 58%, #3f4f68 100%);
+    border: 2px solid #f59e0b;
+    box-shadow: 0 18px 36px -10px rgba(39, 53, 73, 0.34);
     color: #ffffff;
   }
 
-  /* Original Sunlit Warm-Amber Stepper Cards (Zero Harsh Black Clash) */
+  /* Sunlit Warm-Amber Stepper Cards */
   .step-tilt-card {
     position: relative;
     overflow: hidden;
     background: linear-gradient(155deg, #ffffff 0%, #fff7ed 72%, #ffedd5 100%);
     border: 1px solid #fdba74;
     border-radius: 1.5rem;
-    box-shadow: 0 10px 26px -10px rgba(234, 88, 12, 0.16);
+    box-shadow: 0 10px 26px -10px rgba(234, 88, 12, 0.14);
     transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease, background 0.35s ease;
   }
   .step-tilt-card:hover {
     transform: perspective(950px) rotateY(-5deg) rotateX(2deg) translateY(-6px);
     border-color: #ea580c;
     background: linear-gradient(145deg, #ffedd5 0%, #fed7aa 100%);
-    box-shadow: 0 20px 38px -12px rgba(234, 88, 12, 0.28);
+    box-shadow: 0 20px 38px -12px rgba(234, 88, 12, 0.25);
   }
   .watermark-num {
     position: absolute;
-    top: 8px;
+    top: 10px;
     left: 16px;
     font-size: 4.5rem;
     font-weight: 900;
@@ -199,11 +204,11 @@
     transition: color 0.35s ease, transform 0.38s ease;
   }
   .step-tilt-card:hover .watermark-num {
-    color: rgba(220, 38, 38, 0.28);
+    color: rgba(220, 38, 38, 0.26);
     transform: scale(1.08) rotate(-4deg);
   }
 
-  /* Original Warm Orange-Cream -> Burnt-Orange 3D Tilt Step Cards inside Articles */
+  /* Warm Orange-Cream -> Burnt-Orange 3D Tilt Step Cards Inside Articles */
   .article-step-card {
     position: relative;
     overflow: hidden;
@@ -211,18 +216,20 @@
     border: 1px solid #fb923c;
     color: #0f172a;
     border-radius: 1.35rem;
-    padding: 1.35rem;
-    box-shadow: 0 10px 24px -10px rgba(234, 88, 12, 0.2);
+    padding: 1.45rem;
+    box-shadow: 0 10px 24px -10px rgba(234, 88, 12, 0.18);
     transform-style: preserve-3d;
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease, border-color 0.3s ease, box-shadow 0.35s ease, color 0.25s ease;
     cursor: pointer;
   }
   .article-step-card .step-body-txt {
     color: #334155;
+    line-height: 1.85;
     transition: color 0.25s ease;
   }
   .article-step-card .step-head-txt {
     color: #0f172a;
+    line-height: 1.55;
     transition: color 0.25s ease;
   }
   .article-step-card a {
@@ -267,7 +274,7 @@
   }
 }
 
-/* Strictly Hide Native Scrollbars on Drag Carousel & Nav Rails Across All OS Settings */
+/* Strictly Hide Native Scrollbars on Drag Carousel Across All OS Settings */
 .no-scrollbar,
 .drag-carousel {
   -ms-overflow-style: none !important;
@@ -347,6 +354,8 @@
 
 html {
   scroll-behavior: smooth;
+  letter-spacing: 0 !important;
+  word-spacing: 0.04em;
 }
 
 body {
@@ -355,8 +364,23 @@ body {
   color: #0f172a;
   overflow-x: hidden;
   text-rendering: optimizeSpeed;
+  letter-spacing: 0 !important;
+  word-spacing: 0.04em;
 }
 
-h1, h2, h3, h4, p, span, a, button, input, select, textarea, label {
+h1, h2, h3, h4 {
   font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+  letter-spacing: 0 !important;
+  word-spacing: 0.06em;
+  line-height: 1.5;
+}
+
+p, span, a, button, input, select, textarea, label, li, td, th {
+  font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+  letter-spacing: 0 !important;
+}
+
+p, li {
+  line-height: 1.85;
+  word-spacing: 0.03em;
 }

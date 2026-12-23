@@ -10,7 +10,7 @@
 - **العنوان الدقيق:** ميدان كارفور العبور - جولف سيتي مول، تقاطع الطريق الدائري ومحور الإسماعيلية الصحراوي، العبور، مصر.
 - **نطاق التركيز الأول (25 كم):** مدينة العبور، المنطقة الصناعية بالعبور، الشروق، بدر، مدينتي، الرحاب، السلام، الحرفيين، التجمع، مدينة نصر، ومصر الجديدة.
 
-## الصفحات الأساسية (218 صفحة إجمالاً)
+## الصفحات الأساسية (225 صفحة إجمالاً)
 - [الرئيسية وحاسبة التكلفة](https://winchawladhegazy.com/)
 - [خدمات الأوناش والمعدات (11 خدمة)](https://winchawladhegazy.com/services.html)
 - [خريطة ومناطق التغطية الشاملة](https://winchawladhegazy.com/coverage.html)
@@ -25,7 +25,7 @@
 - [فيديو نقل لودر كاتربيلر CAT 930](https://winchawladhegazy.com/videos/caterpillar-loader-transport.html)
 - [فيديو إنقاذ سيارة نقل تجاري بحمولتها ليلاً](https://winchawladhegazy.com/videos/commercial-truck-rescue.html)
 
-## التغطية الجغرافية للمدن والطرق السريعة والمحافظات (162 صفحة)
+## التغطية الجغرافية للمدن والطرق السريعة والمحافظات (167 صفحة)
 - [ونش إنقاذ مدينة العبور](https://winchawladhegazy.com/blog/winch-obour-city.html): وصول 5 - 8 دقائق — نقطة ارتكاز الأسطول الرئيسية بأحياء العبور التسعة والمناطق الصناعية.
 - [ونش إنقاذ المنطقة الصناعية بالعبور](https://winchawladhegazy.com/blog/winch-obour-industrial-zone.html): وصول 6 - 10 دقائق — نقل كلاركات، بوب كات، جامبو، وملاكي للمصانع والشركات بالعبور.
 - [ونش إنقاذ كارفور العبور وجولف سيتي](https://winchawladhegazy.com/blog/winch-obour-golf-carfour.html): وصول 4 - 7 دقائق — الأقرب لميدان كارفور العبور وجولف سيتي وكومباوندات البوابة الأولى.
@@ -188,8 +188,13 @@
 - [ونش إنقاذ سوهاج وأخميم وسوهاج الجديدة](https://winchawladhegazy.com/blog/winch-sohag-akhmim-new.html): وصول 18 - 28 دقيقة — تغطية مدينة سوهاج، الكوامل الجديدة، أخميم، جرجا، وطهطا.
 - [ونش إنقاذ أسيوط الجديدة والهضبة (أسيوط)](https://winchawladhegazy.com/blog/winch-assiut-new-plateau.html): وصول 18 - 28 دقيقة — تغطية مدينة أسيوط، أسيوط الجديدة، محور الهضبة الغربي، ومنفلوط.
 - [ونش إنقاذ واحة سيوة وطريق مطروح – سيوة الصحراوي](https://winchawladhegazy.com/blog/winch-siwa-oasis-marsa.html): وصول 25 - 40 دقيقة — تغطية واحة سيوة، جبل الدكرور، وطريق مرسى مطروح – سيوة الصحراوي.
+- [ونش إنقاذ الهايكستب ومحور جوزيف تيتو والمطار](https://winchawladhegazy.com/blog/winch-haikstep-road.html): وصول 6 - 9 دقائق — تغطية كوبري الهايكستب، مترو الهايكستب، محور جوزيف تيتو، ومنطقة المطار شرقاً.
+- [ونش إنقاذ محور وطريق النصر واستاد القاهرة](https://winchawladhegazy.com/blog/winch-nasr-road-axis.html): وصول 10 - 14 دقيقة — تغطية طريق النصر كاملاً من العباسية ومنشية ناصر حتى طيبة مول ومحور الشهيد.
+- [ونش إنقاذ طريق الصعيد الحر (طريق الجيش الشرقي)](https://winchawladhegazy.com/blog/winch-saeed-free-highway.html): وصول 18 - 28 دقيقة — تغطية طريق الصعيد الحر الشرقي: حلوان، الكريمات، الزعفرانة، وبوابة بني سويف والمنيا.
+- [ونش إنقاذ طريق الغردقة – سفاجا ورأس غارب](https://winchawladhegazy.com/blog/winch-hurghada-safaga-highway.html): وصول 20 - 32 دقيقة — تغطية طريق رأس غارب – الغردقة، الجونة، سهل حشيش، مكادي، وسفاجا.
+- [ونش إنقاذ طوارئ الطرق السريعة والصحراوية 24 ساعة](https://winchawladhegazy.com/blog/winch-highway-emergency-rescue.html): وصول 8 - 12 دقيقة — استجابة فورية على الطرق السريعة، تأمين ضوئي ليلي، ورفع آمن لجميع الفئات.
 
-## أدلة الأعطال والأسعار ونقل السيارات المتخصصة (44 دليلاً)
+## أدلة الأعطال والأسعار ونقل السيارات المتخصصة (46 دليلاً)
 - [أقرب ونش إنقاذ من موقعي خلال 10 دقائق](https://winchawladhegazy.com/blog/agrab-winch-qarib-meni.html): كيف تطلب أقرب ونش إنقاذ من موقعك الآن وتضمن وصوله في 10 دقائق؟.
 - [أرخص ونش إنقاذ سيارات في مصر بدون استغلال](https://winchawladhegazy.com/blog/ar5as-winch-enqaz-misr.html): كيف تحصل على أرخص ونش إنقاذ سيارات في مصر دون التضحية بأمان سيارتك؟.
 - [عروض وخصومات ونش إنقاذ 50%](https://winchawladhegazy.com/blog/winch-offers-discounts-cairo.html): عروض وخصومات أوناش إنقاذ أولاد حجازي 2026: كيف تفعل كود HEGAZY50؟.
@@ -234,3 +239,5 @@
 - [أعطال ضفيرة الكهرباء والكنترول في الأمطار والسيول](https://winchawladhegazy.com/blog/car-towing-under-rain-electrical-fault.html): لماذا تتعطل السيارة في تجمعات الأمطار؟ وحماية الكنترول بالسطحة الهيدروليك.
 - [الأربطة المطاطية الـ 4 وأقفال أمان السطحة الفلات](https://winchawladhegazy.com/blog/flatbed-hydraulic-safety-locks-guide.html): لماذا نثبت كل إطار على السطحة المسطحة بأربطة Ratchet مبطنة؟.
 - [الفرق بين عطل المارش والدينامو على الطريق](https://winchawladhegazy.com/blog/roadside-alternator-vs-starter-towing.html): كيف تفرق بين عطل المارش والدينامو والبطارية عند توقف السيارة فجأة؟.
+- [خدمة شحن ونقل السيارات بين المحافظات والزيرو](https://winchawladhegazy.com/blog/car-transport-between-governorates.html): شحن ونقل السيارات بين المحافظات من الباب للباب بدون زيادة الكيلومترات.
+- [أوناش الرفع الثقيل والكرين للمعدات والمصانع](https://winchawladhegazy.com/blog/heavy-crane-winch-industrial-egypt.html): أوناش الكرين والرفع الثقيل ونقل الكلاركات والمعدات للمصانع والمشروعات.

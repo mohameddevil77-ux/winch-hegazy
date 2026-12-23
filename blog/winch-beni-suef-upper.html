@@ -34,14 +34,14 @@
   <!-- Icons & Theme -->
   <link rel="icon" type="image/webp" href="../assets/images/favicon.webp">
   <link rel="apple-touch-icon" href="../assets/images/logo_sm.png">
-  <meta name="theme-color" content="#0b0f17">
+  <meta name="theme-color" content="#182234">
 
   <!-- Fonts & Compiled CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="preload" as="style" href="../assets/css/styles.min.css?v=20261223b">
-  <link rel="stylesheet" href="../assets/css/styles.min.css?v=20261223b">
+  <link rel="preload" as="style" href="../assets/css/styles.min.css?v=20261223c">
+  <link rel="stylesheet" href="../assets/css/styles.min.css?v=20261223c">
   
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -319,21 +319,21 @@
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K723JPQV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <!-- Compact Emergency Announcement Bar -->
-  <div class="bg-gradient-to-l from-rescue-700 via-amber-600 to-rescue-700 text-white text-[11px] sm:text-xs py-1 px-3 text-center font-bold flex items-center justify-center gap-2 sm:gap-4 overflow-hidden">
-    <span class="inline-flex items-center gap-1.5 truncate">
+  <div class="bg-gradient-to-l from-rescue-700 via-amber-600 to-rescue-700 text-white text-[11px] sm:text-xs py-1.5 px-3 text-center font-bold flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+    <span class="inline-flex items-center gap-1.5 min-w-0">
       <span class="radar-dot shrink-0"></span>
-      <button type="button" data-copy="HEGAZY50" title="انقر لنسخ كود الخصم" class="text-amber-200 hover:text-white font-black cursor-pointer underline decoration-dotted">خصم 50% (كود: HEGAZY50)</button>
-      <span class="hidden sm:inline text-white/70">•</span>
+      <button type="button" data-copy="HEGAZY50" title="انقر لنسخ كود الخصم" class="px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-black cursor-pointer whitespace-nowrap transition">خصم 50% كود: HEGAZY50 📋</button>
+      <span class="hidden sm:inline text-white/75">•</span>
       <span class="hidden sm:inline text-emerald-100">بدون إكرامية نهائياً</span>
     </span>
     <span class="text-white/50 hidden sm:inline">|</span>
-    <a href="tel:01032194206" class="underline hover:text-amber-200 font-black shrink-0" dir="ltr">📞 01032194206</a>
+    <a href="tel:01032194206" class="hover:text-amber-100 font-black shrink-0 whitespace-nowrap" dir="ltr">📞 01032194206</a>
   </div>
 
-  <!-- Sticky Obsidian Navigation with Mobile Burger Menu -->
-  <header class="sticky top-0 z-40 bg-[#0b0f17]/95 backdrop-blur-md border-b border-slate-800/90 shadow-lg">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 md:h-18 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
+  <!-- Sticky Steel-Slate Navigation with Mobile & Tablet Burger Menu -->
+  <header class="sticky top-0 z-40 bg-[#182234]/95 backdrop-blur-md border-b border-slate-700/80 shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
         <!-- Mobile Burger Menu Button -->
         <button type="button" id="mobile-menu-toggle" aria-label="فتح قائمة التنقل" aria-expanded="false" aria-controls="mobile-drawer" class="lg:hidden w-10 h-10 rounded-xl bg-slate-800/95 border border-amber-500/50 text-amber-400 hover:bg-amber-500 hover:text-slate-950 flex items-center justify-center transition shrink-0 shadow">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -344,10 +344,10 @@
         <a href="/" class="flex items-center gap-2 group min-w-0">
           <img src="../assets/images/logo_sm.png" alt="شعار أوناش إنقاذ أولاد حجازي" width="44" height="44" class="w-9 h-9 md:w-11 md:h-11 rounded-full border-2 border-amber-400 shadow shrink-0 group-hover:scale-105 transition-transform">
           <div class="min-w-0">
-            <div class="text-sm sm:text-lg md:text-xl font-black text-white leading-tight truncate">
-              <span>أوناش إنقاذ</span> <span class="hero-mixed-word">أولاد حجازي</span>
+            <div class="text-[13px] sm:text-lg md:text-xl font-black text-white leading-normal whitespace-nowrap">
+              <span class="sm:hidden">ونش</span><span class="hidden sm:inline">أوناش إنقاذ</span> <span class="hero-mixed-word">أولاد حجازي</span>
             </div>
-            <p class="hidden md:block text-[11px] text-slate-400 font-semibold leading-tight">تمركز العبور وشرق القاهرة والدائري • وصول في 8 - 12 دقيقة</p>
+            <p class="hidden xl:block text-[11px] text-slate-300 font-semibold leading-normal whitespace-nowrap">العبور وشرق القاهرة والدائري • وصول 8 - 12 دقيقة</p>
           </div>
         </a>
       </div>
@@ -369,8 +369,8 @@
   </header>
 
   <!-- Mobile Slide-Out Navigation Drawer -->
-  <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden" aria-hidden="true"></div>
-  <aside id="mobile-drawer" role="dialog" aria-modal="true" aria-label="قائمة التنقل على الموبايل" class="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-[#0b0f17] border-l-2 border-amber-500/60 z-50 translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between overflow-y-auto p-5 lg:hidden">
+  <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[60] opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden" aria-hidden="true"></div>
+  <aside id="mobile-drawer" role="dialog" aria-modal="true" aria-label="قائمة التنقل على الموبايل" class="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-[#182234] border-l-2 border-amber-500/60 z-[70] translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between overflow-y-auto p-5 pb-8 lg:hidden">
     <div class="space-y-5">
       <div class="flex items-center justify-between border-b border-slate-800 pb-4">
         <div class="flex items-center gap-2.5">
@@ -406,25 +406,25 @@
 
   <main id="main-content" class="bg-slate-50 pb-16">
     <!-- Hero Banner -->
-    <section class="bg-[#0b0f17] text-white py-10 sm:py-14 border-b border-slate-800">
+    <section class="bg-[#182234] text-white py-10 sm:py-14 border-b border-slate-700/70">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 space-y-4">
-          <nav class="text-xs text-slate-400 flex flex-wrap items-center gap-1.5 font-bold" aria-label="مسار التنقل">
-            <a href="/" class="hover:text-amber-400">الرئيسية</a><span>/</span>
-            <a href="/coverage.html" class="hover:text-amber-400">مناطق التغطية</a><span>/</span>
+        <div class="lg:col-span-7 space-y-5">
+          <nav class="text-xs text-slate-300 flex flex-wrap items-center gap-2 font-bold" aria-label="مسار التنقل">
+            <a href="/" class="hover:text-amber-300">الرئيسية</a><span>/</span>
+            <a href="/coverage.html" class="hover:text-amber-300">مناطق التغطية</a><span>/</span>
             <span class="text-amber-300">ونش إنقاذ بني سويف وطريق الكريمات</span>
           </nav>
 
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-black">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-black">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
             <span>محافظات مصر والسفر • وصول خلال 16 - 28 دقيقة</span>
           </div>
 
-          <h1 class="text-2xl sm:text-4xl font-black text-white leading-[1.28]">
+          <h1 class="text-2xl sm:text-4xl font-black text-white leading-[1.52] sm:leading-[1.48]">
             ونش إنقاذ <span class="hero-mixed-word">بني سويف وطريق الكريمات</span> 24 ساعة | وصول في <span class="text-amber-300">16 - 28 دقيقة</span> - منظومة أوناش حجازي الهيدروليكية
           </h1>
 
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+          <p class="text-slate-200 text-sm sm:text-base leading-loose">
             تمثل محافظة بني سويف البوابة الأولى لصعيد مصر وتجمع بين مدينة بني سويف، بني سويف الجديدة شرق النيل، ومنطقتي بياض العرب وكوم أبو راضي الصناعيتين على محوري الصعيد الصحراوي الشرقي (الكريمات) والغربي. تضمن أوناش أولاد حجازي إنقاذاً موثوقاً لسيارات الصعيد والمسافرين على طريق الكريمات.
           </p>
 
@@ -458,9 +458,9 @@
 
     <article class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-12">
       <!-- Quick Summary Box -->
-      <section class="card-light rounded-3xl p-6 sm:p-8 border-r-4 border-rescue-600 space-y-3">
-        <h2 class="text-lg sm:text-xl font-black text-slate-900">ملخص التشغيل السريع لطلب ونش إنقاذ بني سويف وطريق الكريمات الآن</h2>
-        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">يشكّل التمركز السريع لأوناش الإنقاذ داخل <strong>بني سويف وطريق الكريمات</strong> طوق نجاة حقيقياً عند تعطل الموتور أو الإطارات أو البطارية في أي ساعة. فوحدات <strong>شركة أولاد حجازي لسحب السيارات</strong> المحيطة بـ <strong>مدخل بني سويف الصحراوي الشرقي وشرق النيل والواسطى</strong> مهيأة لتلبية اتصالك على <a href="tel:01032194206" class="font-black text-rescue-700 underline" dir="ltr">01032194206</a> والوصول في زمن قياسي قدره <strong>16 - 28 دقيقة</strong>.</p>
+      <section class="card-light rounded-3xl p-6 sm:p-8 border-r-4 border-rescue-600 space-y-4">
+        <h2 class="text-lg sm:text-xl font-black text-slate-900 leading-relaxed">ملخص التشغيل السريع لطلب ونش إنقاذ بني سويف وطريق الكريمات الآن</h2>
+        <p class="text-xs sm:text-sm text-slate-700 leading-loose">يشكّل التمركز السريع لأوناش الإنقاذ داخل <strong>بني سويف وطريق الكريمات</strong> طوق نجاة حقيقياً عند تعطل الموتور أو الإطارات أو البطارية في أي ساعة. فوحدات <strong>شركة أولاد حجازي لسحب السيارات</strong> المحيطة بـ <strong>مدخل بني سويف الصحراوي الشرقي وشرق النيل والواسطى</strong> مهيأة لتلبية اتصالك على <a href="tel:01032194206" class="font-black text-rescue-700 underline" dir="ltr">01032194206</a> والوصول في زمن قياسي قدره <strong>16 - 28 دقيقة</strong>.</p>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-xs font-bold">
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="block text-slate-500">زمن الوصول:</span><strong class="text-slate-900">16 - 28 دقيقة</strong></div>
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="block text-slate-500">الخط الساخن:</span><a href="tel:01032194206" class="text-rescue-700 font-black underline" dir="ltr">01032194206</a></div>
@@ -531,7 +531,7 @@
               <span class="text-xs sm:text-sm font-black text-rescue-700 bg-rescue-50 px-3 py-1 rounded-full shrink-0">1,850 - 2,500 ج.م</span>
             </div>
         </div>
-        <div class="bg-slate-900 text-white rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="bg-[#1e293b] text-white rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4 border border-slate-700">
           <div class="text-xs sm:text-sm">
             <strong class="text-amber-400 block font-black">استعلم عن السعر الصافي الآن في بني سويف وطريق الكريمات قبل تحرك الونش</strong>
             <span class="text-slate-300">اذكر كود HEGAZY50 للمسافات واستمتع بسياسة منع الإكرامية.</span>
@@ -633,15 +633,15 @@
         <p class="text-xs text-slate-600">تصفح أيضاً نطاقاتنا المرتبطة بخط سير <strong>بني سويف وطريق الكريمات</strong> أو عد إلى <a href="/" class="text-rescue-700 underline font-bold">بوابة أوناش إنقاذ أولاد حجازي الرئيسية</a> و<a href="/services.html" class="text-amber-700 underline font-bold">صفحة الخدمات</a>:</p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           <a href="/blog/winch-helwan-maasara.html" class="p-3 rounded-xl bg-white border border-slate-300 hover:border-amber-500 hover:text-rescue-700 text-xs font-bold text-slate-800 transition text-center">ونش حلوان والتبين والكريمات ←</a><a href="/blog/winch-fayoum-oasis.html" class="p-3 rounded-xl bg-white border border-slate-300 hover:border-amber-500 hover:text-rescue-700 text-xs font-bold text-slate-800 transition text-center">ونش الفيوم وأسيوط الغربي ←</a><a href="/blog/winch-hurghada-red-sea.html" class="p-3 rounded-xl bg-white border border-slate-300 hover:border-amber-500 hover:text-rescue-700 text-xs font-bold text-slate-800 transition text-center">ونش الغردقة وطريق الزعفرانة ←</a><a href="/blog/winch-autostrad-road.html" class="p-3 rounded-xl bg-white border border-slate-300 hover:border-amber-500 hover:text-rescue-700 text-xs font-bold text-slate-800 transition text-center">ونش طريق الأوتوستراد ←</a><a href="/blog/intercity-car-shipping-egypt.html" class="p-3 rounded-xl bg-white border border-slate-300 hover:border-amber-500 hover:text-rescue-700 text-xs font-bold text-slate-800 transition text-center">شحن السيارات بين المحافظات ←</a>
-          <a href="/coverage.html" class="p-3 rounded-xl bg-slate-900 text-amber-300 font-black text-xs text-center hover:bg-slate-800 transition">دليل التغطية الشامل (206+ منطقة ومقال) ←</a>
+          <a href="/coverage.html" class="p-3 rounded-xl bg-slate-900 text-amber-300 font-black text-xs text-center hover:bg-slate-800 transition">دليل التغطية الشامل (213+ منطقة ومقال) ←</a>
         </div>
       </section>
     </article>
   </main>
 
 
-  <!-- Authoritative Dark Footer -->
-  <footer class="bg-[#0b0f17] text-slate-300 border-t-4 border-amber-500 pt-14 pb-28 md:pb-12">
+  <!-- Authoritative Steel-Slate Footer -->
+  <footer class="bg-[#182234] text-slate-200 border-t-4 border-amber-500 pt-14 pb-28 md:pb-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
       <!-- Brand NAP -->
       <div class="space-y-3">
@@ -710,29 +710,34 @@
     </div>
   </footer>
 
-  <!-- Unified Mobile Bottom Bar -->
-  <div class="md:hidden fixed bottom-2 inset-x-2.5 z-50">
-    <div class="bg-[#0b0f17]/95 backdrop-blur-xl border border-amber-500/60 rounded-2xl p-1.5 shadow-2xl grid grid-cols-3 gap-1.5 text-center">
+  <!-- Unified Flush Mobile Bottom Emergency Dock (Zero Gap Peek) -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-[#182234]/98 backdrop-blur-xl border-t-2 border-amber-500/85 px-2.5 py-2 shadow-[0_-8px_24px_rgba(15,23,42,0.25)]">
+    <div class="max-w-xl mx-auto grid grid-cols-3 gap-2 text-center">
       <a href="tel:01032194206" data-track="sticky-call-1" class="bg-gradient-to-r from-rescue-600 to-amber-500 text-white py-2.5 px-1.5 rounded-xl font-black text-[11px] whitespace-nowrap flex items-center justify-center gap-1 min-h-[44px] shadow">
         <span>📞</span><span>اتصال فوري</span>
       </a>
       <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" data-track="sticky-whatsapp" class="bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 px-1.5 rounded-xl font-black text-[11px] whitespace-nowrap flex items-center justify-center gap-1 min-h-[44px] shadow">
         <span>💬</span><span>واتساب GPS</span>
       </a>
-      <a href="tel:01283038303" data-track="sticky-call-2" class="bg-slate-800 border border-slate-700 text-slate-100 py-2.5 px-1.5 rounded-xl font-bold text-[11px] whitespace-nowrap flex items-center justify-center gap-1 min-h-[44px]">
+      <a href="tel:01283038303" data-track="sticky-call-2" class="bg-slate-800 border border-slate-600 text-slate-100 py-2.5 px-1.5 rounded-xl font-bold text-[11px] whitespace-nowrap flex items-center justify-center gap-1 min-h-[44px]">
         <span>📱</span><span dir="ltr">01283038303</span>
       </a>
     </div>
   </div>
 
-  <!-- Desktop Floating WhatsApp -->
-  <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" aria-label="إرسال موقعك عبر واتساب" class="btn-shimmer hidden md:flex fixed bottom-5 left-5 z-40 items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-3 rounded-full font-black text-xs shadow-2xl border border-emerald-300/30 transition transform hover:-translate-y-0.5">
-    <span>💬</span>
-    <span>واتساب طوارئ GPS</span>
-  </a>
+  <!-- Desktop Sleek Combined Emergency Dock -->
+  <div class="hidden md:inline-flex fixed bottom-5 left-5 z-40 items-center rounded-full bg-[#182234]/95 backdrop-blur-md border border-amber-400/50 p-1 shadow-xl">
+    <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" aria-label="إرسال موقعك عبر واتساب" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-full font-black text-xs transition">
+      <span>💬</span>
+      <span>واتساب GPS</span>
+    </a>
+    <a href="tel:01032194206" data-track="desktop-dock-call" aria-label="اتصال طوارئ مباشر" class="inline-flex items-center gap-1.5 text-amber-300 hover:text-white px-3.5 py-2 rounded-full font-black text-xs transition" dir="ltr">
+      <span>📞 01032194206</span>
+    </a>
+  </div>
 
   <!-- Desktop Back-To-Top Button -->
-  <button type="button" id="back-to-top" aria-label="العودة للأعلى" class="hidden md:flex fixed bottom-5 right-5 z-40 w-10 h-10 rounded-full bg-slate-900/90 hover:bg-amber-500 hover:text-slate-950 text-amber-400 border border-amber-500/40 shadow-xl items-center justify-center font-black text-base opacity-0 pointer-events-none transition-all duration-300">
+  <button type="button" id="back-to-top" aria-label="العودة للأعلى" class="hidden md:flex fixed bottom-5 right-5 z-40 w-10 h-10 rounded-full bg-[#182234]/95 hover:bg-amber-500 hover:text-slate-950 text-amber-400 border border-amber-500/45 shadow-xl items-center justify-center font-black text-base opacity-0 pointer-events-none transition-all duration-300">
     ↑
   </button>
 

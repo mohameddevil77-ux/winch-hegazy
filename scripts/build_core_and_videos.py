@@ -454,16 +454,16 @@ def build_homepage():
     ]
     videos_html = "\n".join(
         f"""
-        <div class="glass rounded-3xl overflow-hidden border border-slate-800 flex flex-col justify-between">
-          <div class="aspect-[9/16] max-h-[340px] bg-black overflow-hidden">
+        <div class="bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-md hover:shadow-xl transition-all flex flex-col justify-between">
+          <div class="aspect-[9/16] max-h-[340px] bg-slate-900 overflow-hidden">
             <video controls playsinline preload="none" poster="assets/images/{poster}" class="w-full h-full object-cover">
               <source src="assets/videos/{mp4}" type="video/mp4">
             </video>
           </div>
-          <div class="p-5 space-y-3">
-            <h3 class="text-sm sm:text-base font-black text-white">{v_title}</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">{v_desc}</p>
-            <a href="{v_href}" class="inline-flex items-center gap-1.5 text-xs font-black text-amber-400 hover:underline">
+          <div class="p-5 sm:p-6 space-y-3">
+            <h3 class="text-sm sm:text-base font-black text-slate-900 leading-relaxed">{v_title}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-loose">{v_desc}</p>
+            <a href="{v_href}" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-black text-rescue-700 hover:text-amber-700 hover:underline pt-1">
               <span>مشاهدة تفاصيل العملية كاملة ←</span>
             </a>
           </div>
@@ -473,14 +473,14 @@ def build_homepage():
 
     gallery_photos = [
         ("hegazy_red_truck_branding.webp", "ونش هيدروليك أولاد حجازي يحمل كلارك بالعبور — 01032194206"),
-        ("hegazy_luxury_car_flatbed.webp", "سطحة مسطحة تنقل سيارة كوبرا سبورت بدون خدش"),
-        ("hegazy_lamborghini_night.webp", "إنقاذ سيارة سوبر كار ليلاً بأوناش أولاد حجازي"),
-        ("hegazy_scania_truck_head.webp", "سحب رأس جرار سكانيا على ونش جامبو أولاد حجازي"),
-        ("hegazy_golf_carts_transport.webp", "نقل عربات جولف كارت على سطحة أولاد حجازي"),
-        ("hegazy_food_truck_transport.webp", "نقل عربات فود تراك للمشروعات في القاهرة والعبور"),
+        ("hegazy_dark_suv_night_flatbed.webp", "تحميل سيارة دفع رباعي فاخرة ليلاً على سطحة أولاد حجازي"),
+        ("hegazy_crane_heavy_01032194206.webp", "ونش كرين ثقيل أولاد حجازي لرفع الشاحنات والمعدات — 01032194206"),
+        ("hegazy_micro_ev_orange_flatbed.webp", "نقل سيارة كهربائية على سطحة أولاد حجازي البرتقالية"),
+        ("hegazy_van_night_accident_rescue.webp", "إنقاذ سيارات الفان والتجاري ليلاً على المحاور السريعة"),
+        ("hegazy_atv_quad_flatbed.webp", "نقل الدراجات الرباعية وسيارات الباجي على سطحة مسطحة"),
     ]
     gallery_html = "\n".join(
-        f"""<figure class="rounded-2xl overflow-hidden border border-slate-700/80 bg-slate-900 aspect-[4/3]">
+        f"""<figure class="rounded-2xl overflow-hidden border border-slate-300/80 bg-white shadow-sm aspect-[4/3]">
           <img src="assets/images/{img}" alt="{alt}" width="600" height="450" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
         </figure>"""
         for img, alt in gallery_photos
@@ -494,31 +494,31 @@ def build_homepage():
 
   <main id="main-content">
     <!-- Authoritative Dark Hero Featuring Real Branded Tow Truck Photography -->
-    <section class="relative bg-[#0b0f17] text-white overflow-hidden border-b border-slate-800">
+    <section class="relative bg-[#182234] text-white overflow-hidden border-b border-slate-700/80">
       <div class="absolute inset-0 pointer-events-none">
         <picture>
           <source media="(max-width: 767px)" srcset="assets/images/hero_rescue_mobile.webp">
           <img src="assets/images/hero_rescue_bg.webp" alt="ونش إنقاذ أولاد حجازي الهيدروليكي في العبور والدائري" width="1376" height="768" loading="eager" fetchpriority="high" class="w-full h-full object-cover object-left opacity-90">
         </picture>
-        <div class="hidden md:block absolute inset-0 bg-gradient-to-l from-[#0b0f17] via-[#0b0f17]/88 to-transparent"></div>
-        <div class="md:hidden absolute inset-0 bg-[#0b0f17]/80"></div>
+        <div class="hidden md:block absolute inset-0 bg-gradient-to-l from-[#182234] via-[#182234]/88 to-transparent"></div>
+        <div class="md:hidden absolute inset-0 bg-[#182234]/82"></div>
       </div>
 
-      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
         <!-- Hero Primary Copy & Instant Actions -->
-        <div class="lg:col-span-7 space-y-4 sm:space-y-5 text-center lg:text-right">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-black">
+        <div class="lg:col-span-7 space-y-5 sm:space-y-6 text-center lg:text-right">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-black">
             <span class="radar-dot"></span>
             <span>نقطة ارتكاز العبور والدائري • وصول فعلي خلال {ETA_RANGE}</span>
           </div>
 
-          <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.28] tracking-tight">
+          <h1 class="text-2xl sm:text-4xl lg:text-[2.75rem] font-black text-white leading-[1.52] sm:leading-[1.48]">
             أسرع ونش إنقاذ <span class="hero-mixed-word">أولاد حجازي</span> في
             <span class="text-amber-300">مدينة العبور وشرق القاهرة والطريق الدائري</span>
             24 ساعة
           </h1>
 
-          <p class="text-slate-200 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          <p class="text-slate-200 text-sm sm:text-base lg:text-lg leading-loose max-w-2xl mx-auto lg:mx-0">
             أسطول <strong class="text-amber-300">أوناش إنقاذ أولاد حجازي</strong> (تأسس {FOUNDING_YEAR}) يوفر أوناشاً هيدروليكية مسطحة كاملة النزول لسحب السيارات الملاكي والفاخرة والكهربائية والمعدات الثقيلة بدون خدش، وبسعر متفق عليه مسبقاً <strong class="text-emerald-300">بدون إكرامية إجبارية</strong>.
           </p>
 
@@ -553,8 +553,8 @@ def build_homepage():
 
         <!-- Hero Right/Left Fleet Visual Card -->
         <div class="lg:col-span-5 hidden sm:block">
-          <div class="hero-float rounded-3xl bg-slate-900/90 border border-amber-500/40 p-4 shadow-2xl space-y-3">
-            <div class="flex items-center justify-between text-xs font-bold border-b border-slate-800 pb-2.5">
+          <div class="hero-float rounded-3xl bg-[#1e293b]/95 border border-amber-400/40 p-4 shadow-2xl space-y-3">
+            <div class="flex items-center justify-between text-xs font-bold border-b border-slate-700 pb-2.5">
               <span class="text-emerald-400 flex items-center gap-1.5">
                 <span class="radar-dot"></span>
                 وحدات العبور وشرق القاهرة متاحة الآن
@@ -565,11 +565,11 @@ def build_homepage():
               <img src="assets/images/hegazy_luxury_car_flatbed.webp" alt="نقل سيارة كوبرا على ونش أولاد حجازي المسطح في العبور" width="1024" height="461" loading="eager" class="w-full h-full object-cover">
             </div>
             <div class="grid grid-cols-2 gap-2 text-xs">
-              <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2.5">
+              <div class="bg-[#0f172a]/85 border border-slate-700/80 rounded-xl p-2.5">
                 <span class="text-slate-400 block text-[11px]">نقطة الارتكاز الأساسية:</span>
                 <strong class="text-white">كارفور العبور والدائري</strong>
               </div>
-              <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-2.5">
+              <div class="bg-[#0f172a]/85 border border-slate-700/80 rounded-xl p-2.5">
                 <span class="text-slate-400 block text-[11px]">خطوط الطوارئ المعتمدة:</span>
                 <strong class="text-amber-400" dir="ltr">{PHONE_DISPLAY} / {PHONE_ALT}</strong>
               </div>
@@ -797,7 +797,7 @@ def build_homepage():
         <div class="card-light rounded-3xl p-6 sm:p-8 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <h3 class="text-lg sm:text-xl font-black text-slate-900">تغطية القاهرة الكبرى والطرق السريعة والمحافظات</h3>
-            <a href="/coverage.html" class="text-xs font-black text-amber-700 hover:underline">تصفح دليل 206+ منطقة ومقالة ←</a>
+            <a href="/coverage.html" class="text-xs font-black text-amber-700 hover:underline">تصفح دليل 213+ منطقة ومقالة ←</a>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             {zone_pills_2}
@@ -818,7 +818,7 @@ def build_homepage():
           <div class="flex items-center gap-2 shrink-0 self-start sm:self-auto">
             <button type="button" id="carousel-next" aria-label="تحريك لليمين" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-amber-500 hover:text-slate-950 text-slate-800 border border-slate-300 font-black flex items-center justify-center transition shadow-sm">→</button>
             <button type="button" id="carousel-prev" aria-label="تحريك لليسار" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-amber-500 hover:text-slate-950 text-slate-800 border border-slate-300 font-black flex items-center justify-center transition shadow-sm">←</button>
-            <a href="/blog/" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-black text-xs transition">كل المقالات (206+) ←</a>
+            <a href="/blog/" class="px-4 py-2.5 rounded-xl bg-[#1e293b] hover:bg-slate-700 text-amber-300 font-black text-xs transition border border-slate-700">كل المقالات (213+) ←</a>
           </div>
         </div>
 
@@ -847,19 +847,21 @@ def build_homepage():
                   ("winch-tagamoa-new-cairo.html", "التجمع الخامس والقاهرة الجديدة", "10-15 د", "hegazy_porsche_highway_rear.webp"),
                   ("winch-salam-herfeyein-nahda.html", "السلام والحرفيين وسوق العبور", "7-10 د", "hegazy_night_commercial_pickup.webp"),
                   ("winch-obour-industrial-zone.html", "صناعية العبور والكلاركات", "6 د", "hegazy_red_truck_branding.webp"),
+                  ("car-transport-between-governorates.html", "نقل السيارات بين المحافظات", "تغطية مصر", "hegazy_dark_suv_night_flatbed.webp"),
+                  ("heavy-crane-winch-industrial-egypt.html", "أوناش كرين والمعدات الثقيلة", "ونش ثقيل", "hegazy_crane_heavy_01032194206.webp"),
               ]
           )}
         </div>
       </div>
     </section>
 
-    <!-- Slate-Navy Field Video Documentation & Fleet Gallery -->
-    <section id="videos" class="py-16 bg-[#0f172a] text-white border-y border-slate-800">
+    <!-- Soft Sunlit-Slate Field Video Documentation & Fleet Gallery -->
+    <section id="videos" class="py-16 bg-gradient-to-b from-slate-100 via-slate-200/70 to-slate-100 text-slate-900 border-y border-slate-300/70">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div class="text-center max-w-3xl mx-auto space-y-2">
-          <span class="px-3 py-1 rounded-full text-xs font-black bg-amber-500/15 text-amber-300 border border-amber-500/30 inline-block">توثيق حي بالصوت والصورة</span>
-          <h2 class="text-2xl sm:text-3xl font-black text-white">شاهد أسطول أولاد حجازي على أرض الواقع</h2>
-          <p class="text-slate-300 text-xs sm:text-sm">لقطات حقيقية لعمليات تحميل السوبر كار والمعدات الثقيلة وإنقاذ الطرق السريعة ليلاً ونهاراً.</p>
+        <div class="text-center max-w-3xl mx-auto space-y-3">
+          <span class="px-3.5 py-1 rounded-full text-xs font-black bg-amber-100 text-amber-900 border border-amber-300 inline-block">توثيق حي بالصوت والصورة</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 leading-[1.48]">شاهد أسطول <span class="mixed-title-word">أولاد حجازي</span> على أرض الواقع</h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-loose">لقطات حقيقية لعمليات تحميل السوبر كار والمعدات الثقيلة وإنقاذ الطرق السريعة ليلاً ونهاراً.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -867,9 +869,9 @@ def build_homepage():
         </div>
 
         <div class="space-y-4 pt-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-lg sm:text-xl font-black text-white">صور حقيقية من عمليات التحميل والإنقاذ</h3>
-            <a href="tel:{PHONE}" class="text-xs font-black text-amber-400 hover:underline" dir="ltr">📞 {PHONE_DISPLAY}</a>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg sm:text-xl font-black text-slate-900 leading-relaxed">صور حقيقية من عمليات التحميل والإنقاذ</h3>
+            <a href="tel:{PHONE}" class="text-xs sm:text-sm font-black text-rescue-700 hover:underline" dir="ltr">📞 {PHONE_DISPLAY}</a>
           </div>
           <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
             {gallery_html}
@@ -890,33 +892,33 @@ def build_homepage():
           {review_cards}
         </div>
 
-        <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-8 space-y-2.5">
-            <h3 class="text-xl sm:text-2xl font-black text-amber-400">ميثاق أولاد حجازي للشفافية التسعيرية والأمان الهندسي</h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <div class="bg-gradient-to-br from-[#243249] to-[#1e293b] border border-slate-700/80 text-white rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center shadow-xl">
+          <div class="lg:col-span-8 space-y-3">
+            <h3 class="text-xl sm:text-2xl font-black text-amber-400 leading-[1.48]">ميثاق أولاد حجازي للشفافية التسعيرية والأمان الهندسي</h3>
+            <p class="text-xs sm:text-sm text-slate-200 leading-loose">
               تختلف تكلفة النقل حسب المسافة الفعلية ونوع الونش المطلوب، ولذلك نعلن التكلفة الصافية كاملة في المكالمة الهاتفية قبل تحرك أي سيارة من نقطة الارتكاز أمام كارفور العبور وجولف سيتي، مع قبول الدفع كاش وإنستاباي وفودافون كاش ومشاركة جزء من رسوم الكارتة. تعرف على التفاصيل في <a href="/pricing.html" class="text-amber-300 underline font-bold">صفحة الأسعار الكاملة</a> أو <a href="/about.html" class="text-emerald-300 underline font-bold">صفحة مواصفات الأسطول</a>.
             </p>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs text-slate-200">
-              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-amber-300 block mb-1">1. التثبيت بأحزمة كاوتش</strong>حماية مطلقة للجنوط، المقصات، وبطاريات السيارات الكهربائية أثناء الرفع المسطح.</div>
-              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-emerald-300 block mb-1">2. التزام تام بسعر المكالمة</strong>لا تتغير القيمة المتفق عليها عند الوصول مهما طالت الإشارات أو الكباري.</div>
-              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800"><strong class="text-white block mb-1">3. فواتير للشركات والعملاء</strong>تغطية منظمة للمصانع ومعارض السيارات الزيرو وتوصيلات التوكيلات المعتمدة.</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs text-slate-200 leading-relaxed">
+              <div class="p-3.5 rounded-xl bg-slate-900/85 border border-slate-700/80"><strong class="text-amber-300 block mb-1">1. التثبيت بأحزمة كاوتش</strong>حماية مطلقة للجنوط، المقصات، وبطاريات السيارات الكهربائية أثناء الرفع المسطح.</div>
+              <div class="p-3.5 rounded-xl bg-slate-900/85 border border-slate-700/80"><strong class="text-emerald-300 block mb-1">2. التزام تام بسعر المكالمة</strong>لا تتغير القيمة المتفق عليها عند الوصول مهما طالت الإشارات أو الكباري.</div>
+              <div class="p-3.5 rounded-xl bg-slate-900/85 border border-slate-700/80"><strong class="text-white block mb-1">3. فواتير للشركات والعملاء</strong>تغطية منظمة للمصانع ومعارض السيارات الزيرو وتوصيلات التوكيلات المعتمدة.</div>
             </div>
           </div>
           <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-2.5">
             <a href="tel:{PHONE}" data-track="charter-call" class="py-3 px-5 rounded-xl bg-gradient-to-r from-rescue-600 to-amber-500 text-white font-black text-sm text-center shadow">📞 اتصل الآن: <span dir="ltr">{PHONE_DISPLAY}</span></a>
-            <a href="/pricing.html" class="py-3 px-5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs text-center">مراجعة جدول الأسعار بالكيلومتر</a>
+            <a href="/pricing.html" class="py-3 px-5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-white font-bold text-xs text-center">مراجعة جدول الأسعار بالكيلومتر</a>
           </div>
         </div>
 
         <!-- Deep Domain Expertise Block for Obour, Ring Road & Egypt Emergency Mechanics -->
         <div class="card-light rounded-3xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="space-y-2">
-            <h3 class="text-base sm:text-lg font-black text-slate-900">تغطية مدينة العبور وشرق القاهرة في 8 دقائق</h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">يتمركز أسطولنا عند نقطة التقاء الطريق الدائري بطريق مصر الإسماعيلية الصحراوي أمام كارفور العبور وجولف سيتي، ما يتيح تغطية كافة الأحياء التسعة، المنطقة الصناعية الأولى والثانية، العبور الجديدة، الشروق، السلام، الحرفيين، والرحاب ومدينتي قبل أي تكدس مروري.</p>
+          <div class="space-y-2.5">
+            <h3 class="text-base sm:text-lg font-black text-slate-900 leading-relaxed">تغطية مدينة العبور وشرق القاهرة في 8 دقائق</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-loose">يتمركز أسطولنا عند نقطة التقاء الطريق الدائري بطريق مصر الإسماعيلية الصحراوي أمام كارفور العبور وجولف سيتي، ما يتيح تغطية كافة الأحياء التسعة، المنطقة الصناعية الأولى والثانية، العبور الجديدة، الشروق، السلام، الحرفيين، والرحاب ومدينتي قبل أي تكدس مروري.</p>
           </div>
-          <div class="space-y-2">
-            <h3 class="text-base sm:text-lg font-black text-slate-900">السطحات الهيدروليك لسيارات الأوتوماتيك والكهرباء</h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">سحب السيارات الحديثة بنظام الجر الجزئي يتلف فتيس الـ CVT وعلبة التروس الأوتوماتيك وبطارية السيارات الكهربائية؛ لذلك نعتمد بالكامل على الطبلية الهيدروليكية المسطحة الكاملة النزول (Full Flatbed) بزاوية تحميل منخفضة مناسبة للسوبر كار والسيارات المهبطة.</p>
+          <div class="space-y-2.5">
+            <h3 class="text-base sm:text-lg font-black text-slate-900 leading-relaxed">السطحات الهيدروليك لسيارات الأوتوماتيك والكهرباء</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-loose">سحب السيارات الحديثة بنظام الجر الجزئي يتلف فتيس الـ CVT وعلبة التروس الأوتوماتيك وبطارية السيارات الكهربائية؛ لذلك نعتمد بالكامل على الطبلية الهيدروليكية المسطحة الكاملة النزول (Full Flatbed) بزاوية تحميل منخفضة مناسبة للسوبر كار والسيارات المهبطة.</p>
           </div>
           <div class="space-y-2">
             <h3 class="text-base sm:text-lg font-black text-slate-900">إنقاذ الشاحنات التجارية والكلاركات والمعدات</h3>
@@ -1039,11 +1041,11 @@ def build_services():
 {get_header("services", depth=0)}
 
   <main id="main-content">
-    <section class="bg-[#0b0f17] text-white py-12 sm:py-16 border-b border-slate-800 text-center">
-      <div class="max-w-4xl mx-auto px-4 space-y-3">
+    <section class="bg-[#182234] text-white py-12 sm:py-16 border-b border-slate-700/80 text-center">
+      <div class="max-w-4xl mx-auto px-4 space-y-4">
         <span class="px-3 py-1 rounded-full text-xs font-black bg-amber-500/15 text-amber-300 border border-amber-500/30 inline-block">11 خدمة متخصصة بأسطول هيدروليكي حديث</span>
-        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">خدمات سحب وإنقاذ السيارات والمعدات 24 ساعة</h1>
-        <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">من السيارات الرياضية الفاخرة والجراجات المنخفضة حتى الكلاركات ورؤوس التريلات — تغطية سريعة من <a href="/blog/winch-obour-city.html" class="text-amber-300 underline font-bold">العبور</a> و<a href="/blog/winch-daeri-cairo.html" class="text-amber-300 underline font-bold">الطريق الدائري</a> لكافة أنحاء مصر.</p>
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.52] sm:leading-[1.48]">خدمات سحب وإنقاذ السيارات والمعدات 24 ساعة</h1>
+        <p class="text-slate-200 text-sm sm:text-base leading-loose max-w-2xl mx-auto">من السيارات الرياضية الفاخرة والجراجات المنخفضة حتى الكلاركات ورؤوس التريلات — تغطية سريعة من <a href="/blog/winch-obour-city.html" class="text-amber-300 underline font-bold">العبور</a> و<a href="/blog/winch-daeri-cairo.html" class="text-amber-300 underline font-bold">الطريق الدائري</a> لكافة أنحاء مصر.</p>
       </div>
     </section>
 
@@ -1111,11 +1113,11 @@ def build_pricing():
 {get_header("pricing", depth=0)}
 
   <main id="main-content">
-    <section class="bg-[#0b0f17] text-white py-12 sm:py-16 border-b border-slate-800 text-center">
-      <div class="max-w-4xl mx-auto px-4 space-y-3">
+    <section class="bg-[#182234] text-white py-12 sm:py-16 border-b border-slate-700/80 text-center">
+      <div class="max-w-4xl mx-auto px-4 space-y-4">
         <span class="px-3 py-1 rounded-full text-xs font-black bg-amber-500/15 text-amber-300 border border-amber-500/30 inline-block">ميثاق الشفافية التسعيرية 2026</span>
-        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">أسعار ونش إنقاذ السيارات في مصر بدون استغلال</h1>
-        <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">نعلن لك السعر الصافي النهائي هاتفياً قبل التحرك — لا إكراميات إجبارية ولا زيادات مفاجئة عند تسليم السيارة. تواصل مع مركز العمليات على <a href="tel:{PHONE}" class="text-amber-300 underline font-black" dir="ltr">{PHONE_DISPLAY}</a>.</p>
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.52] sm:leading-[1.48]">أسعار ونش إنقاذ السيارات في مصر بدون استغلال</h1>
+        <p class="text-slate-200 text-sm sm:text-base leading-loose max-w-2xl mx-auto">نعلن لك السعر الصافي النهائي هاتفياً قبل التحرك — لا إكراميات إجبارية ولا زيادات مفاجئة عند تسليم السيارة. تواصل مع مركز العمليات على <a href="tel:{PHONE}" class="text-amber-300 underline font-black" dir="ltr">{PHONE_DISPLAY}</a>.</p>
       </div>
     </section>
 
@@ -1205,11 +1207,11 @@ def build_contact():
 {get_header("contact", depth=0)}
 
   <main id="main-content">
-    <section class="bg-[#0b0f17] text-white py-12 sm:py-16 border-b border-slate-800 text-center">
-      <div class="max-w-4xl mx-auto px-4 space-y-3">
+    <section class="bg-[#182234] text-white py-12 sm:py-16 border-b border-slate-700/80 text-center">
+      <div class="max-w-4xl mx-auto px-4 space-y-4">
         <span class="px-3 py-1 rounded-full text-xs font-black bg-rescue-500/20 text-rescue-300 border border-rescue-500/40 inline-block">غرفة عمليات وطوارئ 24 ساعة بالعام</span>
-        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">خطوط الطوارئ والتواصل المباشر مع أولاد حجازي</h1>
-        <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">فريق التوجيه الميداني متاح يومياً على مدار 24 ساعة بما في ذلك الجمعة والإجازات الرسمية للرد الفوري وتوجيه أقرب ونش.</p>
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.52] sm:leading-[1.48]">خطوط الطوارئ والتواصل المباشر مع أولاد حجازي</h1>
+        <p class="text-slate-200 text-sm sm:text-base leading-loose max-w-2xl mx-auto">فريق التوجيه الميداني متاح يومياً على مدار 24 ساعة بما في ذلك الجمعة والإجازات الرسمية للرد الفوري وتوجيه أقرب ونش.</p>
       </div>
     </section>
 
@@ -1346,22 +1348,22 @@ def build_about_and_legal():
 </head>
 {get_header("about", depth=0)}
   <main id="main-content">
-    <section class="bg-[#0b0f17] text-white py-12 sm:py-16 border-b border-slate-800 text-center">
-      <div class="max-w-4xl mx-auto px-4 space-y-3">
+    <section class="bg-[#182234] text-white py-12 sm:py-16 border-b border-slate-700/80 text-center">
+      <div class="max-w-4xl mx-auto px-4 space-y-4">
         <span class="px-3 py-1 rounded-full text-xs font-black bg-amber-500/15 text-amber-300 border border-amber-500/30 inline-block">منذ عام {FOUNDING_YEAR} في خدمة طرق مصر</span>
-        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">من نحن: منظومة أوناش إنقاذ أولاد حجازي</h1>
-        <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">رسالتنا منذ اليوم الأول هي تحويل لحظة تعطل السيارة على الطريق من أزمة مقلقة إلى تجربة إنقاذ سريعة وآمنة بتكلفة عادلة دون أي استغلال.</p>
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white leading-[1.52] sm:leading-[1.48]">من نحن: منظومة أوناش إنقاذ أولاد حجازي</h1>
+        <p class="text-slate-200 text-sm sm:text-base leading-loose max-w-2xl mx-auto">رسالتنا منذ اليوم الأول هي تحويل لحظة تعطل السيارة على الطريق من أزمة مقلقة إلى تجربة إنقاذ سريعة وآمنة بتكلفة عادلة دون أي استغلال.</p>
       </div>
     </section>
 
     <section class="py-14 bg-white">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-6 space-y-4">
-          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">خبرة ميدانية، سطحات هيدروليكية حديثة، والتزام بالتسعير العادل</h2>
-          <p class="text-slate-700 text-sm leading-relaxed">
+        <div class="lg:col-span-6 space-y-5">
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 leading-[1.48]">خبرة ميدانية، سطحات هيدروليكية حديثة، والتزام بالتسعير العادل</h2>
+          <p class="text-slate-700 text-sm sm:text-base leading-loose">
             انطلقت <strong class="text-slate-900">أوناش إنقاذ أولاد حجازي</strong> عام {FOUNDING_YEAR} بهدف بناء بديل منظم لخدمات السحب العشوائي على طرق مصر. ومع نمو الحركة المرورية بين <a href="/blog/winch-obour-city.html" class="text-amber-700 underline font-bold">مدينة العبور</a> وشرق القاهرة ومدن الدلتا، استثمرنا في أسطول حديث من الأوناش المسطحة كاملة النزول (Full Flatbed) والونشات الثقيلة المخصصة للوادر والكلاركات.
           </p>
-          <p class="text-slate-700 text-sm leading-relaxed">
+          <p class="text-slate-700 text-sm sm:text-base leading-loose">
             تعمل غرفة العمليات لدينا بنظام التوزيع الذكي المرتبط بـ GPS لتوجيه أقرب سائق من نقطة ارتكازنا بكارفور العبور أو من نقاط التمركز على <a href="/blog/winch-daeri-cairo.html" class="text-amber-700 underline font-bold">الطريق الدائري</a> و<a href="/blog/winch-ismailia-desert-road.html" class="text-amber-700 underline font-bold">طريق الإسماعيلية</a> و<a href="/blog/winch-tagamoa-new-cairo.html" class="text-amber-700 underline font-bold">التجمع الخامس</a>، مما يختصر وقت الانتظار إلى {ETA_RANGE} فقط.
           </p>
           <div class="grid grid-cols-2 gap-3 pt-2">
@@ -1439,16 +1441,16 @@ def build_about_and_legal():
 </head>
 {get_header("contact", depth=0)}
   <main id="main-content">
-    <section class="bg-[#0b0f17] text-white py-12 border-b border-slate-800 text-center">
-      <div class="max-w-4xl mx-auto px-4 space-y-2">
-        <h1 class="text-2xl sm:text-4xl font-black text-white">{h1}</h1>
-        <p class="text-slate-300 text-xs sm:text-sm">آخر تحديث: ديسمبر 2026 • أوناش إنقاذ أولاد حجازي</p>
+    <section class="bg-[#182234] text-white py-12 border-b border-slate-700/80 text-center">
+      <div class="max-w-4xl mx-auto px-4 space-y-3">
+        <h1 class="text-2xl sm:text-4xl font-black text-white leading-[1.52] sm:leading-[1.48]">{h1}</h1>
+        <p class="text-slate-200 text-xs sm:text-sm leading-relaxed">آخر تحديث: ديسمبر 2026 • أوناش إنقاذ أولاد حجازي</p>
       </div>
     </section>
     <section class="py-12 bg-slate-50">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
         {b_html}
-        <div class="bg-slate-900 text-white rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="bg-[#1e293b] border border-slate-700/80 text-white rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div class="text-xs">
             <strong class="text-amber-400 text-sm block font-black">هل تحتاج مساعدة طارئة الآن على الطريق؟</strong>
             <span class="text-slate-300">فريق أوناش أولاد حجازي جاهز على مدار 24 ساعة بالعبور والدائري ومصر.</span>
@@ -1585,20 +1587,20 @@ def build_videos():
 </head>
 {get_header("services", depth=1)}
   <main id="main-content" class="bg-slate-50 pb-14">
-    <div class="bg-[#0b0f17] text-white py-10 border-b border-slate-800">
-      <div class="max-w-5xl mx-auto px-4 space-y-3">
-        <nav class="text-xs text-slate-400 flex items-center gap-2 font-bold" aria-label="مسار التنقل">
+    <div class="bg-[#182234] text-white py-10 sm:py-12 border-b border-slate-700/80">
+      <div class="max-w-5xl mx-auto px-4 space-y-4">
+        <nav class="text-xs text-slate-300 flex items-center gap-2 font-bold" aria-label="مسار التنقل">
           <a href="/" class="hover:text-amber-400">الرئيسية</a><span>/</span>
           <a href="/#videos" class="hover:text-amber-400">فيديوهات العمليات</a><span>/</span>
           <span class="text-amber-300 truncate">{v['headline']}</span>
         </nav>
         <span class="inline-block px-3 py-1 rounded-full text-xs font-black bg-amber-500/20 text-amber-300 border border-amber-500/30">{v['car_badge']} • {v['duration_sec']} ثانية</span>
-        <h1 class="text-2xl sm:text-4xl font-black text-white leading-tight">{v['headline']}</h1>
+        <h1 class="text-2xl sm:text-4xl font-black text-white leading-[1.52] sm:leading-[1.48]">{v['headline']}</h1>
       </div>
     </div>
 
     <article class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-8">
-      <div class="rounded-3xl overflow-hidden bg-black border-2 border-amber-500/40 shadow-2xl p-2 sm:p-4">
+      <div class="rounded-3xl overflow-hidden bg-slate-900 border-2 border-amber-500/40 shadow-2xl p-2 sm:p-4">
         <div class="aspect-[9/16] max-h-[580px] mx-auto rounded-2xl overflow-hidden bg-black">
           <video controls playsinline preload="metadata" poster="../assets/images/{v['poster_file']}" class="w-full h-full object-cover">
             <source src="../assets/videos/{v['video_file']}" type="video/mp4">
@@ -1607,21 +1609,21 @@ def build_videos():
         </div>
       </div>
 
-      <div class="bg-slate-900 text-white rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="bg-[#1e293b] border border-slate-700/80 text-white rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
-          <strong class="text-sm font-black block">تحتاج ونش إنقاذ بنفس مستوى الأمان الآن؟</strong>
-          <span class="text-xs text-amber-300">وصول في {ETA_RANGE} حول العبور وشرق القاهرة والدائري</span>
+          <strong class="text-sm font-black block leading-relaxed">تحتاج ونش إنقاذ بنفس مستوى الأمان الآن؟</strong>
+          <span class="text-xs text-amber-300 leading-relaxed">وصول في {ETA_RANGE} حول العبور وشرق القاهرة والدائري</span>
         </div>
-        <div class="flex items-center gap-2.5 w-full sm:w-auto">
+        <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
           <a href="tel:{PHONE}" class="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-gradient-to-r from-rescue-600 to-amber-500 text-white font-black text-sm text-center">📞 <span dir="ltr">{PHONE_DISPLAY}</span></a>
-          <a href="tel:{PHONE_ALT}" class="px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs text-center" dir="ltr">📱 {PHONE_ALT}</a>
+          <a href="tel:{PHONE_ALT}" class="px-4 py-3 rounded-xl bg-slate-800 border border-slate-600 text-white font-bold text-xs text-center" dir="ltr">📱 {PHONE_ALT}</a>
           <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-emerald-600 text-white font-bold text-sm">💬 واتساب</a>
         </div>
       </div>
 
       <div class="space-y-4">
-        <h2 class="text-xl sm:text-2xl font-black text-slate-900">التفاصيل الهندسية لعملية السحب والتأمين</h2>
-        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">{v['intro_p']}</p>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 leading-[1.48]">التفاصيل الهندسية لعملية السحب والتأمين</h2>
+        <p class="text-slate-700 text-sm sm:text-base leading-loose">{v['intro_p']}</p>
         <div class="space-y-3">{pts}</div>
         <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm">
           <span class="font-bold text-slate-800">للحجز المباشر أو طلب ونش طوارئ فوري بنفس المعايير تواصل مع غرفة العمليات:</span>
