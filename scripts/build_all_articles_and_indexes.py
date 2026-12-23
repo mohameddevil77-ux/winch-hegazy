@@ -266,8 +266,8 @@ def render_geo_article(item: dict, idx: int) -> str:
         f'''<div class="article-step-card" tabindex="0">
               <span class="article-step-num" aria-hidden="true">0{si + 1}</span>
               <div class="relative z-10 space-y-2">
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 font-black text-[11px]">{ol_steps_titles[si]}</span>
-                <p class="leading-relaxed text-xs sm:text-sm text-orange-50">{st}</p>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-600 text-white font-black text-[11px] shadow-sm">{ol_steps_titles[si]}</span>
+                <p class="step-body-txt leading-relaxed text-xs sm:text-sm font-semibold">{st}</p>
               </div>
             </div>'''
         for si, st in enumerate(step_list)
@@ -443,7 +443,7 @@ def render_geo_article(item: dict, idx: int) -> str:
           </div>
 
           <h1 class="text-2xl sm:text-4xl font-black text-white leading-[1.28]">
-            ونش إنقاذ <span class="mixed-title-word">{area}</span> 24 ساعة | وصول في <span class="hover-word-shift">{eta}</span> - {brand_a}
+            ونش إنقاذ <span class="hero-mixed-word">{area}</span> 24 ساعة | وصول في <span class="text-amber-300">{eta}</span> - {brand_a}
           </h1>
 
           <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
@@ -593,10 +593,10 @@ def render_guide_article(g: dict, idx: int) -> str:
               <span class="article-step-num" aria-hidden="true">0{si+1}</span>
               <div class="relative z-10 space-y-2.5">
                 <div class="flex items-center gap-2.5">
-                  <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-500 to-rescue-600 text-white font-black text-xs shrink-0 shadow">خطوة 0{si+1}</span>
-                  <h2 class="text-lg sm:text-xl font-black text-white">{stitle}</h2>
+                  <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-orange-600 to-rescue-600 text-white font-black text-xs shrink-0 shadow">خطوة 0{si+1}</span>
+                  <h2 class="step-head-txt text-lg sm:text-xl font-black">{stitle}</h2>
                 </div>
-                <p class="text-xs sm:text-sm text-orange-50/95 leading-relaxed">{sbody}</p>
+                <p class="step-body-txt text-xs sm:text-sm leading-relaxed font-medium">{sbody}</p>
               </div>
             </section>"""
         )
@@ -673,7 +673,7 @@ def render_guide_article(g: dict, idx: int) -> str:
             <span class="text-amber-300 truncate">{g['category']}</span>
           </nav>
           <span class="inline-block px-3 py-1 rounded-full text-xs font-black bg-amber-500/20 text-amber-300 border border-amber-500/40">{g['badge']}</span>
-          <h1 class="text-2xl sm:text-4xl font-black text-white leading-[1.3]"><span class="mixed-title-word">{g['h1']}</span></h1>
+          <h1 class="text-2xl sm:text-4xl font-black text-white leading-[1.3]"><span class="hero-mixed-word">{g['h1']}</span></h1>
           <p class="text-slate-300 text-sm sm:text-base leading-relaxed">{g['lead']}</p>
           <div class="flex flex-wrap gap-3 pt-1">
             <a href="tel:{PHONE}" data-track="guide-hero-call" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-rescue-600 to-amber-500 text-white font-black text-sm shadow">📞 طوارئ 24 ساعة: <span dir="ltr">{PHONE_DISPLAY}</span></a>
