@@ -217,7 +217,7 @@ def get_header(active_page: str = "home", depth: int = 0) -> str:
 
   <!-- Mobile Slide-Out Navigation Drawer -->
   <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-black/75 z-[60] opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden" aria-hidden="true"></div>
-  <aside id="mobile-drawer" role="dialog" aria-modal="true" aria-label="قائمة التنقل على الموبايل" class="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-[#182234] border-l-2 border-amber-500/60 z-[70] translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between overflow-y-auto p-5 pb-8 lg:hidden">
+  <div id="mobile-drawer" role="dialog" aria-modal="true" aria-label="قائمة التنقل على الموبايل" class="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-[#182234] border-l-2 border-amber-500/60 z-[70] translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between overflow-y-auto p-5 pb-8 lg:hidden">
     <div class="space-y-5">
       <div class="flex items-center justify-between border-b border-slate-800 pb-4">
         <div class="flex items-center gap-2.5">
@@ -249,7 +249,7 @@ def get_header(active_page: str = "home", depth: int = 0) -> str:
         💬 إرسال اللوكيشن GPS واتساب
       </a>
     </div>
-  </aside>"""
+  </div>"""
 
 
 def generate_local_business_schema(
