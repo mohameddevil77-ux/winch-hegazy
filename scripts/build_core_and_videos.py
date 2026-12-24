@@ -122,7 +122,7 @@ def calculator_and_form_js():
           if (cleanPhone.length < 10) {{
             if (statusEl) {{
               statusEl.textContent = 'برجاء كتابة رقم موبايل مصري صحيح للتواصل الفوري معك.';
-              statusEl.className = 'text-xs font-bold text-rescue-600 mt-2 block';
+              statusEl.className = 'text-xs font-bold text-rescue-700 mt-2 block';
             }}
             return;
           }}
@@ -188,7 +188,7 @@ def calculator_section_html(show_form: bool = True):
         <div class="card-light rounded-3xl p-6 sm:p-7 space-y-4">
           <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
-              <span class="text-[11px] font-black text-rescue-600 uppercase tracking-wide">استدعاء سريع خلال 30 ثانية</span>
+              <span class="text-[11px] font-black text-rescue-700 uppercase tracking-wide">استدعاء سريع خلال 30 ثانية</span>
               <h3 class="text-xl font-black text-slate-900">أرسل موقعك ليتحرك أقرب ونش فوراً</h3>
             </div>
             <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl">🚑</span>
@@ -224,12 +224,12 @@ def calculator_section_html(show_form: bool = True):
                 </select>
               </div>
             </div>
-            <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-md transition flex items-center justify-center gap-2">
+            <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-sm shadow-md transition flex items-center justify-center gap-2">
               <span>💬 تأكيد وإرسال الطلب لغرفة العمليات</span>
             </button>
             <div id="req-status" class="hidden" aria-live="polite"></div>
           </form>
-          <p class="text-[11px] text-slate-500 text-center">
+          <p class="text-[11px] text-slate-600 text-center">
             للحالات الحرجة على الطرق السريعة يفضل الاتصال المباشر بالخط الساخن <a href="tel:{PHONE}" class="font-black text-rescue-700 underline" dir="ltr">{PHONE_DISPLAY}</a>.
           </p>
         </div>"""
@@ -245,7 +245,7 @@ def calculator_section_html(show_form: bool = True):
       <div class="text-center max-w-3xl mx-auto mb-10">
         <span class="px-3 py-1 rounded-full text-xs font-black bg-amber-100 text-amber-800 border border-amber-300 inline-block mb-2">حاسبة التكلفة والطلب الفوري</span>
         <h2 class="text-2xl sm:text-3xl font-black text-slate-900">احسب تكلفة ونش الإنقاذ بدقة قبل التحرك</h2>
-        <p class="text-slate-600 text-xs sm:text-sm mt-2">تسعيرة شفافة ثابتة تمنع الاستغلال • بدون إكرامية إجبارية • خصم <strong class="text-rescue-600">50% بكود HEGAZY50</strong></p>
+        <p class="text-slate-600 text-xs sm:text-sm mt-2">تسعيرة شفافة ثابتة تمنع الاستغلال • بدون إكرامية إجبارية • خصم <strong class="text-rescue-700">50% بكود HEGAZY50</strong></p>
       </div>
 
       <div class="grid grid-cols-1 {grid_cls} gap-8 items-stretch">
@@ -365,9 +365,9 @@ def build_homepage():
           <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
             <div>
               <strong class="text-slate-900 block">{author}</strong>
-              <span class="text-slate-500 text-[11px]">{loc}</span>
+              <span class="text-slate-600 text-[11px]">{loc}</span>
             </div>
-            <span class="text-slate-400 text-[11px]">{age}</span>
+            <span class="text-slate-600 text-[11px]">{age}</span>
           </div>
         </div>"""
         for stars, tag, quote, author, loc, age in reviews
@@ -387,7 +387,7 @@ def build_homepage():
         <article class="card-light rounded-3xl overflow-hidden flex flex-col justify-between group hover:-translate-y-1 transition-all duration-300">
           <div>
             <div class="aspect-[16/10] bg-slate-900 overflow-hidden relative">
-              <img src="assets/images/{img}" alt="{s_title} — أوناش إنقاذ أولاد حجازي" width="600" height="375" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <img src="assets/images/cards/{img}" alt="{s_title} — أوناش إنقاذ أولاد حجازي" width="520" height="325" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
             </div>
             <div class="p-5 space-y-2">
               <h3 class="text-base sm:text-lg font-black text-slate-900">{s_title}</h3>
@@ -481,12 +481,12 @@ def build_homepage():
     ]
     gallery_html = "\n".join(
         f"""<figure class="rounded-2xl overflow-hidden border border-slate-300/80 bg-white shadow-sm aspect-[4/3]">
-          <img src="assets/images/{img}" alt="{alt}" width="600" height="450" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+          <img src="assets/images/thumbs/{img}" alt="{alt}" width="560" height="420" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
         </figure>"""
         for img, alt in gallery_photos
     )
 
-    html = f"""{get_head(title, desc, url, depth=0, preload_lcp="assets/images/hero_rescue_bg.webp")}
+    html = f"""{get_head(title, desc, url, depth=0, preload_lcp="assets/images/hero_rescue_bg.webp", preload_lcp_mobile="assets/images/hero_rescue_mobile.webp")}
   {generate_local_business_schema(BRAND_NAME, desc, url, extra_nodes=video_objects)}
   {generate_faq_schema(faqs)}
 </head>
@@ -528,7 +528,7 @@ def build_homepage():
               <span>📞</span>
               <span>اطلب الونش فوراً: <span dir="ltr">{PHONE_DISPLAY}</span></span>
             </a>
-            <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" data-track="hero-whatsapp" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2">
+            <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" data-track="hero-whatsapp" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2">
               <span>💬</span>
               <span>إرسال اللوكيشن GPS واتساب</span>
             </a>
@@ -562,15 +562,15 @@ def build_homepage():
               <button type="button" data-copy="HEGAZY50" class="px-2 py-0.5 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-black transition cursor-pointer">HEGAZY50 📋</button>
             </div>
             <div class="rounded-2xl overflow-hidden aspect-[16/9] bg-black">
-              <img src="assets/images/hegazy_luxury_car_flatbed.webp" alt="نقل سيارة كوبرا على ونش أولاد حجازي المسطح في العبور" width="1024" height="461" loading="eager" class="w-full h-full object-cover">
+              <img src="assets/images/cards/hero_cupra_16x9.webp" alt="نقل سيارة كوبرا على ونش أولاد حجازي المسطح في العبور" width="600" height="338" loading="eager" class="w-full h-full object-cover">
             </div>
             <div class="grid grid-cols-2 gap-2 text-xs">
               <div class="bg-[#0f172a]/85 border border-slate-700/80 rounded-xl p-2.5">
-                <span class="text-slate-400 block text-[11px]">نقطة الارتكاز الأساسية:</span>
+                <span class="text-slate-300 block text-[11px]">نقطة الارتكاز الأساسية:</span>
                 <strong class="text-white">كارفور العبور والدائري</strong>
               </div>
               <div class="bg-[#0f172a]/85 border border-slate-700/80 rounded-xl p-2.5">
-                <span class="text-slate-400 block text-[11px]">خطوط الطوارئ المعتمدة:</span>
+                <span class="text-slate-300 block text-[11px]">خطوط الطوارئ المعتمدة:</span>
                 <strong class="text-amber-400" dir="ltr">{PHONE_DISPLAY} / {PHONE_ALT}</strong>
               </div>
             </div>
@@ -652,7 +652,7 @@ def build_homepage():
                 <h4 class="text-base sm:text-lg font-black text-amber-300">تأمين ليلي ونهاري للطوارئ</h4>
                 <p class="text-xs text-slate-200 leading-relaxed">تمركز فوري على الدائري والإسماعيلية والسويس والأوسطي والصحراوي لتأمين العطل وسحبه خلال دقائق.</p>
                 <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
-                  <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-black text-xs shadow">💬 واتساب GPS</a>
+                  <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs shadow">💬 واتساب GPS</a>
                   <a href="/blog/winch-daeri-cairo.html" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-600 text-amber-300 font-bold text-xs">التفاصيل ←</a>
                 </div>
               </div>
@@ -826,9 +826,9 @@ def build_homepage():
           {"".join(
               f'''<a href="/blog/{mslug}" draggable="false" class="snap-start shrink-0 w-[270px] sm:w-[290px] rounded-3xl bg-slate-50 border border-slate-200 hover:border-amber-500 hover:-translate-y-1 overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 flex flex-col group">
                 <div class="relative aspect-[16/10] bg-slate-900 overflow-hidden">
-                  <img src="assets/images/{mimg}" alt="{mtitle} — أوناش أولاد حجازي" width="290" height="181" loading="lazy" draggable="false" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none">
+                  <img src="assets/images/cards/{mimg}" alt="{mtitle} — أوناش أولاد حجازي" width="520" height="325" loading="lazy" draggable="false" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none">
                   <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-slate-950/80 to-transparent pointer-events-none"></div>
-                  <span class="absolute bottom-2.5 right-3 px-2.5 py-0.5 rounded-full bg-emerald-600/95 text-white text-[10px] font-black shadow">⏱ {meta}</span>
+                  <span class="absolute bottom-2.5 right-3 px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[10px] font-black shadow">⏱ {meta}</span>
                 </div>
                 <div class="p-4 space-y-1.5 flex-1 flex flex-col justify-between bg-white">
                   <div>
@@ -1009,12 +1009,12 @@ def build_services():
     cards = []
     for sid, alias_id, stitle, simg, sdesc, bullets, link_href, link_lbl in services:
         alias_span = f'<span id="{alias_id}" class="sr-only"></span>' if alias_id else ""
-        b_html = "".join(f'<li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>{b}</span></li>' for b in bullets)
+        b_html = "".join(f'<li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>{b}</span></li>' for b in bullets)
         cards.append(f"""
         <article id="{sid}" class="card-light rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center scroll-mt-24">
           {alias_span}
           <div class="lg:col-span-4 rounded-2xl overflow-hidden bg-slate-900 aspect-[16/10] lg:aspect-[4/3]">
-            <img src="assets/images/{simg}" alt="{stitle} - أوناش أولاد حجازي" width="600" height="450" loading="lazy" class="w-full h-full object-cover">
+            <img src="assets/images/thumbs/{simg}" alt="{stitle} - أوناش أولاد حجازي" width="560" height="420" loading="lazy" class="w-full h-full object-cover">
           </div>
           <div class="lg:col-span-5 space-y-3">
             <h2 class="text-xl sm:text-2xl font-black text-slate-900">{stitle}</h2>
@@ -1220,7 +1220,7 @@ def build_contact():
         <!-- 3 Direct Hotline Cards -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div class="card-light rounded-3xl p-7 text-center space-y-3">
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-rescue-50 text-rescue-600 flex items-center justify-center text-2xl">📞</div>
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-rescue-50 text-rescue-700 flex items-center justify-center text-2xl">📞</div>
             <h2 class="text-xl font-black text-slate-900">الخط الساخن الرئيسي</h2>
             <p class="text-xs text-slate-600">اتصال مباشر بغرفة توجيه أوناش العبور والدائري.</p>
             <a href="tel:{PHONE}" data-track="contact-call-1" class="block py-3.5 px-4 rounded-2xl bg-gradient-to-r from-rescue-600 to-amber-500 text-white font-black text-xl shadow-md" dir="ltr">{PHONE_DISPLAY}</a>
@@ -1239,7 +1239,7 @@ def build_contact():
             <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-2xl">💬</div>
             <h2 class="text-xl font-black text-slate-900">إرسال اللوكيشن واتساب</h2>
             <p class="text-xs text-slate-600">شارك موقعك بالـ GPS ليصل السائق لمكانك بالدقيقة.</p>
-            <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" data-track="contact-wa" class="block py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-base shadow-md">فتح محادثة واتساب GPS</a>
+            <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" data-track="contact-wa" class="block py-3.5 px-4 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-base shadow-md">فتح محادثة واتساب GPS</a>
             <span class="text-[11px] font-bold text-slate-500 block">يدعم إرسال اللوكيشن وصور العطل</span>
           </div>
         </div>
@@ -1279,7 +1279,7 @@ def build_contact():
                   </select>
                 </div>
               </div>
-              <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-md transition">
+              <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-sm shadow-md transition">
                 💬 إرسال الطلب الفوري لغرفة العمليات
               </button>
               <div id="req-status" class="hidden" aria-live="polite"></div>
@@ -1378,15 +1378,15 @@ def build_about_and_legal():
           </div>
           <div class="flex flex-wrap gap-3 pt-2">
             <a href="tel:{PHONE}" class="px-5 py-3 rounded-xl bg-gradient-to-r from-rescue-600 to-amber-500 text-white font-black text-sm shadow">📞 اتصل بغرفة العمليات: <span dir="ltr">{PHONE_DISPLAY}</span></a>
-            <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-emerald-600 text-white font-black text-sm shadow">💬 واتساب GPS</a>
+            <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-sm shadow">💬 واتساب GPS</a>
             <a href="/services.html" class="px-5 py-3 rounded-xl bg-slate-900 text-white font-bold text-sm">استعراض الخدمات والأوناش</a>
             <a href="/coverage.html" class="px-5 py-3 rounded-xl bg-slate-100 border border-slate-300 text-slate-800 font-bold text-sm">خريطة التغطية</a>
           </div>
         </div>
         <div class="lg:col-span-6 space-y-4">
           <div class="grid grid-cols-2 gap-4">
-            <img src="assets/images/hegazy_red_truck_branding.webp" alt="ونش أولاد حجازي الهيدروليكي الأحمر" width="600" height="800" loading="lazy" class="rounded-2xl shadow-lg w-full h-64 object-cover">
-            <img src="assets/images/hegazy_lamborghini_night.webp" alt="نقل سيارة رياضية ليلاً على سطحة أولاد حجازي" width="600" height="800" loading="lazy" class="rounded-2xl shadow-lg w-full h-64 object-cover">
+            <img src="assets/images/thumbs/hegazy_red_truck_branding.webp" alt="ونش أولاد حجازي الهيدروليكي الأحمر" width="560" height="420" loading="lazy" class="rounded-2xl shadow-lg w-full h-64 object-cover">
+            <img src="assets/images/thumbs/hegazy_lamborghini_night.webp" alt="نقل سيارة رياضية ليلاً على سطحة أولاد حجازي" width="560" height="420" loading="lazy" class="rounded-2xl shadow-lg w-full h-64 object-cover">
           </div>
           <div class="card-light-soft rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-700 leading-relaxed">
             <div><strong class="text-slate-900 block mb-1">صيانة وقائية دورية للأسطول</strong>تخضع جميع المكابس الهيدروليكية ووايرات السحب لفحص أسبوعي لضمان سلاسة النزول والتحميل لسيارات الملاكي والفاخرة.</div>
@@ -1458,7 +1458,7 @@ def build_about_and_legal():
           <div class="flex flex-wrap items-center gap-2.5 shrink-0">
             <a href="tel:{PHONE}" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-rescue-600 to-amber-500 text-white font-black text-xs">📞 <span dir="ltr">{PHONE_DISPLAY}</span></a>
             <a href="tel:{PHONE_ALT}" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs" dir="ltr">📱 {PHONE_ALT}</a>
-            <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-black text-xs">💬 واتساب GPS</a>
+            <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs">💬 واتساب GPS</a>
           </div>
         </div>
         <div class="text-center pt-4 space-x-3 space-x-reverse text-xs font-bold">
@@ -1617,7 +1617,7 @@ def build_videos():
         <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
           <a href="tel:{PHONE}" class="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-gradient-to-r from-rescue-600 to-amber-500 text-white font-black text-sm text-center">📞 <span dir="ltr">{PHONE_DISPLAY}</span></a>
           <a href="tel:{PHONE_ALT}" class="px-4 py-3 rounded-xl bg-slate-800 border border-slate-600 text-white font-bold text-xs text-center" dir="ltr">📱 {PHONE_ALT}</a>
-          <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-emerald-600 text-white font-bold text-sm">💬 واتساب</a>
+          <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm">💬 واتساب</a>
         </div>
       </div>
 

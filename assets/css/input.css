@@ -67,8 +67,10 @@
     border: 2px solid rgba(52, 211, 153, 0.75);
     animation: radarRing 1.9s cubic-bezier(0.15, 0.8, 0.35, 1) infinite;
   }
-  .hero-float {
-    animation: heroFloat 5.5s ease-in-out infinite;
+  @media (min-width: 768px) {
+    .hero-float {
+      animation: heroFloat 5.5s ease-in-out infinite;
+    }
   }
 
   /* Crisp Arabic-Friendly Gradient Highlights (No Tight Letter Compression) */

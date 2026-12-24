@@ -36,19 +36,32 @@
   <link rel="apple-touch-icon" href="../assets/images/logo_sm.png">
   <meta name="theme-color" content="#182234">
 
-  <!-- Fonts & Compiled CSS -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="preload" as="style" href="../assets/css/styles.min.css?v=20261223c">
-  <link rel="stylesheet" href="../assets/css/styles.min.css?v=20261223c">
-  
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-K723JPQV');</script>
+  <!-- Preload Self-Hosted Cairo Variable WOFF2 + Inline Fonts & CSS -->
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/cairo-arabic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/cairo-latin.woff2" crossorigin>
+  <link rel="preload" as="image" href="../assets/images/thumbs/hegazy_lamborghini_night.webp" fetchpriority="high">
+<style>@font-face{font-family:'Cairo';font-style:normal;font-weight:400 900;font-display:optional;src:url(../assets/fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}@font-face{font-family:'Cairo';font-style:normal;font-weight:400 900;font-display:optional;src:url(../assets/fonts/cairo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+  <link rel="preload" as="style" href="../assets/css/styles.min.css?v=20261224b">
+  <link rel="stylesheet" href="../assets/css/styles.min.css?v=20261224b">
+
+  <!-- Interaction-Deferred Google Tag Manager (Preserves DataLayer from t=0) -->
+  <script>
+    window.dataLayer=window.dataLayer||[];
+    (function(){
+      var loaded=false;
+      function loadGTM(){
+        if(loaded)return;loaded=true;
+        window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+        var f=document.getElementsByTagName('script')[0],j=document.createElement('script');
+        j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=GTM-K723JPQV';
+        f.parentNode.insertBefore(j,f);
+      }
+      ['pointerdown','touchstart','keydown','scroll','mousemove'].forEach(function(ev){
+        window.addEventListener(ev,loadGTM,{once:true,passive:true});
+      });
+      window.addEventListener('load',function(){setTimeout(loadGTM,8000);},{once:true});
+    })();
+  </script>
 </head>
   <script type="application/ld+json">
 {
@@ -331,7 +344,7 @@
   </div>
 
   <!-- Sticky Steel-Slate Navigation with Mobile & Tablet Burger Menu -->
-  <header class="sticky top-0 z-40 bg-[#182234]/95 backdrop-blur-md border-b border-slate-700/80 shadow-lg">
+  <header class="sticky top-0 z-40 bg-[#182234] border-b border-slate-700/80 shadow-lg">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
         <!-- Mobile Burger Menu Button -->
@@ -342,7 +355,7 @@
         </button>
 
         <a href="/" class="flex items-center gap-2 group min-w-0">
-          <img src="../assets/images/logo_sm.png" alt="شعار أوناش إنقاذ أولاد حجازي" width="44" height="44" class="w-9 h-9 md:w-11 md:h-11 rounded-full border-2 border-amber-400 shadow shrink-0 group-hover:scale-105 transition-transform">
+          <img src="../assets/images/logo_sm.webp" alt="شعار أوناش إنقاذ أولاد حجازي" width="44" height="44" class="w-9 h-9 md:w-11 md:h-11 rounded-full border-2 border-amber-400 shadow shrink-0 group-hover:scale-105 transition-transform">
           <div class="min-w-0">
             <div class="text-[13px] sm:text-lg md:text-xl font-black text-white leading-normal whitespace-nowrap">
               <span class="sm:hidden">ونش</span><span class="hidden sm:inline">أوناش إنقاذ</span> <span class="hero-mixed-word">أولاد حجازي</span>
@@ -357,7 +370,7 @@
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
-        <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-xl font-bold text-xs whitespace-nowrap shadow transition">
+        <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-2 rounded-xl font-bold text-xs whitespace-nowrap shadow transition">
           <span>واتساب GPS</span>
         </a>
         <a href="tel:01032194206" data-track="header-call" class="btn-shimmer inline-flex items-center gap-1.5 bg-gradient-to-r from-rescue-600 to-amber-500 hover:brightness-110 text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-black text-xs sm:text-sm whitespace-nowrap shadow-md transition">
@@ -369,12 +382,12 @@
   </header>
 
   <!-- Mobile Slide-Out Navigation Drawer -->
-  <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[60] opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden" aria-hidden="true"></div>
+  <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-black/75 z-[60] opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden" aria-hidden="true"></div>
   <aside id="mobile-drawer" role="dialog" aria-modal="true" aria-label="قائمة التنقل على الموبايل" class="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-[#182234] border-l-2 border-amber-500/60 z-[70] translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between overflow-y-auto p-5 pb-8 lg:hidden">
     <div class="space-y-5">
       <div class="flex items-center justify-between border-b border-slate-800 pb-4">
         <div class="flex items-center gap-2.5">
-          <img src="../assets/images/logo_sm.png" alt="شعار أوناش إنقاذ أولاد حجازي" width="38" height="38" class="w-9 h-9 rounded-full border border-amber-400">
+          <img src="../assets/images/logo_sm.webp" alt="شعار أوناش إنقاذ أولاد حجازي" width="38" height="38" class="w-9 h-9 rounded-full border border-amber-400">
           <div>
             <strong class="text-sm font-black text-white block">أولاد حجازي للإنقاذ</strong>
             <span class="text-[11px] text-amber-400 font-bold">طوارئ 24 ساعة بالعبور ومصر</span>
@@ -398,7 +411,7 @@
       <a href="tel:01283038303" data-track="drawer-call-2" class="block w-full py-2.5 px-4 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs text-center">
         📱 الخط البديل: <span dir="ltr">01283038303</span>
       </a>
-      <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" data-track="drawer-wa" class="block w-full py-2.5 px-4 rounded-xl bg-emerald-600 text-white font-black text-xs text-center">
+      <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" data-track="drawer-wa" class="block w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs text-center">
         💬 إرسال اللوكيشن GPS واتساب
       </a>
     </div>
@@ -432,7 +445,7 @@
             <a href="tel:01032194206" data-track="area-hero-call" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-rescue-600 to-amber-500 text-white font-black text-sm sm:text-base text-center shadow-lg hover:brightness-110 transition">
               📞 اطلب ونش دجلة وسرايات المعادي: <span dir="ltr">01032194206</span>
             </a>
-            <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" data-track="area-hero-wa" class="px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm sm:text-base text-center shadow transition">
+            <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" data-track="area-hero-wa" class="px-6 py-3.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-sm sm:text-base text-center shadow transition">
               💬 إرسال اللوكيشن واتساب GPS
             </a>
           </div>
@@ -440,15 +453,15 @@
 
         <div class="lg:col-span-5 space-y-3">
           <div class="rounded-3xl overflow-hidden border border-amber-500/40 shadow-2xl bg-slate-900 aspect-[4/3]">
-            <img src="../assets/images/hegazy_lamborghini_night.webp" alt="ونش إنقاذ دجلة وسرايات المعادي — أوناش إنقاذ أولاد حجازي" width="600" height="450" loading="eager" class="w-full h-full object-cover">
+            <img src="../assets/images/thumbs/hegazy_lamborghini_night.webp" alt="ونش إنقاذ دجلة وسرايات المعادي — أوناش إنقاذ أولاد حجازي" width="560" height="420" loading="eager" fetchpriority="high" class="w-full h-full object-cover">
           </div>
           <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 grid grid-cols-2 gap-3 text-xs">
             <div>
-              <span class="text-slate-400 block">نقطة الارتكاز الأقرب:</span>
+              <span class="text-slate-300 block">نقطة الارتكاز الأقرب:</span>
               <strong class="text-white">ميدان فيكتوريا وشارع 9 — دجلة وسرايات المعادي</strong>
             </div>
             <div>
-              <span class="text-slate-400 block">الالتزام المالي والزمني:</span>
+              <span class="text-slate-300 block">الالتزام المالي والزمني:</span>
               <strong class="text-emerald-400">12 - 17 دقيقة • بدون إكرامية</strong>
             </div>
           </div>
@@ -557,35 +570,35 @@
           <div class="article-step-card" tabindex="0">
               <span class="article-step-num" aria-hidden="true">01</span>
               <div class="relative z-10 space-y-2">
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-600 text-white font-black text-[11px] shadow-sm">الخطوة الأولى: تأمين المركبة</span>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-700 text-white font-black text-[11px] shadow-sm">الخطوة الأولى: تأمين المركبة</span>
                 <p class="step-body-txt leading-relaxed text-xs sm:text-sm font-semibold">أبعد السيارة عن منتصف نهر الطريق في <strong>دجلة وسرايات المعادي</strong> والتزم جانب الأمان الأيمن قدر الاستطاعة.</p>
               </div>
             </div>
           <div class="article-step-card" tabindex="0">
               <span class="article-step-num" aria-hidden="true">02</span>
               <div class="relative z-10 space-y-2">
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-600 text-white font-black text-[11px] shadow-sm">الخطوة الثانية: التحذير الضوئي</span>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-700 text-white font-black text-[11px] shadow-sm">الخطوة الثانية: التحذير الضوئي</span>
                 <p class="step-body-txt leading-relaxed text-xs sm:text-sm font-semibold">أنِر جميع إشارات التنبيه الرباعية لتوضيح موقعك للقادمين باتجاه <strong>ميدان فيكتوريا وشارع 9</strong>.</p>
               </div>
             </div>
           <div class="article-step-card" tabindex="0">
               <span class="article-step-num" aria-hidden="true">03</span>
               <div class="relative z-10 space-y-2">
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-600 text-white font-black text-[11px] shadow-sm">الخطوة الثالثة: حماية الركاب</span>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-700 text-white font-black text-[11px] shadow-sm">الخطوة الثالثة: حماية الركاب</span>
                 <p class="step-body-txt leading-relaxed text-xs sm:text-sm font-semibold">انقل الأطفال والركاب لمكان محمي خلف السور أو الرصيف البعيد عن أسفلت <strong>دجلة وسرايات المعادي</strong>.</p>
               </div>
             </div>
           <div class="article-step-card" tabindex="0">
               <span class="article-step-num" aria-hidden="true">04</span>
               <div class="relative z-10 space-y-2">
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-600 text-white font-black text-[11px] shadow-sm">الخطوة الرابعة: طلب GPS الفوري</span>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-700 text-white font-black text-[11px] shadow-sm">الخطوة الرابعة: طلب GPS الفوري</span>
                 <p class="step-body-txt leading-relaxed text-xs sm:text-sm font-semibold">اطلب غرفة التشغيل هاتفياً عبر <a href="tel:01032194206" class="font-black text-rescue-700 underline" dir="ltr">01032194206</a> وشارك علامة الـ GPS على واتساب.</p>
               </div>
             </div>
           <div class="article-step-card" tabindex="0">
               <span class="article-step-num" aria-hidden="true">05</span>
               <div class="relative z-10 space-y-2">
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-600 text-white font-black text-[11px] shadow-sm">الخطوة الخامسة: تأكيد السعر والوصول</span>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-700 text-white font-black text-[11px] shadow-sm">الخطوة الخامسة: تأكيد السعر والوصول</span>
                 <p class="step-body-txt leading-relaxed text-xs sm:text-sm font-semibold">ثبّت التكلفة المتفق عليها قبل تحرك الونش واستقبل وحدة <strong>فريق أولاد حجازي للطوارئ</strong> خلال 12 - 17 دقيقة.</p>
               </div>
             </div>
@@ -646,13 +659,13 @@
       <!-- Brand NAP -->
       <div class="space-y-3">
         <div class="flex items-center gap-2.5">
-          <img src="../assets/images/logo_sm.png" alt="شعار أوناش إنقاذ أولاد حجازي" width="44" height="44" class="w-11 h-11 rounded-full border border-amber-400">
+          <img src="../assets/images/logo_sm.webp" alt="شعار أوناش إنقاذ أولاد حجازي" width="44" height="44" class="w-11 h-11 rounded-full border border-amber-400">
           <span class="text-lg font-black text-white">أوناش إنقاذ <span class="text-amber-400">أولاد حجازي</span></span>
         </div>
         <p class="text-xs leading-relaxed text-slate-300">
           منظومة الإنقاذ السريع وسحب السيارات بأوناش هيدروليكية حديثة منذ 2012. ارتكازنا الرئيسي أمام كارفور العبور على تقاطع الدائري وطريق الإسماعيلية لخدمة شرق القاهرة وكافة محافظات مصر 24 ساعة بدون إكرامية.
         </p>
-        <div class="text-xs text-slate-400">
+        <div class="text-xs text-slate-300">
           📍 كارفور العبور - جولف سيتي مول، تقاطع الدائري والإسماعيلية
         </div>
       </div>
@@ -704,19 +717,19 @@
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-300">
       <div>© 2026 أوناش إنقاذ أولاد حجازي — جميع الحقوق محفوظة.</div>
       <div>تغطية فورية من العبور إلى كافة أنحاء مصر خلال 24 ساعة.</div>
     </div>
   </footer>
 
   <!-- Unified Flush Mobile Bottom Emergency Dock (Zero Gap Peek) -->
-  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-[#182234]/98 backdrop-blur-xl border-t-2 border-amber-500/85 px-2.5 py-2 shadow-[0_-8px_24px_rgba(15,23,42,0.25)]">
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-[#182234] border-t-2 border-amber-500/85 px-2.5 py-2 shadow-[0_-8px_24px_rgba(15,23,42,0.25)]">
     <div class="max-w-xl mx-auto grid grid-cols-3 gap-2 text-center">
       <a href="tel:01032194206" data-track="sticky-call-1" class="bg-gradient-to-r from-rescue-600 to-amber-500 text-white py-2.5 px-1.5 rounded-xl font-black text-[11px] whitespace-nowrap flex items-center justify-center gap-1 min-h-[44px] shadow">
         <span>📞</span><span>اتصال فوري</span>
       </a>
-      <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" data-track="sticky-whatsapp" class="bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 px-1.5 rounded-xl font-black text-[11px] whitespace-nowrap flex items-center justify-center gap-1 min-h-[44px] shadow">
+      <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" data-track="sticky-whatsapp" class="bg-emerald-700 hover:bg-emerald-800 text-white py-2.5 px-1.5 rounded-xl font-black text-[11px] whitespace-nowrap flex items-center justify-center gap-1 min-h-[44px] shadow">
         <span>💬</span><span>واتساب GPS</span>
       </a>
       <a href="tel:01283038303" data-track="sticky-call-2" class="bg-slate-800 border border-slate-600 text-slate-100 py-2.5 px-1.5 rounded-xl font-bold text-[11px] whitespace-nowrap flex items-center justify-center gap-1 min-h-[44px]">
@@ -726,12 +739,12 @@
   </div>
 
   <!-- Desktop Sleek Combined Emergency Dock -->
-  <div class="hidden md:inline-flex fixed bottom-5 left-5 z-40 items-center rounded-full bg-[#182234]/95 backdrop-blur-md border border-amber-400/50 p-1 shadow-xl">
-    <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" aria-label="إرسال موقعك عبر واتساب" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-full font-black text-xs transition">
+  <div class="hidden md:inline-flex fixed bottom-5 left-5 z-40 items-center rounded-full bg-[#182234]/95 border border-amber-400/50 p-1 shadow-xl">
+    <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" aria-label="واتساب GPS - إرسال موقعك" class="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2 rounded-full font-black text-xs transition">
       <span>💬</span>
       <span>واتساب GPS</span>
     </a>
-    <a href="tel:01032194206" data-track="desktop-dock-call" aria-label="اتصال طوارئ مباشر" class="inline-flex items-center gap-1.5 text-amber-300 hover:text-white px-3.5 py-2 rounded-full font-black text-xs transition" dir="ltr">
+    <a href="tel:01032194206" data-track="desktop-dock-call" aria-label="اتصال طوارئ مباشر 01032194206" class="inline-flex items-center gap-1.5 text-amber-300 hover:text-white px-3.5 py-2 rounded-full font-black text-xs transition" dir="ltr">
       <span>📞 01032194206</span>
     </a>
   </div>
@@ -862,8 +875,17 @@
       }, { passive: true });
 
       if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        var targets = document.querySelectorAll('main > section:not(:first-child), main .card-light:not(.blog-card), main article:not(.blog-card)');
-        if(targets.length > 0) {
+        var revealArmed = false;
+        var armReveal = function(){
+          if(revealArmed) return; revealArmed = true;
+          var targets = Array.prototype.slice.call(document.querySelectorAll('main > section:nth-of-type(n+3), main > article > section:nth-of-type(n+2)'));
+          if(!targets.length) return;
+          var vh = window.innerHeight * 0.96;
+          var belowFold = [];
+          for(var idx = 0; idx < targets.length; idx++) {
+            if(targets[idx].getBoundingClientRect().top >= vh) belowFold.push(targets[idx]);
+          }
+          if(!belowFold.length) return;
           document.documentElement.classList.add('reveal-ready');
           var io = new IntersectionObserver(function(entries){
             entries.forEach(function(en){
@@ -873,17 +895,12 @@
               }
             });
           }, { threshold: 0.04, rootMargin: '0px 0px -16px 0px' });
-          targets.forEach(function(el){
-            if(el.offsetParent === null) return;
-            var r = el.getBoundingClientRect();
-            if(r.top < window.innerHeight * 0.96) {
-              el.classList.add('reveal-item', 'is-revealed');
-            } else {
-              el.classList.add('reveal-item');
-              io.observe(el);
-            }
-          });
-        }
+          for(var j = 0; j < belowFold.length; j++) {
+            belowFold[j].classList.add('reveal-item');
+            io.observe(belowFold[j]);
+          }
+        };
+        window.addEventListener('scroll', armReveal, { once: true, passive: true });
       }
     })();
   </script>

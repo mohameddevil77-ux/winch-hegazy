@@ -36,19 +36,31 @@
   <link rel="apple-touch-icon" href="assets/images/logo_sm.png">
   <meta name="theme-color" content="#182234">
 
-  <!-- Fonts & Compiled CSS -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="preload" as="style" href="assets/css/styles.min.css?v=20261223c">
-  <link rel="stylesheet" href="assets/css/styles.min.css?v=20261223c">
-  
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-K723JPQV');</script>
+  <!-- Preload Self-Hosted Cairo Variable WOFF2 + Inline Fonts & CSS -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cairo-arabic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cairo-latin.woff2" crossorigin>
+  <style>@font-face{font-family:'Cairo';font-style:normal;font-weight:400 900;font-display:optional;src:url(assets/fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}@font-face{font-family:'Cairo';font-style:normal;font-weight:400 900;font-display:optional;src:url(assets/fonts/cairo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+  <link rel="preload" as="style" href="assets/css/styles.min.css?v=20261224b">
+  <link rel="stylesheet" href="assets/css/styles.min.css?v=20261224b">
+
+  <!-- Interaction-Deferred Google Tag Manager (Preserves DataLayer from t=0) -->
+  <script>
+    window.dataLayer=window.dataLayer||[];
+    (function(){
+      var loaded=false;
+      function loadGTM(){
+        if(loaded)return;loaded=true;
+        window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+        var f=document.getElementsByTagName('script')[0],j=document.createElement('script');
+        j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=GTM-K723JPQV';
+        f.parentNode.insertBefore(j,f);
+      }
+      ['pointerdown','touchstart','keydown','scroll','mousemove'].forEach(function(ev){
+        window.addEventListener(ev,loadGTM,{once:true,passive:true});
+      });
+      window.addEventListener('load',function(){setTimeout(loadGTM,8000);},{once:true});
+    })();
+  </script>
 </head>
   <script type="application/ld+json">
 {
@@ -269,7 +281,7 @@
   </div>
 
   <!-- Sticky Steel-Slate Navigation with Mobile & Tablet Burger Menu -->
-  <header class="sticky top-0 z-40 bg-[#182234]/95 backdrop-blur-md border-b border-slate-700/80 shadow-lg">
+  <header class="sticky top-0 z-40 bg-[#182234] border-b border-slate-700/80 shadow-lg">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
         <!-- Mobile Burger Menu Button -->
@@ -280,7 +292,7 @@
         </button>
 
         <a href="/" class="flex items-center gap-2 group min-w-0">
-          <img src="assets/images/logo_sm.png" alt="شعار أوناش إنقاذ أولاد حجازي" width="44" height="44" class="w-9 h-9 md:w-11 md:h-11 rounded-full border-2 border-amber-400 shadow shrink-0 group-hover:scale-105 transition-transform">
+          <img src="assets/images/logo_sm.webp" alt="شعار أوناش إنقاذ أولاد حجازي" width="44" height="44" class="w-9 h-9 md:w-11 md:h-11 rounded-full border-2 border-amber-400 shadow shrink-0 group-hover:scale-105 transition-transform">
           <div class="min-w-0">
             <div class="text-[13px] sm:text-lg md:text-xl font-black text-white leading-normal whitespace-nowrap">
               <span class="sm:hidden">ونش</span><span class="hidden sm:inline">أوناش إنقاذ</span> <span class="hero-mixed-word">أولاد حجازي</span>
@@ -295,7 +307,7 @@
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
-        <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-xl font-bold text-xs whitespace-nowrap shadow transition">
+        <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-2 rounded-xl font-bold text-xs whitespace-nowrap shadow transition">
           <span>واتساب GPS</span>
         </a>
         <a href="tel:01032194206" data-track="header-call" class="btn-shimmer inline-flex items-center gap-1.5 bg-gradient-to-r from-rescue-600 to-amber-500 hover:brightness-110 text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-black text-xs sm:text-sm whitespace-nowrap shadow-md transition">
@@ -307,12 +319,12 @@
   </header>
 
   <!-- Mobile Slide-Out Navigation Drawer -->
-  <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[60] opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden" aria-hidden="true"></div>
+  <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-black/75 z-[60] opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden" aria-hidden="true"></div>
   <aside id="mobile-drawer" role="dialog" aria-modal="true" aria-label="قائمة التنقل على الموبايل" class="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-[#182234] border-l-2 border-amber-500/60 z-[70] translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between overflow-y-auto p-5 pb-8 lg:hidden">
     <div class="space-y-5">
       <div class="flex items-center justify-between border-b border-slate-800 pb-4">
         <div class="flex items-center gap-2.5">
-          <img src="assets/images/logo_sm.png" alt="شعار أوناش إنقاذ أولاد حجازي" width="38" height="38" class="w-9 h-9 rounded-full border border-amber-400">
+          <img src="assets/images/logo_sm.webp" alt="شعار أوناش إنقاذ أولاد حجازي" width="38" height="38" class="w-9 h-9 rounded-full border border-amber-400">
           <div>
             <strong class="text-sm font-black text-white block">أولاد حجازي للإنقاذ</strong>
             <span class="text-[11px] text-amber-400 font-bold">طوارئ 24 ساعة بالعبور ومصر</span>
@@ -336,7 +348,7 @@
       <a href="tel:01283038303" data-track="drawer-call-2" class="block w-full py-2.5 px-4 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs text-center">
         📱 الخط البديل: <span dir="ltr">01283038303</span>
       </a>
-      <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" data-track="drawer-wa" class="block w-full py-2.5 px-4 rounded-xl bg-emerald-600 text-white font-black text-xs text-center">
+      <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" data-track="drawer-wa" class="block w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs text-center">
         💬 إرسال اللوكيشن GPS واتساب
       </a>
     </div>
@@ -366,7 +378,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">5 - 8 دقائق</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ مدينة العبور</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نقطة ارتكاز الأسطول الرئيسية بأحياء العبور التسعة والمناطق الصناعية</p>
@@ -376,7 +388,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">6 - 10 دقائق</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ المنطقة الصناعية بالعبور</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نقل كلاركات، بوب كات، جامبو، وملاكي للمصانع والشركات بالعبور</p>
@@ -386,7 +398,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">4 - 7 دقائق</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ كارفور العبور وجولف سيتي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">الأقرب لميدان كارفور العبور وجولف سيتي وكومباوندات البوابة الأولى</p>
@@ -396,7 +408,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ العبور الجديدة وخط 10</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية أحياء العبور الجديدة، القادسية، الأمل، ومحور الدائري الأوسطي شرق</p>
@@ -406,7 +418,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ مدينة الشروق وبدر والروبيكي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية الشروق، هليوبوليس الجديدة، مدينة بدر، وحدائق العاصمة</p>
@@ -416,7 +428,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ مدينتي والرحاب</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية مناطق الـ B1 حتى B12 ومدينتي أوبن إير مول ومناطق الرحاب كلها</p>
@@ -426,7 +438,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">7 - 10 دقائق</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ مدينة السلام والحرفيين والنهضة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نقل يومي ومباشر إلى ورش الميكانيكا والسمكرة في الحرفيين والسلام</p>
@@ -436,7 +448,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 13 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ التجمع الخامس والقاهرة الجديدة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية التسعين الشمالي والجنوبي، الجامعة الأمريكية، اللوتس، والأول والثالث</p>
@@ -446,7 +458,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 13 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ مدينة نصر</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية عباس العقاد، مكرم عبيد، الطيران، المصطفى النحاس، والحي العاشر</p>
@@ -456,7 +468,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ مصر الجديدة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية روكسي، الكوربة، الميرغني، تريومف، ميدان الحجاز، وصلاح سالم</p>
@@ -466,7 +478,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">7 - 11 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ مساكن شيراتون ومطار القاهرة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">إنقاذ عاجل للمسافرين في صالات المطار وطريق الأوتوستراد وشارع خالد بن الوليد</p>
@@ -476,7 +488,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">7 - 10 دقائق</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ جسر السويس والنزهة الجديدة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية ألف مسكن، التجنيد، عين شمس، حديقة بدر، ونفق قباء</p>
@@ -486,7 +498,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 13 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ عين شمس والمطرية والمرج</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية عين شمس الشرقية والغربية، المطرية، مؤسسة الزكاة، والمرج</p>
@@ -496,7 +508,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">12 - 18 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ مدينة العاشر من رمضان</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية الأردنية، المنطقة الصناعية A1 إلى B4، وطريق مصر الإسماعيلية</p>
@@ -506,7 +518,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 14 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ مسطرد والخانكة وأبو زعبل</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية محور مسطرد، بهتيم، القلج، الخانكة، وأبو زعبل 24 ساعة</p>
@@ -516,7 +528,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ طريق القاهرة السويس الصحراوي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية من كوبري الثورة والـ 4.5 حتى بوابات السويس والمركز الطبي والتجمع</p>
@@ -526,7 +538,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 13 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ المستقبل سيتي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية كمبوندات المستقبل سيتي، طريق الأمل، ومدخل العاصمة الإدارية</p>
@@ -536,7 +548,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 15 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ العاصمة الإدارية الجديدة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية الحي الحكومي، حي السفارات، R3, R5, R7، الداون تاون، ومحور بن زايد</p>
@@ -546,7 +558,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">5 - 8 دقائق</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ الحي الترفيهي والأول بالعبور</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية جيرو لاند، العبور بارك، الحي الأول، ومحور الجامعة بالعبور</p>
@@ -556,7 +568,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">7 - 11 دقائق</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ جمعية أحمد عرابي بالعبور</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية خطوط جمعية أحمد عرابي الزراعية والفيلات، والبوابات حتى خط 12</p>
@@ -566,7 +578,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">6 - 9 دقائق</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ سوق العبور للجملة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نقل سيارات الثلاجة، الجامبو، الربع نقل الدبابة، وملاكي التجار بالسوق</p>
@@ -576,7 +588,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">7 - 10 دقائق</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ مدينة قباء وصناعية السلام</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي تقسيم عمر بن الخطاب، قباء، المصانع بالسلام، ونفق السلام</p>
@@ -586,7 +598,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ المرج وعزبة النخل</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي المرج الجديدة والقديمة، عزبة النخل، محور مؤسسة الزكاة، وبركة الحاج</p>
@@ -596,7 +608,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 15 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ المنطقة الصناعية بالروبيكي وبدر</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نقل كلاركات، بوب كات، جامبو، وملاكي للمصانع ومدابغ الروبيكي</p>
@@ -606,7 +618,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 13 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ حدائق القبة والوايلي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي مصر والسودان، ولي العهد، حمامات القبة، سراي القبة، ودير الملاك</p>
@@ -616,7 +628,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 13 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ العباسية، الظاهر، وغمرة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي ميدان العباسية، الدمرداش، مستشفيات عين شمس، الفردوس، والظاهر وغمرة</p>
@@ -626,7 +638,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 14 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ قليوب وميت حلفا ومنطي الدائري</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي ميت نما، منطي، قليوب البلد، ميت حلفا، ومجمع المعارض بقليوب</p>
@@ -636,7 +648,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ التجمع الأول وميراج سيتي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي ميراج سيتي، سوان ليك، الياسمين، البنفسج، ومحور السادات</p>
@@ -646,7 +658,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">7 - 10 دقائق</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ أوبن إير مول وكرافت زون مدينتي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي مواقف أوبن إير مول، كرافت زون للورش، والـ All Seasons بمدينتي</p>
@@ -656,7 +668,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 14 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ ماونتن فيو آي سيتي وهايد بارك التجمع</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية كمبوندات شرق التجمع: ماونتن فيو آي سيتي، هايد بارك، وبالم هيلز</p>
@@ -666,7 +678,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ ميفيدا وشارع التسعين الجنوبي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي ميفيدا، ليك فيو، قطامية ديونز، بوينت 90، والجامعة الأمريكية AUC</p>
@@ -676,7 +688,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 13 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ مدينة هليوبوليس الجديدة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية أحياء هليوبوليس الجديدة، كمبوند سوديك إيست، وطريق الإسماعيلية السويس</p>
@@ -686,7 +698,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ السواح، الأميرية، والمطرية</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية ميدان السواح، كوبري الأميرية، ترعة الجبل، والزيتون</p>
@@ -696,7 +708,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">7 - 11 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ ميدان الحجاز وأرض الجولف والنزهة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية ميدان الحجاز، سانت فاتيما، تريومف، النزهة، وشارع عبد العزيز فهمي</p>
@@ -706,7 +718,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">7 - 10 دقائق</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ بوابات مدينتي وطريق جنيفة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي مدخل مدينتي الرئيسي 1 و2 و3، محطات طريق السويس، وطريق جنيفة</p>
@@ -716,7 +728,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">6 - 9 دقائق</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ الحي التاسع والثامن بالعبور</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية كمبوندات دار مصر، الحي الثامن، الحي التاسع، ومنطقة الشباب بالعبور</p>
@@ -726,7 +738,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">6 - 9 دقائق</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ الحي الخامس والسادس بالعبور</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية الحي الخامس للفيلات، الحي السادس، وإسكان الشباب بالعبور</p>
@@ -736,7 +748,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">5 - 8 دقائق</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ محطة عدلي منصور والهايكستب</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية محطة عدلي منصور، القطار الكهربائي LRT، موقف العاشر، ومدخل السلام</p>
@@ -746,7 +758,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 14 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ ألف مسكن وحلمية الزيتون</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية ميدان ألف مسكن، الحلمية، عين شمس، والتجنيد شرق القاهرة</p>
@@ -756,7 +768,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 14 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ روكسي وسانت فاتيما والكوربة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية روكسي، الكوربة، الميرغني، وسانت فاتيما بمصر الجديدة</p>
@@ -766,7 +778,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 13 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ زهراء مدينة نصر والحي العاشر</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية زهراء مدينة نصر، شارع الميثاق، الواحة، والحي العاشر</p>
@@ -776,7 +788,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ مدينة الأمل وطريق السويس شرق</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية مدينة الأمل، عزبة الهجانة المطورة، الكيلو 4.5، وطريق السويس</p>
@@ -786,7 +798,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 14 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ شارع التسعين الشمالي ومحور محمد نجيب</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية التسعين الشمالي، مولات التجمع، محور محمد نجيب، والمستشفى الجوي</p>
@@ -796,7 +808,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 15 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ التسعين الجنوبي وداون تاون القطامية</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية كايرو فيستيفال CFC، داون تاون القطامية، والجامعة الأمريكية AUC</p>
@@ -806,7 +818,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ ستون ريزيدنس وبالم هيلز القطامية</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية ستون ريزيدنس، ستون بارك، بالم هيلز القطامية، وكاتاميا هايتس</p>
@@ -816,7 +828,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 15 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ حي اللوتس والقرنفل وبيت الوطن</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية اللوتس، الأندلس، القرنفل فيلات، الأحياء الجديدة ببيت الوطن</p>
@@ -826,7 +838,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 15 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ سراي القبة وحمامات القبة والوايلي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية سراي القبة، حمامات القبة، منشية البكري، وحدائق القبة</p>
@@ -836,7 +848,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">6 - 9 دقائق</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ الهايكستب ومحور جوزيف تيتو والمطار</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية كوبري الهايكستب، مترو الهايكستب، محور جوزيف تيتو، ومنطقة المطار شرقاً</p>
@@ -846,7 +858,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 14 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ محور وطريق النصر واستاد القاهرة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية طريق النصر كاملاً من العباسية ومنشية ناصر حتى طيبة مول ومحور الشهيد</p>
@@ -862,7 +874,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">6 - 10 دقائق</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ طريق مصر الإسماعيلية الصحراوي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي من كوبري التعمير وكارفور العبور حتى العاشر والتل الكبير والإسماعيلية</p>
@@ -872,7 +884,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ الطريق الدائري بالقاهرة الكبرى</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي جميع قطاعات الطريق الدائري ومطالع الكباري على مدار 24 ساعة</p>
@@ -882,7 +894,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 15 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ الطريق الدائري الأوسطي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي الأوسطي قطاع العبور – الشروق – العاصمة – حلوان – حدائق أكتوبر</p>
@@ -892,7 +904,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">14 - 22 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ الطريق الدائري الإقليمي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">إنقاذ سيارات الملاكي والتريلات على محور النقل الإقليمي حول الدلتا والقاهرة</p>
@@ -902,7 +914,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ محور 26 يوليو</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية ميدان لبنان، البراجيل، ناهيا، أبورواش، ومدخل زايد وأكتوبر</p>
@@ -912,7 +924,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">12 - 25 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ طريق العين السخنة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي من القطامية والدائري حتى منتجعات العين السخنة وطريق الجلالة</p>
@@ -922,7 +934,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 15 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ طريق القطامية السخنة الجديد</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية مدخل القطامية، كمبوندات السخنة الأولى، وبوابات العاصمة</p>
@@ -932,7 +944,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 13 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ طريق الأوتوستراد</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">إنقاذ فوري على امتداد الأوتوستراد: منشية ناصر، صقر قريش، المعادي، وطرة</p>
@@ -942,7 +954,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 13 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ كورنيش النيل</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي حلوان، المعادي، دار السلام، قصر العيني، ماسبيرو، والساحل</p>
@@ -952,7 +964,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ محور المشير طنطاوي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي مسجد المشير، كايرو فيستيفال، حي السفارات، ومحور شينزو آبي</p>
@@ -962,7 +974,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ طريق وصلة دهشور</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي من طريق الإسكندرية الصحراوي حتى ميدان جهينة وطريق الواحات</p>
@@ -972,7 +984,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 16 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ طريق الفيوم الصحراوي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي من ميدان الرماية وبوابات حدائق الأهرام حتى كوم أوشيم والفيوم</p>
@@ -982,7 +994,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">12 - 20 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ طريق مصر الإسكندرية الزراعي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية شبرا الخيمة، قليوب، قها، طوخ، بنها، وطنطا على الزراعي</p>
@@ -992,7 +1004,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 14 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ محور روض الفرج وكوبري تحيا مصر</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">إنقاذ فوري من شبرا والمظلات حتى الوراق و6 أكتوبر والضبعة</p>
@@ -1002,7 +1014,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 13 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ كوبري 6 أكتوبر ومنازله</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي الكوبري بالكامل من النصر والطيران حتى التحرير والزمالك والدقي</p>
@@ -1012,7 +1024,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ محور صلاح سالم ونفق الأزهر</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي المطار، العروبة، العباسية، نادي السكة، ونفق الأزهر والقلعة</p>
@@ -1022,7 +1034,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 20 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ طريق مصر الإسكندرية الصحراوي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي من ميدان الرماية وداندي مول حتى بوابات الرسوم ووادي النطرون</p>
@@ -1032,7 +1044,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 14 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ طريق الواحات</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي من نفق حدائق الأهرام حتى تقاطع وصلة دهشور والمنطقة الصناعية</p>
@@ -1042,7 +1054,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">12 - 18 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ طريق شبرا بنها الحر</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي بوابات شبرا، الدائري الإقليمي، ومخارج طوخ وبنها والزقازيق</p>
@@ -1052,7 +1064,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 14 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ طريق مصر بلبيس الصحراوي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي جمعية عرابي، صناعية العبور، العبور الجديدة، وأنشاص وبلبيس</p>
@@ -1062,7 +1074,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">14 - 24 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ طريق هضبة الجلالة الجديد</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي طريق الجلالة العلوي، جامعة الجلالة، والمونت جلالة ومنتجعات السخنة</p>
@@ -1072,7 +1084,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">14 - 24 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ محور الضبعة الجديد</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي من وصلة روض الفرج ودهشور حتى مزارع الضبعة ومخارج العلمين والساحل</p>
@@ -1082,7 +1094,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">11 - 16 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ كوبري تحيا مصر ومحور روض الفرج</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية كوبري تحيا مصر المعلق، بوابات محور روض الفرج، وامتداد طريق الضبعة</p>
@@ -1092,7 +1104,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 13 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ محور جمال عبد الناصر بالقاهرة الجديدة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية محور جمال عبد الناصر، أرابيلا، النرجس فيلات، والجامعة الألمانية GUC</p>
@@ -1102,7 +1114,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ محور السادات وطه حسين والرحاب</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية محور السادات الجديد، محور مصطفى كامل، وأكاديمية الشرطة</p>
@@ -1112,7 +1124,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 15 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ محور حسب الله الكفراوي والأوتوستراد</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية محور حسب الله الكفراوي، نفق زهراء المعادي، وصلة الأوتوستراد والمقطم</p>
@@ -1122,7 +1134,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">7 - 11 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ محور الفريق العصار ومسطرد وشبرا</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية محور الفريق العصار، مسطرد، ربط الدائري بطريق بنها الحر وشبرا</p>
@@ -1132,7 +1144,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">12 - 16 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ كباري المعادي وطرة والأوتوستراد</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية محور الأوتوستراد بين المعادي وطرة، نفق المعادي، وكورنيش طرة</p>
@@ -1142,7 +1154,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">12 - 17 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ المتحف المصري الكبير وطريق الفيوم الهرم</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية المتحف الكبير GEM، ميدان الرماية، المنصورية، ومنطقة الأهرامات</p>
@@ -1152,7 +1164,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">16 - 25 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ طريق الصعيد الصحراوي الغربي (دهشور – الفيوم)</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية الصعيد الصحراوي الغربي، وصلة دهشور، ومفارق الفيوم والواسطى</p>
@@ -1162,7 +1174,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">16 - 26 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ الطريق الدولي الساحلي بالدلتا (رشيد – جمصة)</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية محور الدولي الساحلي: رشيد، إدكو، البرلس، بلطيم، جمصة، ورأس البر</p>
@@ -1172,7 +1184,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">16 - 25 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ أنفاق قناة السويس والقنطرة شرق وغرب</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية أنفاق قناة السويس، معدية القنطرة، وطريق القناة الشرقي والغربي</p>
@@ -1182,7 +1194,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">16 - 26 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ محور 30 يونيو (الإسماعيلية – بورسعيد – السويس)</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية محور 30 يونيو السريع، الصالحية، فايد، والربط بين مدن القناة الثلاث</p>
@@ -1192,7 +1204,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">14 - 22 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ طريق بنها – الزقازيق – منيا القمح</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية محور بنها – منيا القمح – الزقازيق وكفر شكر والدائري الإقليمي شرقاً</p>
@@ -1202,7 +1214,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">18 - 28 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ طريق الصعيد الحر (طريق الجيش الشرقي)</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية طريق الصعيد الحر الشرقي: حلوان، الكريمات، الزعفرانة، وبوابة بني سويف والمنيا</p>
@@ -1212,7 +1224,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">20 - 32 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ طريق الغردقة – سفاجا ورأس غارب</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية طريق رأس غارب – الغردقة، الجونة، سهل حشيش، مكادي، وسفاجا</p>
@@ -1222,7 +1234,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ طوارئ الطرق السريعة والصحراوية 24 ساعة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">استجابة فورية على الطرق السريعة، تأمين ضوئي ليلي، ورفع آمن لجميع الفئات</p>
@@ -1238,7 +1250,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ محافظة القاهرة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية شاملة لأحياء شرق، وسط، شمال، وجنوب القاهرة على مدار الساعة</p>
@@ -1248,7 +1260,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ المعادي ودجلة والكورنيش</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية دجلة المعادي، السرايات، ثكنات المعادي، الكورنيش، وصقر قريش</p>
@@ -1258,7 +1270,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 11 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ زهراء المعادي وكارفور المعادي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية شارع الخمسين، الشطر العاشر والرابع، وكمبوندات الزهراء</p>
@@ -1268,7 +1280,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 13 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ المقطم والهضبة الوسطى</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">متخصصون في النزول الآمن من مطالع ومنحدرات الهضبة العليا والوسطى</p>
@@ -1278,7 +1290,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ القطامية والتجمع الثالث</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية القطامية هايتس، أرابيلا، التجمع الثالث، ومجمع التوكيلات</p>
@@ -1288,7 +1300,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 14 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ وسط البلد والتحرير</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية رمسيس، التحرير، طلعت حرب، قصر النيل، التوفيقية، وعابدين</p>
@@ -1298,7 +1310,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 14 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ الزمالك وجاردن سيتي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية 26 يوليو بالزمالك، شارع البرازيل، الأوبرا، وقصر العيني بجاردن سيتي</p>
@@ -1308,7 +1320,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 13 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ شبرا مصر وشبرا الخيمة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية شارع شبرا، روض الفرج، المؤسسة، كوبرى مسطرد، وطريق بنها الحر</p>
@@ -1318,7 +1330,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">12 - 16 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ حلوان والمعصرة والتبين</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية حلوان، المعصرة، طرة، التبين، 15 مايو، وطريق الكريمات</p>
@@ -1328,7 +1340,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 15 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ الجيزة والهرم وفيصل</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية ميدان الجيزة، شارع الهرم، المريوطية، ترسا، وميدان الرماية</p>
@@ -1338,7 +1350,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 14 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ فيصل والطالبية والعمرانية</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية أول فيصل، المطبعة، العشرين، الطوابق، وكفر طهرمس</p>
@@ -1348,7 +1360,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 13 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ المهندسين والدقي والعجوزة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية جامعة الدول العربية، لبنان، البطل أحمد عبد العزيز، وميدان المساحة</p>
@@ -1358,7 +1370,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 13 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ الشيخ زايد و6 أكتوبر</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية أحياء زايد، الحصري، المتميز، حدائق أكتوبر، وأبو رواش</p>
@@ -1368,7 +1380,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">7 - 10 دقائق</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ ميدان جهينة ومول العرب</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية بوابات مول العرب، نادي الصيد، مستشفى دار الفؤاد، وميدان جهينة</p>
@@ -1378,7 +1390,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ مول مصر وطريق الواحات</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية مول مصر، مدينة الإنتاج الإعلامي، الفردوس، ودريم لاند</p>
@@ -1388,7 +1400,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 13 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ بالم هيلز وبيفرلي هيلز</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية أليجريا، كاسا، سوان ليك، سوديك ويست، وبالم هيلز جاردنز</p>
@@ -1398,7 +1410,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ حدائق الأهرام والرماية</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية البوابات الأربع، شارع الجيش، الضغط العالي، والمتحف الكبير</p>
@@ -1408,7 +1420,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ ميدان المنيب والبحر الأعظم</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية كوبري المنيب، المحور الشرقي، ساقية مكي، وكورنيش الجيزة</p>
@@ -1418,7 +1430,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 14 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ السيدة عائشة، القلعة، والخليفة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي القلعة، السيدة عائشة، محور الحضارات، الأباجية، والإمام الشافعي</p>
@@ -1428,7 +1440,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 15 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ زايد الجديدة والحزام الأخضر</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي حزام زايد الأخضر، بوابة زايد 4، فاها، بيفرلي الجديدة، ومطار سفنكس</p>
@@ -1438,7 +1450,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 14 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ السيدة زينب والمنيل</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية المنيل، عبد العزيز آل سعود، السيدة زينب، ومستشفى قصر العيني</p>
@@ -1448,7 +1460,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 14 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ إمبابة، الوراق، والكيت كات</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي شارع السودان الشمالي، البوهي، الكيت كات، والوراق ومطلع تحيا مصر</p>
@@ -1458,7 +1470,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 14 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ بولاق الدكرور وصفط اللبن وأرض اللواء</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية محور صفط اللبن الدائري، ناهيا البلد، زنين، وميدان أرض اللواء</p>
@@ -1468,7 +1480,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ دار السلام والبساتين</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي شارع الفيوم، الملاحة، البساتين، حدائق المعادي، وصقر قريش</p>
@@ -1478,7 +1490,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">11 - 16 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ مدينة 15 مايو ومجاوراتها</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية المجاورات 1–36، النرجس والزهور بـ 15 مايو، وطريق الأوتوستراد</p>
@@ -1488,7 +1500,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 13 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ الساحل وأغاخان وروض الفرج</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي أبراج أغاخان، شارع دولتيان، مستشفى الساحل، ونفق روض الفرج</p>
@@ -1498,7 +1510,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 14 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ أبو رواش، كرداسة، وناهيا</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">توصيل يومي لتوكيلات أبو رواش، المنطقة الصناعية بأبو رواش، وكرداسة</p>
@@ -1508,7 +1520,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 14 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ المنطقة الصناعية بـ 6 أكتوبر</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي الصناعيات 1–6، مجمع CPC، مخازن التوزيع، وورش الحرفيين بأكتوبر</p>
@@ -1518,7 +1530,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">7 - 11 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ أركان بلازا وأمريكانا بالشيخ زايد</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">إنقاذ سيارات المولات الفاخرة في أركان، بارك ستريت، أمريكانا، وهايبر وان</p>
@@ -1528,7 +1540,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 15 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ حدائق أكتوبر ودجلة بالمز</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي دجلة جاردنز، بالمز، كمبوند كنز، مدينة زويل، وإسكان دهشور</p>
@@ -1538,7 +1550,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 13 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ جزيرة الروضة والملك الصالح</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية كوبري الملك الصالح، شارع المتحف، قصر المانسترلي، ومجمع الأديان</p>
@@ -1548,7 +1560,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ كوبري 15 مايو وميدان سفنكس</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">إنقاذ سريع فوق كوبري 15 مايو من ميدان سفنكس حتى الإسعاف وبولاق</p>
@@ -1558,7 +1570,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 14 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ شبرا الخيمة وبهتيم وبيجام</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية شبرا الخيمة، بهتيم، بيجام، المؤسسة، ومنشية الحرية</p>
@@ -1568,7 +1580,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">11 - 15 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ قليوب والقناطر الخيرية والزراعي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية قليوب، سنديون، القناطر الخيرية، وكوبري الدائري عند قليوب</p>
@@ -1578,7 +1590,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">9 - 13 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ عباس العقاد ومكرم عبيد بمدينة نصر</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية عباس العقاد، مكرم عبيد، مصطفى النحاس، الطيران، وسيتي ستارز</p>
@@ -1588,7 +1600,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">12 - 17 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ شارع السودان وجامعة الدول بالمهندسين</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية جامعة الدول، شارع السودان، شهاب، لبنان، وأحمد عرابي</p>
@@ -1598,7 +1610,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">12 - 17 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ الدقي وشارع التحرير والبحوث</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية الدقي، شارع التحرير، محي الدين أبو العز، والبحوث وجامعة القاهرة</p>
@@ -1608,7 +1620,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">12 - 17 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ ميدان الحصري والمحور المركزي 6 أكتوبر</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية ميدان الحصري، جامعة 6 أكتوبر، الأحياء 1–6، والمحور المركزي</p>
@@ -1618,7 +1630,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">12 - 17 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ الحي المتميز وغرب سوميد بأكتوبر</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية الحي المتميز، غرب سوميد، مستشفى دار الفؤاد، ومول مصر شرقاً</p>
@@ -1628,7 +1640,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">12 - 17 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ دجلة وسرايات المعادي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية دجلة المعادي، السرايات، شارع 9، وادي دجلة، وميدان الحرية</p>
@@ -1638,7 +1650,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 15 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ الهضبة الوسطى وسما المقطم والأسمرات</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية الهضبة الوسطى، الحي السابع بالمقطم، الأسمرات، وكمبوندات الدائري</p>
@@ -1648,7 +1660,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">8 - 12 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ حي البروج والبانوراما بالشروق</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية البروج الشروق، بانوراما الشروق، بوابة الشروق 2 و3، والشروق الجديدة</p>
@@ -1658,7 +1670,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">12 - 17 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ حدائق العاصمة ومدينة بدر المتميزة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية حدائق العاصمة، سكن موظفي العاصمة، الحي المتميز بدر، وطريق السويس شرقاً</p>
@@ -1668,7 +1680,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">14 - 20 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ أحياء R7 وR8 والحي الدبلوماسي بالعاصمة الإدارية</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية الحي السكني السابع R7، الثامن R8، الحي الدبلوماسي، وبن زايد</p>
@@ -1684,7 +1696,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">15 - 25 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ محافظة الإسكندرية</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي كورنيش الإسكندرية، سموحة، برج العرب، العامرية، وخط القاهرة</p>
@@ -1694,7 +1706,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">15 - 30 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ الساحل الشمالي والعلمين الجديدة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي مارينا 1-7، مراسي، هاسيندا، العلمين الجديدة، وفوكا ورأس الحكمة</p>
@@ -1704,7 +1716,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">20 - 35 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ مرسى مطروح والسلوم</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي كورنيش مطروح، علم الروم، عجيبة، الأبيض، ورأس الحكمة</p>
@@ -1714,7 +1726,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">15 - 25 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ محافظة السويس والنفق</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي السويس، الأربعين، فيصل، بورتوفيق، الأدبية، ونفق أحمد حمدي</p>
@@ -1724,7 +1736,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">15 - 25 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ محافظة الإسماعيلية وفايد</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي الشيخ زايد، التمليك، نمرة 6، فايد، أبو سلطان، والقنطرة</p>
@@ -1734,7 +1746,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">15 - 25 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ محافظة بورسعيد ومحور 30 يونيو</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي بورسعيد، بورفؤاد، محور 30 يونيو، والطريق الساحلي الدولي لدمياط</p>
@@ -1744,7 +1756,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">14 - 22 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ الزقازيق والشرقية</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي القومية، المحافظة، منيا القمح، بلبيس، أبو حماد، وههيا بالشرقية</p>
@@ -1754,7 +1766,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">10 - 16 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ بنها والقناطر وطوخ (القليوبية)</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية شاملة لمحافظة القليوبية: بنها، العبور، شبرا، القناطر، طوخ، وكفر شكر</p>
@@ -1764,7 +1776,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">15 - 22 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ طنطا والمحلة الكبرى (الغربية)</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي استاد طنطا، شارع البحر، المحلة الكبرى، كفر الزيات، وزفتى</p>
@@ -1774,7 +1786,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">15 - 22 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ المنصورة وطلخا والدقهلية</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي المشاية، توريل، جامعة المنصورة، طلخا، ميت غمر، وجمصة</p>
@@ -1784,7 +1796,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">14 - 22 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ شبين الكوم والسادات (المنوفية)</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي شبين الكوم، قويسنا، السادات، منوف، الباجور، وأشمون</p>
@@ -1794,7 +1806,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">16 - 28 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ محافظة الفيوم وبحيرة قارون</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي مدينة الفيوم، المسلة، بحيرة قارون، قرية تونس، ووادي الريان</p>
@@ -1804,7 +1816,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">16 - 28 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ بني سويف وطريق الكريمات</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي بني سويف الجديدة شرق النيل، الزراعي، الصحراوي الشرقي، والغربي</p>
@@ -1814,7 +1826,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">20 - 35 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ الغردقة والجونة وطريق الزعفرانة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي الجونة، الدهار، الممشى، سهل حشيش، رأس غارب، والزعفرانة</p>
@@ -1824,7 +1836,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">16 - 25 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ دمياط الجديدة ورأس البر</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي دمياط الجديدة، رأس البر، الميناء، ومصانع الأثاث والطريق الدولي</p>
@@ -1834,7 +1846,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">18 - 28 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ كفر الشيخ، دسوق، ومصيف بلطيم</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي كفر الشيخ، جامعة كفر الشيخ، دسوق، قلين، ومصيف بلطيم</p>
@@ -1844,7 +1856,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">16 - 25 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ دمنهور وكفر الدوار (البحيرة)</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي دمنهور، كفر الدوار، إيتاي البارود، أبو المطامير، ورشيد وإدكو</p>
@@ -1854,7 +1866,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">20 - 35 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ رأس سدر وجنوب سيناء الغربي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي عيون موسى، لاسياندا، موسى كوست، مطار رأس سدر، وأبو زنيمة</p>
@@ -1864,7 +1876,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">20 - 35 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ شرم الشيخ ودهب والطور</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي خليج نعمة، نبق، هضبة أم السيد، دهب، الطور، وخط القاهرة</p>
@@ -1874,7 +1886,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">20 - 35 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ سفاجا والقصير ومرسى علم</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي مكادي، سوما باي، ميناء سفاجا، القصير، ومرسى علم الساحلي</p>
@@ -1884,7 +1896,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">20 - 35 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ محافظة المنيا وطريق الصعيد</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي المنيا الجديدة، كورنيش المنيا، سمالوط، مطاي، ملوي، وبني مزار</p>
@@ -1894,7 +1906,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">20 - 35 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ أسيوط وطريق الصعيد الغربي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي أسيوط، محور الهضبة الغربية، أسيوط الجديدة، والطريق الغربي</p>
@@ -1904,7 +1916,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">14 - 22 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ مدينة السادات والمنطقة الصناعية</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي الأحياء السكنية، جامعة السادات، والمناطق الصناعية الثمانية والحديد</p>
@@ -1914,7 +1926,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">16 - 25 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ برج العرب وكينج مريوط</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي مدينة برج العرب الجديدة، المصانع، مطار برج العرب، وكينج مريوط</p>
@@ -1924,7 +1936,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">18 - 30 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ مراسي، طريق فوكا، ورأس الحكمة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">نغطي مراسي، هاسيندا، ماونتن فيو رأس الحكمة، طريق فوكا، وسيدي حنيش</p>
@@ -1934,7 +1946,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">16 - 25 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ المحلة الكبرى وسمنود (الغربية)</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية المحلة الكبرى، طريق المحلة طنطا، سمنود، وكفر حجازي</p>
@@ -1944,7 +1956,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">16 - 24 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ ميت غمر وأجا والسنبلاوين (الدقهلية)</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية ميت غمر، أجا، السنبلاوين، وطريق شرق الرياح التوفيقي</p>
@@ -1954,7 +1966,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">14 - 20 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ مدينة بلبيس وأبو حماد (الشرقية)</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية مدينة بلبيس، الكلية الجوية، أنشاص، وأبو حماد بالشرقية</p>
@@ -1964,7 +1976,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">16 - 24 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ قويسنا وبركة السبع والباجور (المنوفية)</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية قويسنا، المنطقة الصناعية بقويسنا، بركة السبع، والباجور بالمنوفية</p>
@@ -1974,7 +1986,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">18 - 28 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ بورتو السخنة وستيلا والزعفرانة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية بورتو السخنة، ستيلا دي ماري، بلومار، لاسيرينا، وطريق الزعفرانة</p>
@@ -1984,7 +1996,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">20 - 35 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ دهب ونويبع وطابا (خليج العقبة)</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية مدينة دهب، وادي غزالة، ميناء نويبع، سانت كاترين، وطابا</p>
@@ -1994,7 +2006,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">16 - 25 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ بورسعيد وبورفؤاد ومنطقة التفريعة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية أحياء بورسعيد، بورفؤاد، أنفاق بورسعيد، ومنطقة شرق التفريعة</p>
@@ -2004,7 +2016,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">20 - 30 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ قنا والأقصر والصحراوي الشرقي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية مدينة قنا، جامعة جنوب الوادي، الأقصر، وطريق قنا – سفاجا السريع</p>
@@ -2014,7 +2026,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">20 - 30 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ أسوان وكوم أمبو وإدفو</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية أسوان، أسوان الجديدة، كوم أمبو، إدفو، وطريق أبو سمبل</p>
@@ -2024,7 +2036,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">18 - 28 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ سوهاج وأخميم وسوهاج الجديدة</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية مدينة سوهاج، الكوامل الجديدة، أخميم، جرجا، وطهطا</p>
@@ -2034,7 +2046,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">18 - 28 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ أسيوط الجديدة والهضبة (أسيوط)</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية مدينة أسيوط، أسيوط الجديدة، محور الهضبة الغربي، ومنفلوط</p>
@@ -2044,7 +2056,7 @@
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">25 - 40 دقيقة</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ واحة سيوة وطريق مطروح – سيوة الصحراوي</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">تغطية واحة سيوة، جبل الدكرور، وطريق مرسى مطروح – سيوة الصحراوي</p>
@@ -2065,7 +2077,7 @@
         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
           <a href="tel:01032194206" class="px-5 py-3 rounded-xl bg-gradient-to-r from-rescue-600 to-amber-500 text-white font-black text-xs sm:text-sm">📞 <span dir="ltr">01032194206</span></a>
           <a href="tel:01283038303" class="px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs" dir="ltr">📱 01283038303</a>
-          <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-emerald-600 text-white font-black text-xs">💬 واتساب GPS</a>
+          <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs">💬 واتساب GPS</a>
         </div>
       </div>
     </div>
@@ -2077,13 +2089,13 @@
       <!-- Brand NAP -->
       <div class="space-y-3">
         <div class="flex items-center gap-2.5">
-          <img src="assets/images/logo_sm.png" alt="شعار أوناش إنقاذ أولاد حجازي" width="44" height="44" class="w-11 h-11 rounded-full border border-amber-400">
+          <img src="assets/images/logo_sm.webp" alt="شعار أوناش إنقاذ أولاد حجازي" width="44" height="44" class="w-11 h-11 rounded-full border border-amber-400">
           <span class="text-lg font-black text-white">أوناش إنقاذ <span class="text-amber-400">أولاد حجازي</span></span>
         </div>
         <p class="text-xs leading-relaxed text-slate-300">
           منظومة الإنقاذ السريع وسحب السيارات بأوناش هيدروليكية حديثة منذ 2012. ارتكازنا الرئيسي أمام كارفور العبور على تقاطع الدائري وطريق الإسماعيلية لخدمة شرق القاهرة وكافة محافظات مصر 24 ساعة بدون إكرامية.
         </p>
-        <div class="text-xs text-slate-400">
+        <div class="text-xs text-slate-300">
           📍 كارفور العبور - جولف سيتي مول، تقاطع الدائري والإسماعيلية
         </div>
       </div>
@@ -2135,19 +2147,19 @@
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-300">
       <div>© 2026 أوناش إنقاذ أولاد حجازي — جميع الحقوق محفوظة.</div>
       <div>تغطية فورية من العبور إلى كافة أنحاء مصر خلال 24 ساعة.</div>
     </div>
   </footer>
 
   <!-- Unified Flush Mobile Bottom Emergency Dock (Zero Gap Peek) -->
-  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-[#182234]/98 backdrop-blur-xl border-t-2 border-amber-500/85 px-2.5 py-2 shadow-[0_-8px_24px_rgba(15,23,42,0.25)]">
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-[#182234] border-t-2 border-amber-500/85 px-2.5 py-2 shadow-[0_-8px_24px_rgba(15,23,42,0.25)]">
     <div class="max-w-xl mx-auto grid grid-cols-3 gap-2 text-center">
       <a href="tel:01032194206" data-track="sticky-call-1" class="bg-gradient-to-r from-rescue-600 to-amber-500 text-white py-2.5 px-1.5 rounded-xl font-black text-[11px] whitespace-nowrap flex items-center justify-center gap-1 min-h-[44px] shadow">
         <span>📞</span><span>اتصال فوري</span>
       </a>
-      <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" data-track="sticky-whatsapp" class="bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 px-1.5 rounded-xl font-black text-[11px] whitespace-nowrap flex items-center justify-center gap-1 min-h-[44px] shadow">
+      <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" data-track="sticky-whatsapp" class="bg-emerald-700 hover:bg-emerald-800 text-white py-2.5 px-1.5 rounded-xl font-black text-[11px] whitespace-nowrap flex items-center justify-center gap-1 min-h-[44px] shadow">
         <span>💬</span><span>واتساب GPS</span>
       </a>
       <a href="tel:01283038303" data-track="sticky-call-2" class="bg-slate-800 border border-slate-600 text-slate-100 py-2.5 px-1.5 rounded-xl font-bold text-[11px] whitespace-nowrap flex items-center justify-center gap-1 min-h-[44px]">
@@ -2157,12 +2169,12 @@
   </div>
 
   <!-- Desktop Sleek Combined Emergency Dock -->
-  <div class="hidden md:inline-flex fixed bottom-5 left-5 z-40 items-center rounded-full bg-[#182234]/95 backdrop-blur-md border border-amber-400/50 p-1 shadow-xl">
-    <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" aria-label="إرسال موقعك عبر واتساب" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-full font-black text-xs transition">
+  <div class="hidden md:inline-flex fixed bottom-5 left-5 z-40 items-center rounded-full bg-[#182234]/95 border border-amber-400/50 p-1 shadow-xl">
+    <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" aria-label="واتساب GPS - إرسال موقعك" class="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2 rounded-full font-black text-xs transition">
       <span>💬</span>
       <span>واتساب GPS</span>
     </a>
-    <a href="tel:01032194206" data-track="desktop-dock-call" aria-label="اتصال طوارئ مباشر" class="inline-flex items-center gap-1.5 text-amber-300 hover:text-white px-3.5 py-2 rounded-full font-black text-xs transition" dir="ltr">
+    <a href="tel:01032194206" data-track="desktop-dock-call" aria-label="اتصال طوارئ مباشر 01032194206" class="inline-flex items-center gap-1.5 text-amber-300 hover:text-white px-3.5 py-2 rounded-full font-black text-xs transition" dir="ltr">
       <span>📞 01032194206</span>
     </a>
   </div>
@@ -2293,8 +2305,17 @@
       }, { passive: true });
 
       if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        var targets = document.querySelectorAll('main > section:not(:first-child), main .card-light:not(.blog-card), main article:not(.blog-card)');
-        if(targets.length > 0) {
+        var revealArmed = false;
+        var armReveal = function(){
+          if(revealArmed) return; revealArmed = true;
+          var targets = Array.prototype.slice.call(document.querySelectorAll('main > section:nth-of-type(n+3), main > article > section:nth-of-type(n+2)'));
+          if(!targets.length) return;
+          var vh = window.innerHeight * 0.96;
+          var belowFold = [];
+          for(var idx = 0; idx < targets.length; idx++) {
+            if(targets[idx].getBoundingClientRect().top >= vh) belowFold.push(targets[idx]);
+          }
+          if(!belowFold.length) return;
           document.documentElement.classList.add('reveal-ready');
           var io = new IntersectionObserver(function(entries){
             entries.forEach(function(en){
@@ -2304,17 +2325,12 @@
               }
             });
           }, { threshold: 0.04, rootMargin: '0px 0px -16px 0px' });
-          targets.forEach(function(el){
-            if(el.offsetParent === null) return;
-            var r = el.getBoundingClientRect();
-            if(r.top < window.innerHeight * 0.96) {
-              el.classList.add('reveal-item', 'is-revealed');
-            } else {
-              el.classList.add('reveal-item');
-              io.observe(el);
-            }
-          });
-        }
+          for(var j = 0; j < belowFold.length; j++) {
+            belowFold[j].classList.add('reveal-item');
+            io.observe(belowFold[j]);
+          }
+        };
+        window.addEventListener('scroll', armReveal, { once: true, passive: true });
       }
     })();
   </script>

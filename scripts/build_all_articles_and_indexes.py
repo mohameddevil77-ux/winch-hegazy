@@ -267,7 +267,7 @@ def render_geo_article(item: dict, idx: int) -> str:
         f'''<div class="article-step-card" tabindex="0">
               <span class="article-step-num" aria-hidden="true">0{si + 1}</span>
               <div class="relative z-10 space-y-2">
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-600 text-white font-black text-[11px] shadow-sm">{ol_steps_titles[si]}</span>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-orange-700 text-white font-black text-[11px] shadow-sm">{ol_steps_titles[si]}</span>
                 <p class="step-body-txt leading-relaxed text-xs sm:text-sm font-semibold">{st}</p>
               </div>
             </div>'''
@@ -420,7 +420,7 @@ def render_geo_article(item: dict, idx: int) -> str:
         },
     }
 
-    return f"""{get_head(title, desc, page_url, depth=1, og_image=img_url, geo_region=item['geo_region'], geo_placename=f"{area}، مصر", geo_position=item['geo_pos'])}
+    return f"""{get_head(title, desc, page_url, depth=1, preload_lcp=f"assets/images/thumbs/{item['img']}", og_image=img_url, geo_region=item['geo_region'], geo_placename=f"{area}، مصر", geo_position=item['geo_pos'])}
   {generate_local_business_schema(item['title'], desc, page_url, extra_nodes=[service_schema])}
   {generate_breadcrumb_schema([("الرئيسية", f"{DOMAIN}/"), ("دليل المناطق والتغطية", f"{DOMAIN}/coverage.html"), (f"ونش إنقاذ {area}", page_url)])}
   {generate_faq_schema(item['faqs'])}
@@ -455,7 +455,7 @@ def render_geo_article(item: dict, idx: int) -> str:
             <a href="tel:{PHONE}" data-track="area-hero-call" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-rescue-600 to-amber-500 text-white font-black text-sm sm:text-base text-center shadow-lg hover:brightness-110 transition">
               📞 اطلب ونش {area}: <span dir="ltr">{PHONE_DISPLAY}</span>
             </a>
-            <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" data-track="area-hero-wa" class="px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm sm:text-base text-center shadow transition">
+            <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" data-track="area-hero-wa" class="px-6 py-3.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-sm sm:text-base text-center shadow transition">
               💬 إرسال اللوكيشن واتساب GPS
             </a>
           </div>
@@ -463,15 +463,15 @@ def render_geo_article(item: dict, idx: int) -> str:
 
         <div class="lg:col-span-5 space-y-3">
           <div class="rounded-3xl overflow-hidden border border-amber-500/40 shadow-2xl bg-slate-900 aspect-[4/3]">
-            <img src="../assets/images/{item['img']}" alt="ونش إنقاذ {area} — {BRAND_NAME}" width="600" height="450" loading="eager" class="w-full h-full object-cover">
+            <img src="../assets/images/thumbs/{item['img']}" alt="ونش إنقاذ {area} — {BRAND_NAME}" width="560" height="420" loading="eager" fetchpriority="high" class="w-full h-full object-cover">
           </div>
           <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 grid grid-cols-2 gap-3 text-xs">
             <div>
-              <span class="text-slate-400 block">نقطة الارتكاز الأقرب:</span>
+              <span class="text-slate-300 block">نقطة الارتكاز الأقرب:</span>
               <strong class="text-white">{base}</strong>
             </div>
             <div>
-              <span class="text-slate-400 block">الالتزام المالي والزمني:</span>
+              <span class="text-slate-300 block">الالتزام المالي والزمني:</span>
               <strong class="text-emerald-400">{eta} • بدون إكرامية</strong>
             </div>
           </div>
@@ -594,7 +594,7 @@ def render_guide_article(g: dict, idx: int) -> str:
               <span class="article-step-num" aria-hidden="true">0{si+1}</span>
               <div class="relative z-10 space-y-2.5">
                 <div class="flex items-center gap-2.5">
-                  <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-orange-600 to-rescue-600 text-white font-black text-xs shrink-0 shadow">خطوة 0{si+1}</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-orange-700 to-rescue-700 text-white font-black text-xs shrink-0 shadow">خطوة 0{si+1}</span>
                   <h2 class="step-head-txt text-lg sm:text-xl font-black">{stitle}</h2>
                 </div>
                 <p class="step-body-txt text-xs sm:text-sm leading-relaxed font-medium">{sbody}</p>
@@ -657,7 +657,7 @@ def render_guide_article(g: dict, idx: int) -> str:
         "mainEntityOfPage": page_url,
     }
 
-    return f"""{get_head(title, desc, page_url, depth=1, og_image=img_url)}
+    return f"""{get_head(title, desc, page_url, depth=1, preload_lcp=f"assets/images/thumbs/{g['img']}", og_image=img_url)}
   {generate_local_business_schema(g['h1'], desc, page_url, extra_nodes=[article_schema])}
   {generate_breadcrumb_schema([("الرئيسية", f"{DOMAIN}/"), ("مدونة ودليل الإنقاذ", f"{DOMAIN}/blog/"), (g['h1'], page_url)])}
   {generate_faq_schema(g['faqs'])}
@@ -678,12 +678,12 @@ def render_guide_article(g: dict, idx: int) -> str:
           <p class="text-slate-200 text-sm sm:text-base leading-loose">{g['lead']}</p>
           <div class="flex flex-wrap gap-3 pt-1">
             <a href="tel:{PHONE}" data-track="guide-hero-call" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-rescue-600 to-amber-500 text-white font-black text-sm shadow">📞 طوارئ 24 ساعة: <span dir="ltr">{PHONE_DISPLAY}</span></a>
-            <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" data-track="guide-hero-wa" class="px-6 py-3 rounded-2xl bg-emerald-600 text-white font-black text-sm shadow">💬 واتساب GPS الآن</a>
+            <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" data-track="guide-hero-wa" class="px-6 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-sm shadow">💬 واتساب GPS الآن</a>
           </div>
         </div>
         <div class="lg:col-span-5">
           <div class="rounded-3xl overflow-hidden border border-amber-500/30 shadow-xl aspect-[4/3] bg-slate-900">
-            <img src="../assets/images/{g['img']}" alt="{g['h1']} — {BRAND_NAME}" width="600" height="450" loading="eager" class="w-full h-full object-cover">
+            <img src="../assets/images/thumbs/{g['img']}" alt="{g['h1']} — {BRAND_NAME}" width="560" height="420" loading="eager" fetchpriority="high" class="w-full h-full object-cover">
           </div>
         </div>
       </div>
@@ -724,7 +724,7 @@ def render_guide_article(g: dict, idx: int) -> str:
         </div>
         <div class="flex items-center gap-2.5 shrink-0">
           <a href="tel:{PHONE}" class="px-5 py-3 rounded-xl bg-gradient-to-r from-rescue-600 to-amber-500 text-white font-black text-sm">📞 <span dir="ltr">{PHONE_DISPLAY}</span></a>
-          <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-emerald-600 text-white font-black text-sm">💬 واتساب</a>
+          <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-sm">💬 واتساب</a>
         </div>
       </div>
 
@@ -770,7 +770,7 @@ def build_coverage_and_blog_indexes(geo_items, guide_items):
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-1.5">
                       <span class="text-[11px] font-black text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">{it['eta']}</span>
-                      <span class="text-[11px] text-slate-400 font-bold">24 ساعة</span>
+                      <span class="text-[11px] text-slate-600 font-bold">24 ساعة</span>
                     </div>
                     <h3 class="text-sm sm:text-base font-black text-slate-900 group-hover:text-rescue-700 transition">ونش إنقاذ {it['area']}</h3>
                     <p class="text-xs text-slate-600 mt-1 line-clamp-2">{it['hero_note']}</p>
@@ -828,7 +828,7 @@ def build_coverage_and_blog_indexes(geo_items, guide_items):
         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
           <a href="tel:{PHONE}" class="px-5 py-3 rounded-xl bg-gradient-to-r from-rescue-600 to-amber-500 text-white font-black text-xs sm:text-sm">📞 <span dir="ltr">{PHONE_DISPLAY}</span></a>
           <a href="tel:{PHONE_ALT}" class="px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs" dir="ltr">📱 {PHONE_ALT}</a>
-          <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-emerald-600 text-white font-black text-xs">💬 واتساب GPS</a>
+          <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs">💬 واتساب GPS</a>
         </div>
       </div>
     </div>
@@ -926,7 +926,7 @@ def build_coverage_and_blog_indexes(geo_items, guide_items):
         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
           <a href="tel:{PHONE}" class="px-5 py-3 rounded-xl bg-gradient-to-r from-rescue-600 to-amber-500 text-white font-black text-xs sm:text-sm">📞 <span dir="ltr">{PHONE_DISPLAY}</span></a>
           <a href="tel:{PHONE_ALT}" class="px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs" dir="ltr">📱 {PHONE_ALT}</a>
-          <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-emerald-600 text-white font-black text-xs">💬 واتساب GPS</a>
+          <a href="{WHATSAPP_LINK}" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs">💬 واتساب GPS</a>
         </div>
       </div>
     </div>

@@ -36,19 +36,31 @@
   <link rel="apple-touch-icon" href="assets/images/logo_sm.png">
   <meta name="theme-color" content="#182234">
 
-  <!-- Fonts & Compiled CSS -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="preload" as="style" href="assets/css/styles.min.css?v=20261223c">
-  <link rel="stylesheet" href="assets/css/styles.min.css?v=20261223c">
-  
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-K723JPQV');</script>
+  <!-- Preload Self-Hosted Cairo Variable WOFF2 + Inline Fonts & CSS -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cairo-arabic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/cairo-latin.woff2" crossorigin>
+  <style>@font-face{font-family:'Cairo';font-style:normal;font-weight:400 900;font-display:optional;src:url(assets/fonts/cairo-arabic.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC7,U+10EC9-10EEE,U+10EF0-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}@font-face{font-family:'Cairo';font-style:normal;font-weight:400 900;font-display:optional;src:url(assets/fonts/cairo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+  <link rel="preload" as="style" href="assets/css/styles.min.css?v=20261224b">
+  <link rel="stylesheet" href="assets/css/styles.min.css?v=20261224b">
+
+  <!-- Interaction-Deferred Google Tag Manager (Preserves DataLayer from t=0) -->
+  <script>
+    window.dataLayer=window.dataLayer||[];
+    (function(){
+      var loaded=false;
+      function loadGTM(){
+        if(loaded)return;loaded=true;
+        window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+        var f=document.getElementsByTagName('script')[0],j=document.createElement('script');
+        j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=GTM-K723JPQV';
+        f.parentNode.insertBefore(j,f);
+      }
+      ['pointerdown','touchstart','keydown','scroll','mousemove'].forEach(function(ev){
+        window.addEventListener(ev,loadGTM,{once:true,passive:true});
+      });
+      window.addEventListener('load',function(){setTimeout(loadGTM,8000);},{once:true});
+    })();
+  </script>
 </head>
   <script type="application/ld+json">
 {
@@ -269,7 +281,7 @@
   </div>
 
   <!-- Sticky Steel-Slate Navigation with Mobile & Tablet Burger Menu -->
-  <header class="sticky top-0 z-40 bg-[#182234]/95 backdrop-blur-md border-b border-slate-700/80 shadow-lg">
+  <header class="sticky top-0 z-40 bg-[#182234] border-b border-slate-700/80 shadow-lg">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
         <!-- Mobile Burger Menu Button -->
@@ -280,7 +292,7 @@
         </button>
 
         <a href="/" class="flex items-center gap-2 group min-w-0">
-          <img src="assets/images/logo_sm.png" alt="شعار أوناش إنقاذ أولاد حجازي" width="44" height="44" class="w-9 h-9 md:w-11 md:h-11 rounded-full border-2 border-amber-400 shadow shrink-0 group-hover:scale-105 transition-transform">
+          <img src="assets/images/logo_sm.webp" alt="شعار أوناش إنقاذ أولاد حجازي" width="44" height="44" class="w-9 h-9 md:w-11 md:h-11 rounded-full border-2 border-amber-400 shadow shrink-0 group-hover:scale-105 transition-transform">
           <div class="min-w-0">
             <div class="text-[13px] sm:text-lg md:text-xl font-black text-white leading-normal whitespace-nowrap">
               <span class="sm:hidden">ونش</span><span class="hidden sm:inline">أوناش إنقاذ</span> <span class="hero-mixed-word">أولاد حجازي</span>
@@ -295,7 +307,7 @@
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
-        <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-xl font-bold text-xs whitespace-nowrap shadow transition">
+        <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white px-3 py-2 rounded-xl font-bold text-xs whitespace-nowrap shadow transition">
           <span>واتساب GPS</span>
         </a>
         <a href="tel:01032194206" data-track="header-call" class="btn-shimmer inline-flex items-center gap-1.5 bg-gradient-to-r from-rescue-600 to-amber-500 hover:brightness-110 text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl font-black text-xs sm:text-sm whitespace-nowrap shadow-md transition">
@@ -307,12 +319,12 @@
   </header>
 
   <!-- Mobile Slide-Out Navigation Drawer -->
-  <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-[60] opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden" aria-hidden="true"></div>
+  <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-black/75 z-[60] opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden" aria-hidden="true"></div>
   <aside id="mobile-drawer" role="dialog" aria-modal="true" aria-label="قائمة التنقل على الموبايل" class="fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-[#182234] border-l-2 border-amber-500/60 z-[70] translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between overflow-y-auto p-5 pb-8 lg:hidden">
     <div class="space-y-5">
       <div class="flex items-center justify-between border-b border-slate-800 pb-4">
         <div class="flex items-center gap-2.5">
-          <img src="assets/images/logo_sm.png" alt="شعار أوناش إنقاذ أولاد حجازي" width="38" height="38" class="w-9 h-9 rounded-full border border-amber-400">
+          <img src="assets/images/logo_sm.webp" alt="شعار أوناش إنقاذ أولاد حجازي" width="38" height="38" class="w-9 h-9 rounded-full border border-amber-400">
           <div>
             <strong class="text-sm font-black text-white block">أولاد حجازي للإنقاذ</strong>
             <span class="text-[11px] text-amber-400 font-bold">طوارئ 24 ساعة بالعبور ومصر</span>
@@ -336,7 +348,7 @@
       <a href="tel:01283038303" data-track="drawer-call-2" class="block w-full py-2.5 px-4 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs text-center">
         📱 الخط البديل: <span dir="ltr">01283038303</span>
       </a>
-      <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" data-track="drawer-wa" class="block w-full py-2.5 px-4 rounded-xl bg-emerald-600 text-white font-black text-xs text-center">
+      <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" data-track="drawer-wa" class="block w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs text-center">
         💬 إرسال اللوكيشن GPS واتساب
       </a>
     </div>
@@ -362,12 +374,12 @@
         <article id="private-cars" class="card-light rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center scroll-mt-24">
           
           <div class="lg:col-span-4 rounded-2xl overflow-hidden bg-slate-900 aspect-[16/10] lg:aspect-[4/3]">
-            <img src="assets/images/hegazy_lamborghini_night.webp" alt="إنقاذ سيارات الملاكي والفاخرة والكهربائية - أوناش أولاد حجازي" width="600" height="450" loading="lazy" class="w-full h-full object-cover">
+            <img src="assets/images/thumbs/hegazy_lamborghini_night.webp" alt="إنقاذ سيارات الملاكي والفاخرة والكهربائية - أوناش أولاد حجازي" width="560" height="420" loading="lazy" class="w-full h-full object-cover">
           </div>
           <div class="lg:col-span-5 space-y-3">
             <h2 class="text-xl sm:text-2xl font-black text-slate-900">إنقاذ سيارات الملاكي والفاخرة والكهربائية</h2>
             <p class="text-slate-600 text-sm leading-relaxed">خدمة متخصصة للملاكي، الهاتشباك، الكابريوليه، والسيارات الكهربائية والسبور ذات الخلوص المنخفض باستخدام سطحة هيدروليكية تنزل كاملة حتى الأرض.</p>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>طبلية هيدروليكية مسطحة كاملة النزول</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>أربطة إطارات مطاطية دون مس الشاسيه</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>حماية إكصدامات بورش وكوبرا ومرسيدس وBMW</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>توصيل مباشر لمراكز الخدمة والتوكيلات</span></li></ul>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>طبلية هيدروليكية مسطحة كاملة النزول</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>أربطة إطارات مطاطية دون مس الشاسيه</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>حماية إكصدامات بورش وكوبرا ومرسيدس وBMW</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>توصيل مباشر لمراكز الخدمة والتوكيلات</span></li></ul>
             <div class="pt-1">
               <a href="/blog/vip-zero-car-transport.html" class="inline-flex items-center gap-1.5 text-xs font-black text-amber-700 hover:text-rescue-700 underline">نقل السيارات الزيرو والفاخرة ←</a>
             </div>
@@ -384,12 +396,12 @@
         <article id="highways" class="card-light rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center scroll-mt-24">
           
           <div class="lg:col-span-4 rounded-2xl overflow-hidden bg-slate-900 aspect-[16/10] lg:aspect-[4/3]">
-            <img src="assets/images/hegazy_highway_isuzu_patrol.webp" alt="إنقاذ الطرق السريعة والدفع الرباعي SUV - أوناش أولاد حجازي" width="600" height="450" loading="lazy" class="w-full h-full object-cover">
+            <img src="assets/images/thumbs/hegazy_highway_isuzu_patrol.webp" alt="إنقاذ الطرق السريعة والدفع الرباعي SUV - أوناش أولاد حجازي" width="560" height="420" loading="lazy" class="w-full h-full object-cover">
           </div>
           <div class="lg:col-span-5 space-y-3">
             <h2 class="text-xl sm:text-2xl font-black text-slate-900">إنقاذ الطرق السريعة والدفع الرباعي SUV</h2>
             <p class="text-slate-600 text-sm leading-relaxed">تمركز 24 ساعة عند مداخل الدائري وطريق الإسماعيلية والسويس والقطامية لتأمين السيارات المعطلة ليلاً وإخلائها خلال 8 إلى 12 دقيقة قبل الازدحام أو الغرامات.</p>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>سحب سيارات الدفع الرباعي والـ SUV الثقيلة</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>فلاشرات وإشارات تحذير ليلية معتمدة</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>خبرة بمداخل ومخارج الدائري والأوسطي</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>نقل آمن لأقرب محطة أو توكيل</span></li></ul>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>سحب سيارات الدفع الرباعي والـ SUV الثقيلة</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>فلاشرات وإشارات تحذير ليلية معتمدة</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>خبرة بمداخل ومخارج الدائري والأوسطي</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>نقل آمن لأقرب محطة أو توكيل</span></li></ul>
             <div class="pt-1">
               <a href="/blog/winch-daeri-cairo.html" class="inline-flex items-center gap-1.5 text-xs font-black text-amber-700 hover:text-rescue-700 underline">ونش إنقاذ الطريق الدائري ←</a>
             </div>
@@ -406,12 +418,12 @@
         <article id="accidents" class="card-light rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center scroll-mt-24">
           
           <div class="lg:col-span-4 rounded-2xl overflow-hidden bg-slate-900 aspect-[16/10] lg:aspect-[4/3]">
-            <img src="assets/images/hegazy_orange_truck_porsche.webp" alt="إنقاذ سيارات الحوادث والانقلاب والطوارئ - أوناش أولاد حجازي" width="600" height="450" loading="lazy" class="w-full h-full object-cover">
+            <img src="assets/images/thumbs/hegazy_orange_truck_porsche.webp" alt="إنقاذ سيارات الحوادث والانقلاب والطوارئ - أوناش أولاد حجازي" width="560" height="420" loading="lazy" class="w-full h-full object-cover">
           </div>
           <div class="lg:col-span-5 space-y-3">
             <h2 class="text-xl sm:text-2xl font-black text-slate-900">إنقاذ سيارات الحوادث والانقلاب والطوارئ</h2>
             <p class="text-slate-600 text-sm leading-relaxed">تجهيز ميداني متكامل لسحب السيارات المتضررة من التصادمات أو السقوط الجانبي أو كسر المقصات باستخدام واير سحب هيدروليكي وبكرات توجيه.</p>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>واير هيدروليكي لسحب السيارات المتعطلة عن الحركة</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>زلاجات عجلات مخصصة للأعطال الكاملة للفتيس</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>التعامل الهادئ في مواقع الحوادث والتأمين</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>تقارير ومرافقة لسيارات شركات التأمين</span></li></ul>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>واير هيدروليكي لسحب السيارات المتعطلة عن الحركة</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>زلاجات عجلات مخصصة للأعطال الكاملة للفتيس</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>التعامل الهادئ في مواقع الحوادث والتأمين</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>تقارير ومرافقة لسيارات شركات التأمين</span></li></ul>
             <div class="pt-1">
               <a href="/blog/car-accident-insurance-towing.html" class="inline-flex items-center gap-1.5 text-xs font-black text-amber-700 hover:text-rescue-700 underline">دليل التعامل مع الحوادث والتأمين ←</a>
             </div>
@@ -428,12 +440,12 @@
         <article id="heavy-machinery" class="card-light rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center scroll-mt-24">
           <span id="heavy" class="sr-only"></span>
           <div class="lg:col-span-4 rounded-2xl overflow-hidden bg-slate-900 aspect-[16/10] lg:aspect-[4/3]">
-            <img src="assets/images/hegazy_red_truck_branding.webp" alt="نقل اللوادر والكلاركات والمعدات الإنشائية - أوناش أولاد حجازي" width="600" height="450" loading="lazy" class="w-full h-full object-cover">
+            <img src="assets/images/thumbs/hegazy_red_truck_branding.webp" alt="نقل اللوادر والكلاركات والمعدات الإنشائية - أوناش أولاد حجازي" width="560" height="420" loading="lazy" class="w-full h-full object-cover">
           </div>
           <div class="lg:col-span-5 space-y-3">
             <h2 class="text-xl sm:text-2xl font-black text-slate-900">نقل اللوادر والكلاركات والمعدات الإنشائية</h2>
             <p class="text-slate-600 text-sm leading-relaxed">تغطية خاصة للمنطقة الصناعية بالعبور والعاشر من رمضان وبدر والعاصمة الإدارية لنقل الكلاركات والبوب كات ولوادر كاتربيلر بحمولات حتى 15 طن.</p>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>طبالي صلب مقواة للأوزان الثقيلة حتى 15 طن</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>تثبيت رباعي بجنازير ومشدات Ratchet معتمدة</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>خدمة لمصانع العبور وبدر والعاشر والشروق</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>وصول سريع لمواقع المشروعات والإنشاءات</span></li></ul>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>طبالي صلب مقواة للأوزان الثقيلة حتى 15 طن</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>تثبيت رباعي بجنازير ومشدات Ratchet معتمدة</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>خدمة لمصانع العبور وبدر والعاشر والشروق</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>وصول سريع لمواقع المشروعات والإنشاءات</span></li></ul>
             <div class="pt-1">
               <a href="/blog/winch-obour-industrial-zone.html" class="inline-flex items-center gap-1.5 text-xs font-black text-amber-700 hover:text-rescue-700 underline">ونش المنطقة الصناعية بالعبور ←</a>
             </div>
@@ -450,12 +462,12 @@
         <article id="underground" class="card-light rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center scroll-mt-24">
           
           <div class="lg:col-span-4 rounded-2xl overflow-hidden bg-slate-900 aspect-[16/10] lg:aspect-[4/3]">
-            <img src="assets/images/hegazy_cupra_rear.webp" alt="سحب السيارات من الجراجات والبدرومات الضيقة - أوناش أولاد حجازي" width="600" height="450" loading="lazy" class="w-full h-full object-cover">
+            <img src="assets/images/thumbs/hegazy_cupra_rear.webp" alt="سحب السيارات من الجراجات والبدرومات الضيقة - أوناش أولاد حجازي" width="560" height="420" loading="lazy" class="w-full h-full object-cover">
           </div>
           <div class="lg:col-span-5 space-y-3">
             <h2 class="text-xl sm:text-2xl font-black text-slate-900">سحب السيارات من الجراجات والبدرومات الضيقة</h2>
             <p class="text-slate-600 text-sm leading-relaxed">أوناش ومعدات سحب مدمجة الارتفاع مخصصة لاستخراج السيارات العالقة في جراجات المولات أو العقارات السكنية ذات المنحدرات الحادة وسقف البدروم المنخفض.</p>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>ارتفاع مدمج مناسب لبوابات الجراجات السفلية</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>سحب دون خدش سقف أو مرايا السيارة</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>التعامل مع قفل الجير الأوتوماتيك في المنحدرات</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>تواجد فوري حول العبور والتجمع ومدينة نصر</span></li></ul>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>ارتفاع مدمج مناسب لبوابات الجراجات السفلية</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>سحب دون خدش سقف أو مرايا السيارة</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>التعامل مع قفل الجير الأوتوماتيك في المنحدرات</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>تواجد فوري حول العبور والتجمع ومدينة نصر</span></li></ul>
             <div class="pt-1">
               <a href="/blog/basement-garage-car-recovery.html" class="inline-flex items-center gap-1.5 text-xs font-black text-amber-700 hover:text-rescue-700 underline">دليل استخراج سيارات الجراجات ←</a>
             </div>
@@ -472,12 +484,12 @@
         <article id="commercial-pickups" class="card-light rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center scroll-mt-24">
           
           <div class="lg:col-span-4 rounded-2xl overflow-hidden bg-slate-900 aspect-[16/10] lg:aspect-[4/3]">
-            <img src="assets/images/hegazy_night_commercial_pickup.webp" alt="إنقاذ سيارات النقل التجاري والجامبو بحمولتها - أوناش أولاد حجازي" width="600" height="450" loading="lazy" class="w-full h-full object-cover">
+            <img src="assets/images/thumbs/hegazy_night_commercial_pickup.webp" alt="إنقاذ سيارات النقل التجاري والجامبو بحمولتها - أوناش أولاد حجازي" width="560" height="420" loading="lazy" class="w-full h-full object-cover">
           </div>
           <div class="lg:col-span-5 space-y-3">
             <h2 class="text-xl sm:text-2xl font-black text-slate-900">إنقاذ سيارات النقل التجاري والجامبو بحمولتها</h2>
             <p class="text-slate-600 text-sm leading-relaxed">نسحب سيارات الربع نقل والدبابة والجامبو المحملة بالبضائع أو المواد الغذائية دون تفريغ الشحنة على الطريق السريع حفاظاً على البضاعة والوقت.</p>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>سحب السيارة بكامل حمولتها دون تفريغ</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>شبكات وأحزمة تأمين إضافية للصناديق</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>إنارة محيطية واضحة لحماية الحمولة ليلاً</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>نقل لمخازن العبور وسوق العبور والسلام</span></li></ul>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>سحب السيارة بكامل حمولتها دون تفريغ</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>شبكات وأحزمة تأمين إضافية للصناديق</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>إنارة محيطية واضحة لحماية الحمولة ليلاً</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>نقل لمخازن العبور وسوق العبور والسلام</span></li></ul>
             <div class="pt-1">
               <a href="/blog/winch-salam-herfeyein-nahda.html" class="inline-flex items-center gap-1.5 text-xs font-black text-amber-700 hover:text-rescue-700 underline">ونش السلام والحرفيين وسوق العبور ←</a>
             </div>
@@ -494,12 +506,12 @@
         <article id="semi-trucks" class="card-light rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center scroll-mt-24">
           
           <div class="lg:col-span-4 rounded-2xl overflow-hidden bg-slate-900 aspect-[16/10] lg:aspect-[4/3]">
-            <img src="assets/images/hegazy_scania_truck_head.webp" alt="سحب رؤوس التريلات والسيارات الثقيلة - أوناش أولاد حجازي" width="600" height="450" loading="lazy" class="w-full h-full object-cover">
+            <img src="assets/images/thumbs/hegazy_scania_truck_head.webp" alt="سحب رؤوس التريلات والسيارات الثقيلة - أوناش أولاد حجازي" width="560" height="420" loading="lazy" class="w-full h-full object-cover">
           </div>
           <div class="lg:col-span-5 space-y-3">
             <h2 class="text-xl sm:text-2xl font-black text-slate-900">سحب رؤوس التريلات والسيارات الثقيلة</h2>
             <p class="text-slate-600 text-sm leading-relaxed">وحدات دعم قوية لنقل رؤوس الجرارات والمقطورات الخفيفة والأتوبيسات السياحية والسيارات ذات القاعدة الطويلة على محاور النقل الرئيسية.</p>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>قدرة شد وجر فائقة لرؤوس الجرارات</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>قضبان تثبيت وتأمين إطارات مزدوجة</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>تغطية طريق الإسماعيلية والسويس والصحراوي</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>نقل إلى الورش المتخصصة في الحرفيين والعاشر</span></li></ul>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>قدرة شد وجر فائقة لرؤوس الجرارات</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>قضبان تثبيت وتأمين إطارات مزدوجة</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>تغطية طريق الإسماعيلية والسويس والصحراوي</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>نقل إلى الورش المتخصصة في الحرفيين والعاشر</span></li></ul>
             <div class="pt-1">
               <a href="/blog/winch-ismailia-desert-road.html" class="inline-flex items-center gap-1.5 text-xs font-black text-amber-700 hover:text-rescue-700 underline">ونش طريق الإسماعيلية الصحراوي ←</a>
             </div>
@@ -516,12 +528,12 @@
         <article id="caravans" class="card-light rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center scroll-mt-24">
           
           <div class="lg:col-span-4 rounded-2xl overflow-hidden bg-slate-900 aspect-[16/10] lg:aspect-[4/3]">
-            <img src="assets/images/hegazy_caravan_transport.webp" alt="نقل الكرفانات والمكاتب المتنقلة والحاويات - أوناش أولاد حجازي" width="600" height="450" loading="lazy" class="w-full h-full object-cover">
+            <img src="assets/images/thumbs/hegazy_caravan_transport.webp" alt="نقل الكرفانات والمكاتب المتنقلة والحاويات - أوناش أولاد حجازي" width="560" height="420" loading="lazy" class="w-full h-full object-cover">
           </div>
           <div class="lg:col-span-5 space-y-3">
             <h2 class="text-xl sm:text-2xl font-black text-slate-900">نقل الكرفانات والمكاتب المتنقلة والحاويات</h2>
             <p class="text-slate-600 text-sm leading-relaxed">نقل الكرفانات السكنية والسياحية وغرف المكاتب الميدانية للمشروعات العمرانية الجديدة مع ضبط توزيع الأوزان والارتفاعات تحت الكباري.</p>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>طبالي طويلة ومسارات شحن مدروسة الارتفاع</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>تثبيت مزدوج يمنع الاهتزاز أثناء السير</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>شحن بين العبور والعاصمة والساحل والسخنة</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>مواعيد دقيقة لمواقع المقاولات والقرى</span></li></ul>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>طبالي طويلة ومسارات شحن مدروسة الارتفاع</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>تثبيت مزدوج يمنع الاهتزاز أثناء السير</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>شحن بين العبور والعاصمة والساحل والسخنة</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>مواعيد دقيقة لمواقع المقاولات والقرى</span></li></ul>
             <div class="pt-1">
               <a href="/blog/forklift-bobcat-caravan-transport.html" class="inline-flex items-center gap-1.5 text-xs font-black text-amber-700 hover:text-rescue-700 underline">نقل الكرفانات ومعدات المواقع ←</a>
             </div>
@@ -538,12 +550,12 @@
         <article id="golf-carts" class="card-light rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center scroll-mt-24">
           
           <div class="lg:col-span-4 rounded-2xl overflow-hidden bg-slate-900 aspect-[16/10] lg:aspect-[4/3]">
-            <img src="assets/images/hegazy_golf_carts_transport.webp" alt="نقل عربات الجولف كارت (Golf Carts) والملاعب - أوناش أولاد حجازي" width="600" height="450" loading="lazy" class="w-full h-full object-cover">
+            <img src="assets/images/thumbs/hegazy_golf_carts_transport.webp" alt="نقل عربات الجولف كارت (Golf Carts) والملاعب - أوناش أولاد حجازي" width="560" height="420" loading="lazy" class="w-full h-full object-cover">
           </div>
           <div class="lg:col-span-5 space-y-3">
             <h2 class="text-xl sm:text-2xl font-black text-slate-900">نقل عربات الجولف كارت (Golf Carts) والملاعب</h2>
             <p class="text-slate-600 text-sm leading-relaxed">نقل عربة واحدة أو شحنة متعددة من عربات الجولف كارت إلى جولف سيتي ومدينتي والرحاب والعين السخنة والساحل الشمالي بأربطة ناعمة تحمي الفيبر والبطاريات.</p>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>تحميل عربة أو عدة عربات في رحلة واحدة</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>حماية فائقة للهياكل المصنوعة من الفيبر جلاس</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>ربط ناعم غير معدني للعجلات والمحاور</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>خدمة خاصة للكمبوندات والنوادي والمنتجعات</span></li></ul>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>تحميل عربة أو عدة عربات في رحلة واحدة</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>حماية فائقة للهياكل المصنوعة من الفيبر جلاس</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>ربط ناعم غير معدني للعجلات والمحاور</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>خدمة خاصة للكمبوندات والنوادي والمنتجعات</span></li></ul>
             <div class="pt-1">
               <a href="/blog/golf-cart-food-truck-towing.html" class="inline-flex items-center gap-1.5 text-xs font-black text-amber-700 hover:text-rescue-700 underline">نقل الجولف كارت والفود تراك ←</a>
             </div>
@@ -560,12 +572,12 @@
         <article id="food-trucks" class="card-light rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center scroll-mt-24">
           
           <div class="lg:col-span-4 rounded-2xl overflow-hidden bg-slate-900 aspect-[16/10] lg:aspect-[4/3]">
-            <img src="assets/images/hegazy_food_truck_transport.webp" alt="نقل الفود تراك وعربات المشروبات والمطاعم - أوناش أولاد حجازي" width="600" height="450" loading="lazy" class="w-full h-full object-cover">
+            <img src="assets/images/thumbs/hegazy_food_truck_transport.webp" alt="نقل الفود تراك وعربات المشروبات والمطاعم - أوناش أولاد حجازي" width="560" height="420" loading="lazy" class="w-full h-full object-cover">
           </div>
           <div class="lg:col-span-5 space-y-3">
             <h2 class="text-xl sm:text-2xl font-black text-slate-900">نقل الفود تراك وعربات المشروبات والمطاعم</h2>
             <p class="text-slate-600 text-sm leading-relaxed">تحميل ونقل عربات الطعام والمقاهي المتنقلة بكامل معداتها ومحتوياتها بزاوية تحميل متوازنة تحفظ الزجاج ومعدات المطبخ الداخلي.</p>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>تحميل متزن يحفظ التجهيزات والأرفف الداخلية</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>توصيل للمعارض والمولات والفعاليات بالعبور</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>مرافقة فنية للتثبيت عند نقطة البيع الجديدة</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>سعر اقتصادي للشحنات الدورية والافتتاحات</span></li></ul>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>تحميل متزن يحفظ التجهيزات والأرفف الداخلية</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>توصيل للمعارض والمولات والفعاليات بالعبور</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>مرافقة فنية للتثبيت عند نقطة البيع الجديدة</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>سعر اقتصادي للشحنات الدورية والافتتاحات</span></li></ul>
             <div class="pt-1">
               <a href="/blog/golf-cart-food-truck-towing.html" class="inline-flex items-center gap-1.5 text-xs font-black text-amber-700 hover:text-rescue-700 underline">تفاصيل نقل الفود تراك ←</a>
             </div>
@@ -582,12 +594,12 @@
         <article id="roadside" class="card-light rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center scroll-mt-24">
           
           <div class="lg:col-span-4 rounded-2xl overflow-hidden bg-slate-900 aspect-[16/10] lg:aspect-[4/3]">
-            <img src="assets/images/hegazy_heavy_equipment_loader.webp" alt="إنقاذ الأعطال السريعة (بطارية، كاوتش، بنزين) - أوناش أولاد حجازي" width="600" height="450" loading="lazy" class="w-full h-full object-cover">
+            <img src="assets/images/thumbs/hegazy_heavy_equipment_loader.webp" alt="إنقاذ الأعطال السريعة (بطارية، كاوتش، بنزين) - أوناش أولاد حجازي" width="560" height="420" loading="lazy" class="w-full h-full object-cover">
           </div>
           <div class="lg:col-span-5 space-y-3">
             <h2 class="text-xl sm:text-2xl font-black text-slate-900">إنقاذ الأعطال السريعة (بطارية، كاوتش، بنزين)</h2>
             <p class="text-slate-600 text-sm leading-relaxed">عندما لا تستدعي الحالة نقلاً بالونش، تصلك وحدة طوارئ سريعة لشحن البطارية أو تبديل الإطار الاحتياطي أو تزويدك بالوقود خلال دقائق.</p>
-            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>شحن بطاريات 12/24 فولت ببطاريات آمنة للكمبيوتر</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>فك وتركيب الإطار المثقوب بمفاتيح عزم حديثة</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>توصيل وقود طوارئ لإنقاذ التوقف المفاجئ</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-black">✓</span><span>تحويل فوري لسطحة هيدروليك عند الحاجة</span></li></ul>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1"><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>شحن بطاريات 12/24 فولت ببطاريات آمنة للكمبيوتر</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>فك وتركيب الإطار المثقوب بمفاتيح عزم حديثة</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>توصيل وقود طوارئ لإنقاذ التوقف المفاجئ</span></li><li class="flex items-center gap-2 text-xs sm:text-sm text-slate-700"><span class="text-emerald-700 font-black">✓</span><span>تحويل فوري لسطحة هيدروليك عند الحاجة</span></li></ul>
             <div class="pt-1">
               <a href="/blog/tire-blowout-highway-guide.html" class="inline-flex items-center gap-1.5 text-xs font-black text-amber-700 hover:text-rescue-700 underline">دليل أعطال الإطارات والبطارية ←</a>
             </div>
@@ -674,13 +686,13 @@
       <!-- Brand NAP -->
       <div class="space-y-3">
         <div class="flex items-center gap-2.5">
-          <img src="assets/images/logo_sm.png" alt="شعار أوناش إنقاذ أولاد حجازي" width="44" height="44" class="w-11 h-11 rounded-full border border-amber-400">
+          <img src="assets/images/logo_sm.webp" alt="شعار أوناش إنقاذ أولاد حجازي" width="44" height="44" class="w-11 h-11 rounded-full border border-amber-400">
           <span class="text-lg font-black text-white">أوناش إنقاذ <span class="text-amber-400">أولاد حجازي</span></span>
         </div>
         <p class="text-xs leading-relaxed text-slate-300">
           منظومة الإنقاذ السريع وسحب السيارات بأوناش هيدروليكية حديثة منذ 2012. ارتكازنا الرئيسي أمام كارفور العبور على تقاطع الدائري وطريق الإسماعيلية لخدمة شرق القاهرة وكافة محافظات مصر 24 ساعة بدون إكرامية.
         </p>
-        <div class="text-xs text-slate-400">
+        <div class="text-xs text-slate-300">
           📍 كارفور العبور - جولف سيتي مول، تقاطع الدائري والإسماعيلية
         </div>
       </div>
@@ -732,19 +744,19 @@
       </div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-5 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-300">
       <div>© 2026 أوناش إنقاذ أولاد حجازي — جميع الحقوق محفوظة.</div>
       <div>تغطية فورية من العبور إلى كافة أنحاء مصر خلال 24 ساعة.</div>
     </div>
   </footer>
 
   <!-- Unified Flush Mobile Bottom Emergency Dock (Zero Gap Peek) -->
-  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-[#182234]/98 backdrop-blur-xl border-t-2 border-amber-500/85 px-2.5 py-2 shadow-[0_-8px_24px_rgba(15,23,42,0.25)]">
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-[#182234] border-t-2 border-amber-500/85 px-2.5 py-2 shadow-[0_-8px_24px_rgba(15,23,42,0.25)]">
     <div class="max-w-xl mx-auto grid grid-cols-3 gap-2 text-center">
       <a href="tel:01032194206" data-track="sticky-call-1" class="bg-gradient-to-r from-rescue-600 to-amber-500 text-white py-2.5 px-1.5 rounded-xl font-black text-[11px] whitespace-nowrap flex items-center justify-center gap-1 min-h-[44px] shadow">
         <span>📞</span><span>اتصال فوري</span>
       </a>
-      <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" data-track="sticky-whatsapp" class="bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 px-1.5 rounded-xl font-black text-[11px] whitespace-nowrap flex items-center justify-center gap-1 min-h-[44px] shadow">
+      <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" data-track="sticky-whatsapp" class="bg-emerald-700 hover:bg-emerald-800 text-white py-2.5 px-1.5 rounded-xl font-black text-[11px] whitespace-nowrap flex items-center justify-center gap-1 min-h-[44px] shadow">
         <span>💬</span><span>واتساب GPS</span>
       </a>
       <a href="tel:01283038303" data-track="sticky-call-2" class="bg-slate-800 border border-slate-600 text-slate-100 py-2.5 px-1.5 rounded-xl font-bold text-[11px] whitespace-nowrap flex items-center justify-center gap-1 min-h-[44px]">
@@ -754,12 +766,12 @@
   </div>
 
   <!-- Desktop Sleek Combined Emergency Dock -->
-  <div class="hidden md:inline-flex fixed bottom-5 left-5 z-40 items-center rounded-full bg-[#182234]/95 backdrop-blur-md border border-amber-400/50 p-1 shadow-xl">
-    <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" aria-label="إرسال موقعك عبر واتساب" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-full font-black text-xs transition">
+  <div class="hidden md:inline-flex fixed bottom-5 left-5 z-40 items-center rounded-full bg-[#182234]/95 border border-amber-400/50 p-1 shadow-xl">
+    <a href="https://wa.me/201032194206?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6!%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%88%D9%86%D8%B4%20%D8%A5%D9%86%D9%82%D8%A7%D8%B0%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%81%D9%88%D8%B1%D8%A7%D9%8B%D8%8C%20%D9%85%D9%88%D9%82%D8%B9%D9%8A%20%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A:%20" target="_blank" rel="noopener noreferrer" aria-label="واتساب GPS - إرسال موقعك" class="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2 rounded-full font-black text-xs transition">
       <span>💬</span>
       <span>واتساب GPS</span>
     </a>
-    <a href="tel:01032194206" data-track="desktop-dock-call" aria-label="اتصال طوارئ مباشر" class="inline-flex items-center gap-1.5 text-amber-300 hover:text-white px-3.5 py-2 rounded-full font-black text-xs transition" dir="ltr">
+    <a href="tel:01032194206" data-track="desktop-dock-call" aria-label="اتصال طوارئ مباشر 01032194206" class="inline-flex items-center gap-1.5 text-amber-300 hover:text-white px-3.5 py-2 rounded-full font-black text-xs transition" dir="ltr">
       <span>📞 01032194206</span>
     </a>
   </div>
@@ -890,8 +902,17 @@
       }, { passive: true });
 
       if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        var targets = document.querySelectorAll('main > section:not(:first-child), main .card-light:not(.blog-card), main article:not(.blog-card)');
-        if(targets.length > 0) {
+        var revealArmed = false;
+        var armReveal = function(){
+          if(revealArmed) return; revealArmed = true;
+          var targets = Array.prototype.slice.call(document.querySelectorAll('main > section:nth-of-type(n+3), main > article > section:nth-of-type(n+2)'));
+          if(!targets.length) return;
+          var vh = window.innerHeight * 0.96;
+          var belowFold = [];
+          for(var idx = 0; idx < targets.length; idx++) {
+            if(targets[idx].getBoundingClientRect().top >= vh) belowFold.push(targets[idx]);
+          }
+          if(!belowFold.length) return;
           document.documentElement.classList.add('reveal-ready');
           var io = new IntersectionObserver(function(entries){
             entries.forEach(function(en){
@@ -901,17 +922,12 @@
               }
             });
           }, { threshold: 0.04, rootMargin: '0px 0px -16px 0px' });
-          targets.forEach(function(el){
-            if(el.offsetParent === null) return;
-            var r = el.getBoundingClientRect();
-            if(r.top < window.innerHeight * 0.96) {
-              el.classList.add('reveal-item', 'is-revealed');
-            } else {
-              el.classList.add('reveal-item');
-              io.observe(el);
-            }
-          });
-        }
+          for(var j = 0; j < belowFold.length; j++) {
+            belowFold[j].classList.add('reveal-item');
+            io.observe(belowFold[j]);
+          }
+        };
+        window.addEventListener('scroll', armReveal, { once: true, passive: true });
       }
     })();
   </script>

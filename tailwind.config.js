@@ -1,14 +1,17 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    "D:/winch-hegazy/**/*.html",
-    "D:/winch-hegazy/scripts/**/*.py"
+    "D:/winch-hegazy/*.html",
+    "D:/winch-hegazy/blog/**/*.html",
+    "D:/winch-hegazy/videos/**/*.html",
+    "D:/winch-hegazy/scripts/build_winch_helpers.py",
+    "D:/winch-hegazy/scripts/build_core_and_videos.py",
+    "D:/winch-hegazy/scripts/build_all_articles_and_indexes.py"
   ],
   theme: {
     extend: {
       fontFamily: {
-        cairo: ['Cairo', 'sans-serif'],
-        tajawal: ['Tajawal', 'sans-serif']
+        cairo: ['Cairo', 'system-ui', 'sans-serif']
       },
       colors: {
         safety: {
