@@ -1,51 +1,48 @@
 # =========================================================================
 # 301 Permanent Redirect Rules: https://awladhegazy.com -> https://winchawladhegazy.com
 # Place at TOP of public_html/.htaccess on awladhegazy.com (Hostinger hPanel)
-# Preserves 100% of link juice & maps all 40 URLs 1-to-1 to exact targets!
+# Uses pure mod_rewrite strictly top-to-bottom so 1-to-1 rules match BEFORE catch-all!
 # =========================================================================
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
-# Exact 1-to-1 Legacy Page -> New Authoritative Page Mapping (301 Permanent)
-Redirect 301 /car-transport/ https://winchawladhegazy.com/blog/car-transport-between-governorates.html
-Redirect 301 /car-transport https://winchawladhegazy.com/blog/car-transport-between-governorates.html
-Redirect 301 /highway-rescue/ https://winchawladhegazy.com/blog/winch-highway-emergency-rescue.html
-Redirect 301 /highway-rescue https://winchawladhegazy.com/blog/winch-highway-emergency-rescue.html
-Redirect 301 /rescue-services/ https://winchawladhegazy.com/services.html
-Redirect 301 /rescue-services https://winchawladhegazy.com/services.html
-Redirect 301 /emergency/ https://winchawladhegazy.com/services.html
-Redirect 301 /emergency https://winchawladhegazy.com/services.html
-Redirect 301 /request-winch/ https://winchawladhegazy.com/contact.html
-Redirect 301 /request-winch https://winchawladhegazy.com/contact.html
-Redirect 301 /winch-haikstep/ https://winchawladhegazy.com/blog/winch-haikstep-road.html
-Redirect 301 /winch-haikstep https://winchawladhegazy.com/blog/winch-haikstep-road.html
-Redirect 301 /winch-gesr-el-suez/ https://winchawladhegazy.com/blog/winch-gesr-el-suez.html
-Redirect 301 /winch-el-nahda/ https://winchawladhegazy.com/blog/winch-salam-herfeyein-nahda.html
-Redirect 301 /winch-el-salam/ https://winchawladhegazy.com/blog/winch-salam-industrial-city.html
-Redirect 301 /winch-ismailia-road/ https://winchawladhegazy.com/blog/winch-ismailia-desert-road.html
-Redirect 301 /winch-matrouh/ https://winchawladhegazy.com/blog/winch-marsa-matrouh.html
-Redirect 301 /winch-sahel/ https://winchawladhegazy.com/blog/winch-sahel-alamein.html
-Redirect 301 /winch-katameya-sokhna/ https://winchawladhegazy.com/blog/winch-katameya-sokhna-road.html
-Redirect 301 /winch-saeed-road/ https://winchawladhegazy.com/blog/winch-saeed-free-highway.html
-Redirect 301 /winch-suez-road/ https://winchawladhegazy.com/blog/winch-suez-desert-road.html
-Redirect 301 /winch-alex-desert/ https://winchawladhegazy.com/blog/winch-masr-alex-desert.html
-Redirect 301 /winch-corniche/ https://winchawladhegazy.com/blog/winch-corniche-el-nile.html
-Redirect 301 /winch-nasr-road/ https://winchawladhegazy.com/blog/winch-nasr-road-axis.html
-Redirect 301 /winch-mosheer/ https://winchawladhegazy.com/blog/winch-moshir-tantawy-axis.html
-Redirect 301 /winch-salah-salem/ https://winchawladhegazy.com/blog/winch-salah-salem-road.html
-Redirect 301 /winch-26-july/ https://winchawladhegazy.com/blog/winch-26-july-axis.html
-Redirect 301 /winch-eklimy/ https://winchawladhegazy.com/blog/winch-regional-ring-road.html
-Redirect 301 /winch-awsaty/ https://winchawladhegazy.com/blog/winch-middle-ring-road.html
-Redirect 301 /winch-daery/ https://winchawladhegazy.com/blog/winch-daeri-cairo.html
-Redirect 301 /rescue-north-coast/ https://winchawladhegazy.com/blog/winch-sahel-alamein.html
-Redirect 301 /rescue-new-cairo/ https://winchawladhegazy.com/blog/winch-tagamoa-new-cairo.html
-Redirect 301 /rescue-nasr-city/ https://winchawladhegazy.com/blog/winch-nasr-city.html
-Redirect 301 /rescue-heliopolis/ https://winchawladhegazy.com/blog/winch-heliopolis-masr-gedida.html
-Redirect 301 /rescue-giza/ https://winchawladhegazy.com/blog/winch-giza-haram.html
-Redirect 301 /rescue-cairo/ https://winchawladhegazy.com/blog/winch-enqaz-cairo.html
-Redirect 301 /rescue-alex-desert/ https://winchawladhegazy.com/blog/winch-masr-alex-desert.html
+# Preserve Let's Encrypt / SSL validation paths
+RewriteRule ^\.well-known/ - [L]
 
-# Arabic UTF-8 Legacy Slugs (Handled safely via RewriteRule)
+# Exact 1-to-1 Legacy Page -> New Authoritative Page Mapping (301 Permanent)
+RewriteRule ^car-transport/?$ https://winchawladhegazy.com/blog/car-transport-between-governorates.html [R=301,L,NC]
+RewriteRule ^highway-rescue/?$ https://winchawladhegazy.com/blog/winch-highway-emergency-rescue.html [R=301,L,NC]
+RewriteRule ^rescue-services/?$ https://winchawladhegazy.com/services.html [R=301,L,NC]
+RewriteRule ^emergency/?$ https://winchawladhegazy.com/services.html [R=301,L,NC]
+RewriteRule ^request-winch/?$ https://winchawladhegazy.com/contact.html [R=301,L,NC]
+RewriteRule ^winch-haikstep/?$ https://winchawladhegazy.com/blog/winch-haikstep-road.html [R=301,L,NC]
+RewriteRule ^winch-gesr-el-suez/?$ https://winchawladhegazy.com/blog/winch-gesr-el-suez.html [R=301,L,NC]
+RewriteRule ^winch-el-nahda/?$ https://winchawladhegazy.com/blog/winch-salam-herfeyein-nahda.html [R=301,L,NC]
+RewriteRule ^winch-el-salam/?$ https://winchawladhegazy.com/blog/winch-salam-industrial-city.html [R=301,L,NC]
+RewriteRule ^winch-ismailia-road/?$ https://winchawladhegazy.com/blog/winch-ismailia-desert-road.html [R=301,L,NC]
+RewriteRule ^winch-matrouh/?$ https://winchawladhegazy.com/blog/winch-marsa-matrouh.html [R=301,L,NC]
+RewriteRule ^winch-sahel/?$ https://winchawladhegazy.com/blog/winch-sahel-alamein.html [R=301,L,NC]
+RewriteRule ^winch-katameya-sokhna/?$ https://winchawladhegazy.com/blog/winch-katameya-sokhna-road.html [R=301,L,NC]
+RewriteRule ^winch-saeed-road/?$ https://winchawladhegazy.com/blog/winch-saeed-free-highway.html [R=301,L,NC]
+RewriteRule ^winch-suez-road/?$ https://winchawladhegazy.com/blog/winch-suez-desert-road.html [R=301,L,NC]
+RewriteRule ^winch-alex-desert/?$ https://winchawladhegazy.com/blog/winch-masr-alex-desert.html [R=301,L,NC]
+RewriteRule ^winch-corniche/?$ https://winchawladhegazy.com/blog/winch-corniche-el-nile.html [R=301,L,NC]
+RewriteRule ^winch-nasr-road/?$ https://winchawladhegazy.com/blog/winch-nasr-road-axis.html [R=301,L,NC]
+RewriteRule ^winch-mosheer/?$ https://winchawladhegazy.com/blog/winch-moshir-tantawy-axis.html [R=301,L,NC]
+RewriteRule ^winch-salah-salem/?$ https://winchawladhegazy.com/blog/winch-salah-salem-road.html [R=301,L,NC]
+RewriteRule ^winch-26-july/?$ https://winchawladhegazy.com/blog/winch-26-july-axis.html [R=301,L,NC]
+RewriteRule ^winch-eklimy/?$ https://winchawladhegazy.com/blog/winch-regional-ring-road.html [R=301,L,NC]
+RewriteRule ^winch-awsaty/?$ https://winchawladhegazy.com/blog/winch-middle-ring-road.html [R=301,L,NC]
+RewriteRule ^winch-daery/?$ https://winchawladhegazy.com/blog/winch-daeri-cairo.html [R=301,L,NC]
+RewriteRule ^rescue-north-coast/?$ https://winchawladhegazy.com/blog/winch-sahel-alamein.html [R=301,L,NC]
+RewriteRule ^rescue-new-cairo/?$ https://winchawladhegazy.com/blog/winch-tagamoa-new-cairo.html [R=301,L,NC]
+RewriteRule ^rescue-nasr-city/?$ https://winchawladhegazy.com/blog/winch-nasr-city.html [R=301,L,NC]
+RewriteRule ^rescue-heliopolis/?$ https://winchawladhegazy.com/blog/winch-heliopolis-masr-gedida.html [R=301,L,NC]
+RewriteRule ^rescue-giza/?$ https://winchawladhegazy.com/blog/winch-giza-haram.html [R=301,L,NC]
+RewriteRule ^rescue-cairo/?$ https://winchawladhegazy.com/blog/winch-enqaz-cairo.html [R=301,L,NC]
+RewriteRule ^rescue-alex-desert/?$ https://winchawladhegazy.com/blog/winch-masr-alex-desert.html [R=301,L,NC]
+
+# Arabic UTF-8 Legacy Slugs
 RewriteRule ^ونش-انقاذ-طريق-الغردقة-سفاجا(-2)?/?$ https://winchawladhegazy.com/blog/winch-hurghada-safaga-highway.html [R=301,L,NC]
 RewriteRule ^ونش-انقاذ-الغردقة-سفاجا/?$ https://winchawladhegazy.com/blog/winch-el-gouna-safaga-marsa-alam.html [R=301,L,NC]
 RewriteRule ^ونش-انقاذ-الطريق-الدائري/?$ https://winchawladhegazy.com/blog/winch-daeri-cairo.html [R=301,L,NC]
@@ -56,5 +53,5 @@ RewriteRule ^ونش-انقاذ-مرسى-مطروح/?$ https://winchawladhegazy.c
 
 # Fallback Catch-All: Redirect Homepage and any residual WordPress URLs cleanly to main domain
 RewriteCond %{HTTP_HOST} ^(www\.)?awladhegazy\.com$ [NC]
-RewriteRule ^(.*)$ https://winchawladhegazy.com/ [R=301,L]
+RewriteRule ^ https://winchawladhegazy.com/ [R=301,L]
 </IfModule>
