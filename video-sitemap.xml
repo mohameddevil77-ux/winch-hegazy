@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://winchawladhegazy.com/videos/caterpillar-loader-transport.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://winchawladhegazy.com/assets/images/poster_caterpillar_loader.webp</video:thumbnail_loc>
+      <video:title>توثيق بالفيديو: تحميل ونقل لودر كاتربيلر CAT 930 للمشروعات</video:title>
+      <video:description>فيديو تحميل ونقل لودر كاتربيلر CAT 930 ومعدات المصانع بأوناش أولاد حجازي الهيدروليكية. اتصل 01032194206 24 ساعة بالعبور والقاهرة لأسرع نقل آمن.</video:description>
+      <video:content_loc>https://winchawladhegazy.com/assets/videos/hegazy_caterpillar_loader_day.mp4</video:content_loc>
+      <video:duration>35</video:duration>
+      <video:publication_date>2026-11-06T20:30:00+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://winchawladhegazy.com/videos/commercial-truck-rescue.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://winchawladhegazy.com/assets/images/poster_commercial_pickup.webp</video:thumbnail_loc>
+      <video:title>توثيق بالفيديو: إنقاذ وسحب سيارة نقل تجاري بحمولتها ليلاً</video:title>
+      <video:description>فيديو إنقاذ شاحنة بضائع محملة ليلاً على الطريق السريع بأوناش أولاد حجازي دون تفريغ الحمولة. اتصل الآن 01032194206 لوصول ونش خلال 10 دقائق 24 ساعة.</video:description>
+      <video:content_loc>https://winchawladhegazy.com/assets/videos/hegazy_commercial_pickup_night.mp4</video:content_loc>
+      <video:duration>40</video:duration>
+      <video:publication_date>2026-11-06T21:00:00+02:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://winchawladhegazy.com/videos/lamborghini-night-rescue.html</loc>
+    <video:video>
+      <video:thumbnail_loc>https://winchawladhegazy.com/assets/images/poster_lamborghini_night.webp</video:thumbnail_loc>
+      <video:title>توثيق بالفيديو: سحب وتأمين سيارة لامبورجيني هوراكان ليلاً</video:title>
+      <video:description>فيديو حقيقي لسحب سيارة لامبورجيني ليلاً بأوناش أولاد حجازي المسطحة في القاهرة بدون خدش أو إكرامية. اتصل 01032194206 24 ساعة لأقرب ونش في 10 دقائق.</video:description>
+      <video:content_loc>https://winchawladhegazy.com/assets/videos/hegazy_lamborghini_vip_night.mp4</video:content_loc>
+      <video:duration>45</video:duration>
+      <video:publication_date>2026-11-06T20:00:00+02:00</video:publication_date>
+    </video:video>
+  </url>
+</urlset>

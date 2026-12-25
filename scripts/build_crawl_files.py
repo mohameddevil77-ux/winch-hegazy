@@ -1,6 +1,9 @@
 import os
+import re
 import json
+import glob
 import sys
+from xml.sax.saxutils import escape as xml_esc
 
 sys.path.append(r"D:\winch-hegazy\scripts")
 from build_winch_helpers import DOMAIN, BRAND_NAME, PHONE, PHONE_ALT, WHATSAPP_LINK, MAPS_URL, LASTMOD_ISO
@@ -93,9 +96,63 @@ Allow: /
 # {DOMAIN}/llms-full.txt
 
 Sitemap: {DOMAIN}/sitemap.xml
+Sitemap: {DOMAIN}/video-sitemap.xml
 """
     with open(os.path.join(BASE_DIR, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(robots)
+
+    # 2b. video-sitemap.xml (from VideoObject schemas inside /videos/*.html)
+    def _iso_to_sec(iso_d: str) -> int:
+        m = re.match(r"PT(?:(\d+)M)?(?:(\d+)S)?", iso_d or "")
+        if not m:
+            return 30
+        mins = int(m.group(1) or 0)
+        secs = int(m.group(2) or 0)
+        return mins * 60 + secs
+
+    vid_entries = []
+    for fp in sorted(glob.glob(os.path.join(BASE_DIR, "videos", "*.html"))):
+        txt = open(fp, encoding="utf-8").read()
+        for blk in re.findall(r"<script[^>]+ld\+json[^>]*>(.*?)</script>", txt, flags=re.S):
+            try:
+                data = json.loads(blk)
+            except Exception:
+                continue
+            nodes = data.get("@graph", []) if isinstance(data, dict) and "@graph" in data else [data]
+            for node in nodes:
+                if isinstance(node, dict) and node.get("@type") == "VideoObject":
+                    loc = node.get("embedUrl") or f"{DOMAIN}/videos/{os.path.basename(fp)}"
+                    thumb = node.get("thumbnailUrl")
+                    if isinstance(thumb, list):
+                        thumb = thumb[0]
+                    content = node.get("contentUrl", "")
+                    title = (node.get("name") or "")[:100]
+                    desc = (node.get("description") or "")[:2000]
+                    dur = _iso_to_sec(node.get("duration", "PT30S"))
+                    pub = node.get("uploadDate", f"{LASTMOD_ISO}T12:00:00+02:00")
+                    vid_entries.append(
+                        f"""  <url>
+    <loc>{xml_esc(loc)}</loc>
+    <video:video>
+      <video:thumbnail_loc>{xml_esc(thumb)}</video:thumbnail_loc>
+      <video:title>{xml_esc(title)}</video:title>
+      <video:description>{xml_esc(desc)}</video:description>
+      <video:content_loc>{xml_esc(content)}</video:content_loc>
+      <video:duration>{dur}</video:duration>
+      <video:publication_date>{xml_esc(pub)}</video:publication_date>
+    </video:video>
+  </url>"""
+                    )
+
+    vid_sitemap = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+        '        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n'
+        + "\n".join(vid_entries)
+        + "\n</urlset>\n"
+    )
+    with open(os.path.join(BASE_DIR, "video-sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write(vid_sitemap)
 
     # 3. llms.txt & llms-full.txt
     geo_lines = "\n".join(

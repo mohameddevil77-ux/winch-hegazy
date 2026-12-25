@@ -21,7 +21,7 @@ GEO_LNG = 31.4761952
 FOUNDING_YEAR = "2012"
 ETA_RANGE = "8 - 12 دقيقة"
 DEFAULT_OG_IMAGE = f"{DOMAIN}/assets/images/og_banner.webp"
-LASTMOD_ISO = "2026-12-23"
+LASTMOD_ISO = "2026-12-25"
 
 
 def rel_prefix(depth: int = 0) -> str:

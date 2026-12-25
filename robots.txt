@@ -31,3 +31,4 @@ Allow: /
 # https://winchawladhegazy.com/llms-full.txt
 
 Sitemap: https://winchawladhegazy.com/sitemap.xml
+Sitemap: https://winchawladhegazy.com/video-sitemap.xml
